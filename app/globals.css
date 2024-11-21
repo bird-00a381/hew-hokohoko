@@ -3,19 +3,65 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground-rgb: 97, 103, 124;
+  --background-start-rgb: 235, 236, 240;
+  --background-end-rgb: 235, 236, 240;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+  )
+  rgb(var(--background-start-rgb));
+}
+
+/* プレースホルダーのスタイル */
+::placeholder {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #888;
+  font-weight: 300;
+}
+
+/* 各ブラウザ用のベンダープレフィックス */
+::-webkit-input-placeholder {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #888;
+  font-weight: 300;
+}
+::-moz-placeholder {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #888;
+  font-weight: 300;
+}
+:-ms-input-placeholder {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #888;
+  font-weight: 300;
+}
+:-moz-placeholder {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #888;
+  font-weight: 300;
+}
+
+/* ニューモーフィズムスタイルのユーティリティクラス */
+@layer utilities {
+  .neumorph-shadow {
+    box-shadow: -5px -5px 20px #FFF, 5px 5px 20px #BABECC;
+  }
+  .neumorph-shadow-inset {
+    box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFF;
+  }
+  .neumorph-shadow-hover {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  .neumorph-shadow-hover:hover {
+    box-shadow: -2px -2px 5px #FFF, 2px 2px 5px #BABECC;
+  }
+  .neumorph-shadow-active {
+    box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFF;
+  }
 }
