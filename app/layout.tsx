@@ -23,8 +23,8 @@ export default function RootLayout({
     return (
         <html lang="ja">
         <body className={zenMaruGothic.className}>
-        <Header />
-        <main className="max-w-[1200px] mx-auto px-4 py-8">
+        <Header/>
+        <main className="max-w-[1200px] mx-auto">
             {children}
         </main>
         <Footer/>

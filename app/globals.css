@@ -7,6 +7,34 @@ body {
   background: #EBECF0;
 }
 
+/* 入力要素の共通スタイル */
+input, textarea, select {
+  transition: all 0.2s ease-in-out;
+}
+
+input:not([type="file"]),
+textarea,
+select {
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+  border-radius: 320px;
+  padding: 16px;
+  background-color: #EBECF0;
+  box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFFFFF;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus:not([type="file"]),
+textarea:focus,
+select:focus {
+  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;
+}
+
 /* プレースホルダーのスタイル */
 ::placeholder {
   font-family: 'Zen Maru Gothic', sans-serif;
@@ -36,21 +64,30 @@ body {
   font-weight: 300;
 }
 
-/* ニューモーフィズムスタイルのユーティリティクラス */
-@layer utilities {
-  .neumorph-shadow {
-    box-shadow: -5px -5px 20px #FFFFFF, 5px 5px 20px #BABECC;
-  }
-  .neumorph-shadow-inset {
-    box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFFFFF;
-  }
-  .neumorph-shadow-hover {
-    @apply transition-all duration-200 ease-in-out;
-  }
-  .neumorph-shadow-hover:hover {
-    box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #BABECC;
-  }
-  .neumorph-shadow-active {
-    box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;
-  }
+/* ニューモーフィズムボタンのスタイル */
+.btn-neumorph {
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+  border-radius: 320px;
+  padding: 16px;
+  background-color: #EBECF0;
+  color: #61677C;
+  font-weight: bold;
+  box-shadow: -5px -5px 20px #FFFFFF, 5px 5px 20px #BABECC;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.btn-neumorph:hover {
+  box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #BABECC;
+}
+
+.btn-neumorph:active {
+  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;
+}
+
+.btn-neumorph.btn-black {
+  background-color: #61677C;
+  color: #EBECF0;
 }
