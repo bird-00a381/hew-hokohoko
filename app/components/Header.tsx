@@ -4,7 +4,7 @@ import { Search, Bell, Heart, User } from 'lucide-react'
 export default function Header() {
     return (
         <header className="flex justify-between items-center px-8 py-4 bg-[#EBECF0] rounded-[99px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] w-full max-w-[1200px] mx-auto my-[50px] box-border">
-            <Link href="/" className="text-[36px] font-bold text-[#61677C] no-underline pl-4">
+            <Link href="/" className="text-[36px] font-bold text-[#61677C] no-underline">
                 ほこほこ
             </Link>
             <div className="flex items-center justify-end gap-6 flex-1 max-w-[600px]">
