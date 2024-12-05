@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { UserPlus, UserMinus } from 'lucide-react'
+import {  UserMinus } from 'lucide-react'
+// import { UserPlus, UserMinus } from 'lucide-react'
 
 export default function Followers() {
     const followers = [
