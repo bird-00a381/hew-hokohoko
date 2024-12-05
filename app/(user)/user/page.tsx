@@ -2,13 +2,20 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { UserPlus, MessageCircle } from 'lucide-react'
+import {UserPlus, MessageCircle} from 'lucide-react'
+import { useState} from "react";
 
-export default function UserProfile({ params }: { params: Promise<{ id?: string | null }> }) {
+export default function UserProfile({params}: { params: Promise<{ id: string | null }> }) {
+    const [userid, setUserid] = useState<string | null>(null)
     // Mock user data
+    const response = async () => {
+        const id = (await params)?.id
+        setUserid(id)
+    }
+    response()
 
     const user = {
-        id: params?.id,
+        id: userid,
         name: "ユーザー名",
         image: "/placeholder.svg?height=200&width=200&text=👤",
         followers: 100,
@@ -16,10 +23,10 @@ export default function UserProfile({ params }: { params: Promise<{ id?: string 
     }
 
     const items = [
-        { name: "アイテム1", image: "/placeholder.svg?height=150&width=150&text=🎁" },
-        { name: "アイテム2", image: "/placeholder.svg?height=150&width=150&text=🎁" },
-        { name: "アイテム3", image: "/placeholder.svg?height=150&width=150&text=🎁" },
-        { name: "アイテム4", image: "/placeholder.svg?height=150&width=150&text=🎁" },
+        {name: "アイテム1", image: "/placeholder.svg?height=150&width=150&text=🎁"},
+        {name: "アイテム2", image: "/placeholder.svg?height=150&width=150&text=🎁"},
+        {name: "アイテム3", image: "/placeholder.svg?height=150&width=150&text=🎁"},
+        {name: "アイテム4", image: "/placeholder.svg?height=150&width=150&text=🎁"},
     ]
 
     return (
@@ -46,12 +53,14 @@ export default function UserProfile({ params }: { params: Promise<{ id?: string 
                             </Link>
                         </div>
                         <div className="flex justify-center md:justify-start space-x-4">
-                            <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
-                                <UserPlus size={20} />
+                            <button
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
+                                <UserPlus size={20}/>
                                 <span>フォローする</span>
                             </button>
-                            <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
-                                <MessageCircle size={20} />
+                            <button
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
+                                <MessageCircle size={20}/>
                                 <span>メッセージ</span>
                             </button>
                         </div>
