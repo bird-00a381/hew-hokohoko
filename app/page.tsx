@@ -21,7 +21,9 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-5 gap-6">
             {[...Array(12)].map((_, i) => (
-                <ProductItem key={i} imageSrc={`/images/item_${String(i + 1).padStart(2, '0')}.jpg`} />
+                <ProductItem key={i} imageSrc={"/images/item_00.jpg"} />
+                // <ProductItem key={i} imageSrc={`/images/item_${String(i + 13).padStart(2, '0')}.jpg`} />
+
             ))}
           </div>
         </section>
@@ -32,7 +34,8 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-5 gap-6">
             {[...Array(12)].map((_, i) => (
-                <ProductItem key={i} imageSrc={`/images/item_${String(i + 13).padStart(2, '0')}.jpg`} />
+                <ProductItem key={i} imageSrc={"/images/next.svg"} />
+                // <ProductItem key={i} imageSrc={`/images/item_${String(i + 13).padStart(2, '0')}.jpg`} />
             ))}
           </div>
         </section>

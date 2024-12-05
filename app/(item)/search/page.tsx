@@ -124,7 +124,8 @@ export default function Search() {
                                 className="bg-[#EBECF0] p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-100 hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]">
                                 <div className="relative aspect-square mb-2 rounded">
                                     <Image
-                                        src={`/images/item_${String(i + 1).padStart(2, '0')}.jpg`}
+                                        src={`/images/item_00.jpg`}
+                                        // src={`/images/item_${String(i + 1).padStart(2, '0')}.jpg`}
                                         alt="商品画像"
                                         layout="fill"
                                         objectFit="contain"
