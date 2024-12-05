@@ -4,10 +4,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { UserPlus, MessageCircle } from 'lucide-react'
 
-export default function UserProfile({ params }: { params: { id: string } }) {
+export default function UserProfile({ params }: { params: Promise<{ id?: string | null }> }) {
     // Mock user data
+
     const user = {
-        id: params.id,
+        id: params?.id,
         name: "ユーザー名",
         image: "/placeholder.svg?height=200&width=200&text=👤",
         followers: 100,
