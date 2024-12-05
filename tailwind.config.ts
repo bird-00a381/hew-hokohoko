@@ -9,8 +9,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "var(--background)", // 既存
+        foreground: "var(--foreground)", // 既存
+        text: "#61677C", // 追加
+        shadow: { // 追加
+          light: "#FFFFFF",
+          dark: "#BABECC",
+        },
+      },
+      boxShadow: { // 追加
+        'neumorph': "-5px -5px 20px #FFFFFF, 5px 5px 20px #BABECC",
+        'neumorph-inset': "inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFFFFF",
       },
     },
   },

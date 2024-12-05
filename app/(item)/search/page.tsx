@@ -41,7 +41,7 @@ export default function Search() {
                         </button>
                         {isCategoryOpen && (
                             <div className="mt-3 space-y-2 pl-2">
-                                {['カプセルトイ', 'グッズ'].map((category) => (
+                                {['カプセルトイ', 'グッズ', '衣類', '本・マンガ', 'おもちゃ・フィギュア'].map((category) => (
                                     <button
                                         key={category}
                                         onClick={() => setSelectedCategory(category === selectedCategory ? '' : category)}
