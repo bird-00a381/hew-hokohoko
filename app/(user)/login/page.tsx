@@ -2,6 +2,7 @@
 export default function Login() {
 
     return (
+
         <div className="flex justify-center">
             <div className="bg-[#EBECF0] p-10 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC]">
                 <p className="mb-5 text-[2.4rem] leading-[2.4rem] text-center">
