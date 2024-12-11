@@ -29,7 +29,7 @@ export default function Search() {
         <div className="flex flex-1 max-w-[1200px] mx-auto">
             {/* サイドバー */}
             <aside
-                className="w-[250px] bg-[#EBECF0] p-6 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] h-fit">
+                className="w-[250px] bg-bg p-6 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] h-fit">
                 <nav className="space-y-4">
                     <div>
                         <button
@@ -47,7 +47,7 @@ export default function Search() {
                                         onClick={() => setSelectedCategory(category === selectedCategory ? '' : category)}
                                         className={`w-full py-2 px-3 rounded-[99px] text-left transition-all duration-200 ${
                                             selectedCategory === category
-                                                ? 'bg-[#EBECF0] shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] text-[#61677C]'
+                                                ? 'bg-bg shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] text-text'
                                                 : 'hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]'
                                         }`}
                                     >
@@ -79,7 +79,7 @@ export default function Search() {
                                         onClick={() => setSelectedCondition(condition === selectedCondition ? '' : condition)}
                                         className={`w-full py-2 px-3 rounded-[99px] text-left transition-all duration-200 ${
                                             selectedCondition === condition
-                                                ? 'bg-[#EBECF0] shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] text-[#61677C]'
+                                                ? 'bg-bg shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] text-text'
                                                 : 'hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]'
                                         }`}
                                     >
@@ -91,7 +91,7 @@ export default function Search() {
                     </div>
 
                     <button
-                        className="w-full p-4 mt-6 bg-[#61677C] text-[#EBECF0] rounded-[320px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]">
+                        className="w-full p-4 mt-6 bg-text text-bg rounded-[320px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]">
                         この条件で絞り込む
                     </button>
                 </nav>
@@ -113,7 +113,7 @@ export default function Search() {
                             <option value="comments">コメントの多い順</option>
                         </select>
                         <ChevronDown
-                            className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-[#61677C]"/>
+                            className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text"/>
                     </div>
                 </div>
 
@@ -121,7 +121,7 @@ export default function Search() {
                     {[...Array(12)].map((_, i) => (
                         <Link href="/item-info" key={i} className="no-underline">
                             <div
-                                className="bg-[#EBECF0] p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-100 hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]">
+                                className="bg-bg p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-100 hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]">
                                 <div className="relative aspect-square mb-2 rounded">
                                     <Image
                                         src={`/images/item_00.jpg`}
@@ -145,8 +145,8 @@ export default function Search() {
                             onClick={() => setCurrentPage(pageNum)}
                             className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === pageNum
-                                    ? 'bg-[#61677C] text-[#EBECF0] shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]'
-                                    : 'bg-[#EBECF0] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]'
+                                    ? 'bg-text text-bg shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]'
+                                    : 'bg-bg shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]'
                             }`}
                         >
                             {pageNum}

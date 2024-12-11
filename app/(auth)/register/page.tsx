@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import {useState} from 'react'
 import Link from 'next/link'
 
 export default function Register() {
@@ -18,7 +18,7 @@ export default function Register() {
     })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value })
+        setFormData({...formData, [e.target.name]: e.target.value})
     }
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -29,9 +29,9 @@ export default function Register() {
 
     return (
         <div className="max-w-2xl mx-auto">
-            <h1 className="text-3xl font-bold text-text text-center my-8">会員登録</h1>
 
             <form onSubmit={handleSubmit} className="bg-background rounded-3xl shadow-neumorph p-8 space-y-6">
+                <p className="mb-5 text-[2.4rem] leading-[2.4rem] text-center">会員登録</p>
                 <div>
                     <label htmlFor="email" className="block text-sm font-medium text-text mb-1">メールアドレス</label>
                     <input
@@ -41,7 +41,7 @@ export default function Register() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="メールアドレスを入力してください。"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -55,7 +55,7 @@ export default function Register() {
                         value={formData.password}
                         onChange={handleChange}
                         placeholder="パスワードを入力してください。"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -69,7 +69,7 @@ export default function Register() {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="氏名を入力してください。"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -83,13 +83,14 @@ export default function Register() {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="電話番号を入力してください。(ハイフンなし)"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
 
                 <div>
-                    <label htmlFor="postalCode" className="block text-sm font-medium text-text mb-1">郵便番号(半角数字)</label>
+                    <label htmlFor="postalCode"
+                           className="block text-sm font-medium text-text mb-1">郵便番号(半角数字)</label>
                     <input
                         type="text"
                         id="postalCode"
@@ -97,7 +98,7 @@ export default function Register() {
                         value={formData.postalCode}
                         onChange={handleChange}
                         placeholder="郵便番号を入力してください。(ハイフンなし)"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -111,7 +112,7 @@ export default function Register() {
                         value={formData.prefecture}
                         onChange={handleChange}
                         placeholder="例：〇〇県"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -125,7 +126,7 @@ export default function Register() {
                         value={formData.city}
                         onChange={handleChange}
                         placeholder="例：〇〇市 〇〇町"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -139,7 +140,7 @@ export default function Register() {
                         value={formData.address}
                         onChange={handleChange}
                         placeholder="例：1-2-3　(数字は半角数字のみ)"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         required
                     />
                 </div>
@@ -153,7 +154,7 @@ export default function Register() {
                         value={formData.building}
                         onChange={handleChange}
                         placeholder="例：〇〇マンション"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                     />
                 </div>
 
@@ -166,7 +167,7 @@ export default function Register() {
                         value={formData.roomNumber}
                         onChange={handleChange}
                         placeholder="例：123　(数字は半角数字のみ)"
-                        className="w-full px-4 py-2 rounded-full shadow-neumorph-inset focus:shadow-neumorph transition-all duration-300"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
                     />
                 </div>
 
@@ -176,7 +177,7 @@ export default function Register() {
                     </Link>
                     <button
                         type="submit"
-                        className="px-8 py-3 bg-text text-background rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300"
+                        className="w-1/2 border-0 outline-0 text-base rounded-full p-4 bg-text text-bg shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out cursor-pointer hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]"
                     >
                         同意して登録
                     </button>

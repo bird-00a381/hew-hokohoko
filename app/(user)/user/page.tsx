@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import {UserPlus, MessageCircle} from 'lucide-react'
-import { useState} from "react";
+import {useState} from "react";
 
 export default function UserProfile({params}: { params: Promise<{ id: string | null }> }) {
     const [userid, setUserid] = useState<string | null>(null)

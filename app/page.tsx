@@ -8,15 +8,15 @@ export default function Home() {
           <div className="w-[80%] mx-auto h-[320px] bg-[#BABECC] rounded-[20px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
             <Image src="/images/item_00.jpg" alt="Featured item" layout="fill" objectFit="contain" />
           </div>
-          <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex">
-            <span className="w-2.5 h-2.5 rounded-full bg-white mx-1.5 cursor-pointer shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFF]"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#61677C] mx-1.5 cursor-pointer"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-white mx-1.5 cursor-pointer shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFF]"></span>
-          </div>
+          {/*<div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex">*/}
+          {/*  <span className="w-2.5 h-2.5 rounded-full bg-white mx-1.5 cursor-pointer shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFF]"></span>*/}
+          {/*  <span className="w-2.5 h-2.5 rounded-full bg-text mx-1.5 cursor-pointer"></span>*/}
+          {/*  <span className="w-2.5 h-2.5 rounded-full bg-white mx-1.5 cursor-pointer shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFF]"></span>*/}
+          {/*</div>*/}
         </div>
 
         <section className="mb-[50px]">
-          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-[#61677C] rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
+          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
             ブースト中のアイテム
           </h2>
           <div className="grid grid-cols-5 gap-6">
@@ -29,7 +29,7 @@ export default function Home() {
         </section>
 
         <section>
-          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-[#61677C] rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
+          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
             アイテム一覧
           </h2>
           <div className="grid grid-cols-5 gap-6">
@@ -46,7 +46,7 @@ export default function Home() {
 function ProductItem({ imageSrc }: { imageSrc: string }) {
   return (
       <Link href="/item-info" className="block">
-        <div className="bg-[#EBECF0] p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out hover:shadow-[-2px_-2px_5px_#FFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFF] active:opacity-85">
+        <div className="bg-bg p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out hover:shadow-[-2px_-2px_5px_#FFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFF] active:opacity-85">
           <div className="relative h-[150px] rounded-[4px]">
             <Image src={imageSrc} alt="Product" layout="fill" objectFit="contain" />
           </div>

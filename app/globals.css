@@ -36,58 +36,58 @@ select:focus {
 }
 
 /* プレースホルダーのスタイル */
-::placeholder {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  color: #888888;
-  font-weight: 300;
-}
+/*::placeholder {*/
+/*  font-family: 'Zen Maru Gothic', sans-serif;*/
+/*  color: #888888;*/
+/*  font-weight: 300;*/
+/*}*/
 
-/* 各ブラウザ用のベンダープレフィックス */
-::-webkit-input-placeholder {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  color: #888888;
-  font-weight: 300;
-}
-::-moz-placeholder {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  color: #888888;
-  font-weight: 300;
-}
-:-ms-input-placeholder {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  color: #888888;
-  font-weight: 300;
-}
-:-moz-placeholder {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  color: #888888;
-  font-weight: 300;
-}
+/*!* 各ブラウザ用のベンダープレフィックス *!*/
+/*::-webkit-input-placeholder {*/
+/*  font-family: 'Zen Maru Gothic', sans-serif;*/
+/*  color: #888888;*/
+/*  font-weight: 300;*/
+/*}*/
+/*::-moz-placeholder {*/
+/*  font-family: 'Zen Maru Gothic', sans-serif;*/
+/*  color: #888888;*/
+/*  font-weight: 300;*/
+/*}*/
+/*:-ms-input-placeholder {*/
+/*  font-family: 'Zen Maru Gothic', sans-serif;*/
+/*  color: #888888;*/
+/*  font-weight: 300;*/
+/*}*/
+/*:-moz-placeholder {*/
+/*  font-family: 'Zen Maru Gothic', sans-serif;*/
+/*  color: #888888;*/
+/*  font-weight: 300;*/
+/*}*/
 
 /* ニューモーフィズムボタンのスタイル */
-.btn-neumorph {
-  border: 0;
-  outline: 0;
-  font-size: 16px;
-  border-radius: 320px;
-  padding: 16px;
-  background-color: #EBECF0;
-  color: #61677C;
-  font-weight: bold;
-  box-shadow: -5px -5px 20px #FFFFFF, 5px 5px 20px #BABECC;
-  transition: all 0.2s ease-in-out;
-  cursor: pointer;
-}
+/*.btn-neumorph {*/
+/*  border: 0;*/
+/*  outline: 0;*/
+/*  font-size: 16px;*/
+/*  border-radius: 320px;*/
+/*  padding: 16px;*/
+/*  background-color: #EBECF0;*/
+/*  color: #61677C;*/
+/*  font-weight: bold;*/
+/*  box-shadow: -5px -5px 20px #FFFFFF, 5px 5px 20px #BABECC;*/
+/*  transition: all 0.2s ease-in-out;*/
+/*  cursor: pointer;*/
+/*}*/
 
-.btn-neumorph:hover {
-  box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #BABECC;
-}
+/*.btn-neumorph:hover {*/
+/*  box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #BABECC;*/
+/*}*/
 
-.btn-neumorph:active {
-  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;
-}
+/*.btn-neumorph:active {*/
+/*  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;*/
+/*}*/
 
-.btn-neumorph.btn-black {
-  background-color: #61677C;
-  color: #EBECF0;
-}
+/*.btn-neumorph.btn-black {*/
+/*  background-color: #61677C;*/
+/*  color: #EBECF0;*/
+/*}*/
