@@ -19,7 +19,7 @@ export default function Followers() {
             <div className="grid gap-6">
                 {followers.map((follower) => (
                     <div key={follower.id} className="flex items-center justify-between bg-background rounded-2xl shadow-neumorph p-6">
-                        <Link href={`/user/${follower.id}`} className="flex items-center space-x-4">
+                        <Link href={`/app/(auth)/user/${follower.id}`} className="flex items-center space-x-4">
                             <div className="w-16 h-16 rounded-full overflow-hidden shadow-neumorph">
                                 <Image
                                     src={follower.image}

@@ -19,7 +19,7 @@ export default function Header() {
                     </Link>
                 </div>
                 <div className="flex items-center gap-6">
-                    <Link href="#" className="text-[#61677C]">
+                    <Link href="/notifications" className="text-[#61677C]">
                         <Bell size={24} />
                     </Link>
                     <Link href="/mypage#faveslistid" className="text-[#61677C]">
