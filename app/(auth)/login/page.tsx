@@ -1,4 +1,5 @@
 "use client"
+
 export default function Login() {
 
     return (
@@ -46,7 +47,7 @@ export default function Login() {
 
                 <div className="mt-10 text-center">
                     <p className="text-text">会員登録がまだの方はこちら</p>
-                    <br />
+                    <br/>
                     <button
                         onClick={() => window.location.href = '/register'}
                         className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out cursor-pointer hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]"
