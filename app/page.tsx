@@ -5,7 +5,7 @@ export default function Home() {
   return (
       <>
         <div className="relative mb-[50px]">
-          <div className="w-[80%] mx-auto h-[320px] bg-[#BABECC] rounded-[20px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
+          <div className="w-[80%] mx-auto h-[320px] bg-[#BABECC] rounded-[20px] shadow-neumorph">
             <Image src="/images/item_00.jpg" alt="Featured item" layout="fill" objectFit="contain" />
           </div>
           {/*<div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex">*/}
@@ -16,12 +16,12 @@ export default function Home() {
         </div>
 
         <section className="mb-[50px]">
-          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
+          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
             ブースト中のアイテム
           </h2>
           <div className="grid grid-cols-5 gap-6">
             {[...Array(12)].map((_, i) => (
-                <ProductItem key={i} imageSrc={"/images/item_00.jpg"} />
+                <ProductItem key={i} imageSrc={"/images/item_01.jpg"} />
                 // <ProductItem key={i} imageSrc={`/images/item_${String(i + 13).padStart(2, '0')}.jpg`} />
 
             ))}
@@ -29,7 +29,7 @@ export default function Home() {
         </section>
 
         <section>
-          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-[99px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC]">
+          <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
             アイテム一覧
           </h2>
           <div className="grid grid-cols-5 gap-6">
@@ -46,7 +46,7 @@ export default function Home() {
 function ProductItem({ imageSrc }: { imageSrc: string }) {
   return (
       <Link href="/item-info" className="block">
-        <div className="bg-bg p-4 rounded-[20px] shadow-[-5px_-5px_20px_#FFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out hover:shadow-[-2px_-2px_5px_#FFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFF] active:opacity-85">
+        <div className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
           <div className="relative h-[150px] rounded-[4px]">
             <Image src={imageSrc} alt="Product" layout="fill" objectFit="contain" />
           </div>

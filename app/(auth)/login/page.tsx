@@ -5,10 +5,10 @@ export default function Login() {
     return (
 
         <div className="flex justify-center">
-            <div className="bg-bg p-10 rounded-[20px] shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC]">
-                <p className="mb-5 text-[2.4rem] leading-[2.4rem] text-center">
+            <div className="bg-bg p-10 rounded-[20px] shadow-neumorph">
+                <h1 className="mb-5 text-5xl text-center">
                     ログイン
-                </p>
+                </h1>
 
                 <form>
                     <div className="mb-5">
@@ -18,7 +18,7 @@ export default function Login() {
                         <input
                             type="email"
                             placeholder="メールアドレスを入力してください"
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
                     </div>
 
@@ -29,7 +29,7 @@ export default function Login() {
                         <input
                             type="password"
                             placeholder="パスワードを入力してください"
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-[inset_2px_2px_5px_#BABECC,_inset_-5px_-5px_10px_#FFFFFF] w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
                     </div>
 
@@ -39,7 +39,7 @@ export default function Login() {
 
                     <button
                         type="submit"
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out cursor-pointer hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         ログイン
                     </button>
@@ -50,7 +50,7 @@ export default function Login() {
                     <br/>
                     <button
                         onClick={() => window.location.href = '/register'}
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-[-5px_-5px_20px_#FFFFFF,_5px_5px_20px_#BABECC] transition-all duration-200 ease-in-out cursor-pointer hover:shadow-[-2px_-2px_5px_#FFFFFF,_2px_2px_5px_#BABECC] active:shadow-[inset_1px_1px_2px_#BABECC,_inset_-1px_-1px_2px_#FFFFFF]"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         新規会員登録
                     </button>

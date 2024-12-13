@@ -54,12 +54,12 @@ export default function UserProfile({params}: { params: Promise<{ id: string | n
                         </div>
                         <div className="flex justify-center md:justify-start space-x-4">
                             <button
-                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
                                 <UserPlus size={20}/>
                                 <span>フォローする</span>
                             </button>
                             <button
-                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
                                 <MessageCircle size={20}/>
                                 <span>メッセージ</span>
                             </button>

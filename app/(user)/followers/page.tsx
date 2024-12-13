@@ -31,7 +31,7 @@ export default function Followers() {
                             </div>
                             <span className="text-lg font-medium text-text">{follower.name}</span>
                         </Link>
-                        <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-neumorph-inset transition-all duration-300">
+                        <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
                             <UserMinus size={20} />
                             <span>フォロー解除</span>
                         </button>

@@ -8,32 +8,32 @@ body {
 }
 
 /* 入力要素の共通スタイル */
-input, textarea, select {
-  transition: all 0.2s ease-in-out;
-}
+/*input, textarea, select {*/
+/*  transition: all 0.2s ease-in-out;*/
+/*}*/
 
-input:not([type="file"]),
-textarea,
-select {
-  border: 0;
-  outline: 0;
-  font-size: 16px;
-  border-radius: 320px;
-  padding: 16px;
-  background-color: #EBECF0;
-  box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFFFFF;
-  width: 100%;
-  box-sizing: border-box;
-  transition: all 0.2s ease-in-out;
-  appearance: none;
-  -webkit-appearance: none;
-}
+/*input:not([type="file"]),*/
+/*textarea,*/
+/*select {*/
+/*  border: 0;*/
+/*  outline: 0;*/
+/*  font-size: 16px;*/
+/*  border-radius: 320px;*/
+/*  padding: 16px;*/
+/*  background-color: #EBECF0;*/
+/*  box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFFFFF;*/
+/*  width: 100%;*/
+/*  box-sizing: border-box;*/
+/*  transition: all 0.2s ease-in-out;*/
+/*  appearance: none;*/
+/*  -webkit-appearance: none;*/
+/*}*/
 
-input:focus:not([type="file"]),
-textarea:focus,
-select:focus {
-  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;
-}
+/*input:focus:not([type="file"]),*/
+/*textarea:focus,*/
+/*select:focus {*/
+/*  box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFFFFF;*/
+/*}*/
 
 /* プレースホルダーのスタイル */
 /*::placeholder {*/
