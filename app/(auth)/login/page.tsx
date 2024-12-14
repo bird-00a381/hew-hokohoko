@@ -1,6 +1,26 @@
 "use client"
 
+import {useState} from "react";
+import loginUser from "@/app/utlis/user/loginUser";
+
 export default function Login() {
+    const [email, setEmail] = useState<string>("")
+    const [password, setPassword] = useState<string>("")
+    const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null)
+    console.log(email, password, responseLoginUserData)
+    const handleLogin = async (e) => {
+        e.preventDefault()
+        const response = await loginUser(email)
+        if (response) {
+            console.log(response)
+            // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
+            if (response?.loginUser !== null) {
+                // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
+                const responseParse = JSON.parse(response.loginUser)
+                setResponseLoginUserData(responseParse)
+            }
+        }
+    }
 
     return (
 
@@ -9,13 +29,21 @@ export default function Login() {
                 <h1 className="mb-5 text-5xl text-center">
                     ログイン
                 </h1>
-
+                <p>
+                   ユーザー名 : {responseLoginUserData?.username}
+                </p>
+                <p>
+                   メールアドレス: {responseLoginUserData?.email}
+                </p>
                 <form>
                     <div className="mb-5">
                         <label className="block mb-3 w-[500px] text-text">
                             メールアドレス
                         </label>
                         <input
+                            onChange={(e) => {
+                                setEmail(e.target.value)
+                            }}
                             type="email"
                             placeholder="メールアドレスを入力してください"
                             className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
@@ -27,6 +55,9 @@ export default function Login() {
                             パスワード
                         </label>
                         <input
+                            onChange={(e) => {
+                                setPassword(e.target.value)
+                            }}
                             type="password"
                             placeholder="パスワードを入力してください"
                             className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
@@ -38,6 +69,7 @@ export default function Login() {
                     </p>
 
                     <button
+                        onClick={handleLogin}
                         type="submit"
                         className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >

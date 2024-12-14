@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
 
+export interface UserType {
+    userId?: string;
+    username?: string;
+    password?: string;
+    email?: string;
+}
+
 const UserSchema = new mongoose.Schema({
 
         userId: {

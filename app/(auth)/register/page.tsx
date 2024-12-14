@@ -6,7 +6,7 @@ import {redirect} from "next/navigation";
 export default function Register() {
     const [username, setUsername] = useState<string>("")
     const [password, setPassword] = useState<string>("")
-    const [email, setEmail] = useState<string >("")
+    const [email, setEmail] = useState<string>("")
     const [responseUserData, setResponseUserData] = useState<{ newUser: string } | null>(null)
     console.log(responseUserData)
     console.log(username, password, email)
@@ -28,48 +28,48 @@ export default function Register() {
                     会員登録
                 </h1>
 
-                    <div className="mb-5">
-                        <label className="block mb-3 w-[500px] text-text">
-                            ユーザー名
-                        </label>
-                        <input
-                            onChange={(e) => {
-                                setUsername(e.target.value)
-                            }}
-                            type="email"
-                            placeholder="ユーザー名を入力してください"
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
-                        />
-                    </div>
-                    <div className="mb-5">
-                        <label className="block mb-3 w-[500px] text-text">
-                            メールアドレス
-                        </label>
-                        <input
-                            onChange={(e) => {
-                                setEmail(e.target.value)
-                            }}
-                            type="email"
-                            placeholder="メールアドレスを入力してください"
-                            required
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
-                        />
-                    </div>
+                <div className="mb-5">
+                    <label className="block mb-3 w-[500px] text-text">
+                        ユーザー名
+                    </label>
+                    <input
+                        onChange={(e) => {
+                            setUsername(e.target.value)
+                        }}
+                        type="text"
+                        placeholder="ユーザー名を入力してください"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                    />
+                </div>
+                <div className="mb-5">
+                    <label className="block mb-3 w-[500px] text-text">
+                        メールアドレス
+                    </label>
+                    <input
+                        onChange={(e) => {
+                            setEmail(e.target.value)
+                        }}
+                        type="email"
+                        placeholder="メールアドレスを入力してください"
+                        required
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                    />
+                </div>
 
-                    <div className="mb-5">
-                        <label className="block mb-3 text-text">
-                            パスワード
-                        </label>
-                        <input
-                            onChange={(e) => {
-                                setPassword(e.target.value)
-                            }}
+                <div className="mb-5">
+                    <label className="block mb-3 text-text">
+                        パスワード
+                    </label>
+                    <input
+                        onChange={(e) => {
+                            setPassword(e.target.value)
+                        }}
 
-                            type="password"
-                            placeholder="パスワードを入力してください"
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
-                        />
-                    </div>
+                        type="password"
+                        placeholder="パスワードを入力してください"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                    />
+                </div>
 
                 <div className="mt-10 text-center">
                     <button
