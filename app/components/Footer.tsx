@@ -10,7 +10,7 @@ export default function Footer() {
                 <Link href="/search" className="text-text no-underline mx-2.5">アイテム一覧</Link>
                 <Link href="/listing" className="text-text no-underline mx-2.5">出品</Link>
                 <Link href="/mypage" className="text-text no-underline mx-2.5">マイページ</Link>
-                <Link href="#" className="text-text no-underline mx-2.5">お問い合わせ</Link>
+                <Link href="/inquiry" className="text-text no-underline mx-2.5">お問い合わせ</Link>
             </div>
             <div className="text-text text-sm">
                 © 2024 ほこほこ All rights reserved.
