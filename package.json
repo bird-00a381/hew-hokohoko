@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "install": "^0.13.0",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.460.0",
     "mongodb": "^6.11.0",
     "mongoose": "^8.8.2",

@@ -2,6 +2,7 @@
 
 import {useState} from "react";
 import loginUser from "@/app/utlis/user/loginUser";
+import jwt from "jsonwebtoken";
 
 export default function Login() {
     const [email, setEmail] = useState<string>("")
@@ -18,6 +19,9 @@ export default function Login() {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser)
                 setResponseLoginUserData(responseParse)
+                const encode:string  =jwt.sign({email: email , _id : responseLoginUserData?._id}, process.env.JWT_KEY, {expiresIn: "2day"})
+                console.log(encode)
+                // localStorage.setItem('token', responseLoginUserData?.encode)
             }
         }
     }
@@ -30,10 +34,10 @@ export default function Login() {
                     ログイン
                 </h1>
                 <p>
-                   ユーザー名 : {responseLoginUserData?.username}
+                    ユーザー名 : {responseLoginUserData?.username}
                 </p>
                 <p>
-                   メールアドレス: {responseLoginUserData?.email}
+                    メールアドレス: {responseLoginUserData?.email}
                 </p>
                 <form>
                     <div className="mb-5">

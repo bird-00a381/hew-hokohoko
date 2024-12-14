@@ -32,4 +32,4 @@ const ProductSchema = new mongoose.Schema({
     {timestamps: true,}
 )
 
-export const ProductSchema = mongoose.model("User", ProductSchema);
+export default  mongoose.model("User", ProductSchema);
