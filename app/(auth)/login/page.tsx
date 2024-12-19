@@ -3,11 +3,13 @@
 import {useState} from "react";
 import loginUser from "@/app/utlis/user/loginUser";
 import jwt from "jsonwebtoken";
+// import {redirect} from "next/navigation";
 
 export default function Login() {
     const [email, setEmail] = useState<string>("")
     const [password, setPassword] = useState<string>("")
     const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null)
+    console.log(responseLoginUserData)
     console.log(email, password, responseLoginUserData)
     const handleLogin = async (e) => {
         e.preventDefault()
@@ -19,13 +21,14 @@ export default function Login() {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser)
                 setResponseLoginUserData(responseParse)
-                const encode:string  =jwt.sign({email: email , _id : responseLoginUserData?._id}, process.env.JWT_KEY, {expiresIn: "2day"})
-                console.log(encode)
                 // localStorage.setItem('token', responseLoginUserData?.encode)
             }
         }
     }
-
+    if (responseLoginUserData !== null) {
+        localStorage.setItem("token",responseLoginUserData)
+        window.location.href = '/'
+    }
     return (
 
         <div className="flex justify-center">

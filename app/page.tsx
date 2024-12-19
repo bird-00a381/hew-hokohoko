@@ -2,9 +2,19 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Register from "@/app/(auth)/register/page";
+import {useEffect} from "react";
+import listingItemSA from "@/app/utlis/item/listingItem";
 
 export default function Home() {
+    useEffect(() => {
+        const token = localStorage.getItem("token")
 
+        const listingItems = async () => {
+            const response = await listingItemSA(token)
+            console.log(response)
+        }
+        listingItems()
+    }, []);
 
     return (
         <>

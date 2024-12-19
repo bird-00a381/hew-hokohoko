@@ -1,7 +1,7 @@
 "use client"
 import {useState} from "react";
 import registerUser from "@/app/utlis/user/registerUser";
-import {redirect} from "next/navigation";
+// import {redirect} from "next/navigation";
 
 export default function Register() {
     const [username, setUsername] = useState<string>("")
@@ -18,7 +18,7 @@ export default function Register() {
         setResponseUserData(response)
     }
     if (responseUserData !== null) {
-        redirect("/login")
+        window.location.href = '/login'
     }
     return (
 
