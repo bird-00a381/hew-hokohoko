@@ -1,6 +1,31 @@
+"use client"
+
 import {Camera} from 'lucide-react'
+import {useState} from "react";
+import listingItemSA from "@/app/utlis/item/listingItem";
 
 export default function Listing() {
+
+    const [itemName, setItemName] = useState<string>("")
+    const [itemDesc, setItemDesc] = useState<string>("")
+
+    // useEffect(() => {
+    //     const token = localStorage.getItem("token")
+    //
+    //     const listingItems = async () => {
+    //         const response = await listingItemSA(token)
+    //         console.log(response)
+    //     }
+    //     listingItems()
+    // }, []);
+
+    const handleListing = async () => {
+        const token = localStorage.getItem("token")
+        const response = await listingItemSA(token, itemName, itemDesc)
+        console.log(response)
+    }
+
+
     return (
         <div>
 
@@ -12,8 +37,8 @@ export default function Listing() {
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     {[...Array(5)].map((_, i) => (
                         <div key={i}
-                             className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-[#FFFFFF] border border-[#d1d1d1]">
-                            <Camera className="w-[30%] h-[30%] text-[#a2a2a2] absolute inset-0 m-auto"/>
+                             className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                            <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
                             <input type="file" multiple className="w-full h-full cursor-pointer opacity-0"/>
                         </div>
                     ))}
@@ -30,6 +55,7 @@ export default function Listing() {
                             </th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <input
+                                    onChange={(e) => setItemName(e.target.value)}
                                     type="text"
                                     required
                                     className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border"
@@ -63,6 +89,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem] align-top relative top-4">アイテム説明</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                   <textarea
+                      onChange={(e) => setItemDesc(e.target.value)}
                       cols={70}
                       rows={6}
                       maxLength={1000}
@@ -75,10 +102,11 @@ export default function Listing() {
                     </table>
                     <div className="text-center">
                         <button
+                            onClick={handleListing}
                             type="submit"
                             className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
-                            出品
+                            出品する
                         </button>
                     </div>
                 </form>

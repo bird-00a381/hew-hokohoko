@@ -1,7 +1,35 @@
-import Image from 'next/image'
-import {Heart, MessageSquare, User} from 'lucide-react'
+"use client"
 
-export default function ItemInfo() {
+import Image from 'next/image'
+import React from 'react'
+import {Heart, MessageSquare, User} from 'lucide-react'
+import {useEffect, useState} from "react";
+import detailItemSA from "@/app/utlis/item/detailItemSA";
+
+const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
+    const unwrappedParams = React.use(params)
+
+    const [detailItemsData, setDetailItemsData] = useState<{ itemName?: string; itemDesc?: string } | null>(null)
+    console.log(detailItemsData)
+    useEffect(() => {
+            try {
+                const detailItem = async () => {
+                    // console.log(typeof params?.id)
+                    const response = await detailItemSA(unwrappedParams.id ? unwrappedParams.id.toString() : null)
+                    const responseParse = response ? JSON.parse(response) : null;
+                    setDetailItemsData(responseParse)
+                    console.log(responseParse)
+
+                }
+
+                detailItem()
+            } catch (err) {
+                console.log(err)
+            }
+
+        }, [unwrappedParams.id]
+    )
+
     return (
         <div>
             <div className="grid grid-cols-3 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
@@ -56,8 +84,8 @@ export default function ItemInfo() {
                 </div>
                 <div className="relative p-5 flex flex-col justify-between">
                     <div className="mb-5">
-                        <h2 className="text-xl font-bold mb-2">譲りたいアイテム名</h2>
-                        <p>アイテム名が入ります。</p>
+                        <h2 className="text-xl font-bold mb-2">{detailItemsData?.itemName}</h2>
+                        {/*<p>アイテム名が入ります。</p>*/}
                     </div>
                     <div className="flex flex-col items-center gap-4">
                         <div className="flex justify-end w-full">
@@ -109,8 +137,7 @@ export default function ItemInfo() {
                     <tr>
                         <th className="py-4 text-left align-top">商品の説明</th>
                         <td className="py-4">
-                            商品の説明が入ります。商品の説明が入ります。商品の説明が入ります。
-                            商品の説明が入ります。商品の説明が入ります。商品の説明が入ります。
+                            {detailItemsData?.itemDesc}
                         </td>
                     </tr>
                     </tbody>
@@ -119,3 +146,5 @@ export default function ItemInfo() {
         </div>
     )
 }
+
+export default ItemInfo
