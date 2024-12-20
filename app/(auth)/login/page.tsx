@@ -1,6 +1,7 @@
 "use client"
 
 import {useState} from "react";
+import {useRouter} from "next/navigation";
 import loginUser from "@/app/utlis/user/loginUser";
 import jwt from "jsonwebtoken";
 // import {redirect} from "next/navigation";
@@ -8,11 +9,36 @@ import jwt from "jsonwebtoken";
 export default function Login() {
     const [email, setEmail] = useState<string>("")
     const [password, setPassword] = useState<string>("")
+    const [emailError, setEmailError] = useState<string>("")
+    const [passwordError, setPasswordError] = useState<string>("")
     const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null)
+
     console.log(responseLoginUserData)
     console.log(email, password, responseLoginUserData)
+
+    const validateFields = (): boolean => {
+        let valid = true;
+        if (!email) {
+            setEmailError("メールアドレスを入力してください。");
+            valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setEmailError("有効なメールアドレスを入力してください。");
+            valid = false;
+        } else {
+            setEmailError("");
+        }
+        if (!password) {
+            setPasswordError("パスワードを入力してください。");
+            valid = false;
+        } else {
+            setPasswordError("");
+        }
+        return valid;
+    }
+
     const handleLogin = async (e) => {
         e.preventDefault()
+        if (!validateFields()) return;
         const response = await loginUser(email)
         if (response) {
             console.log(response)
@@ -25,10 +51,14 @@ export default function Login() {
             }
         }
     }
+
+    const router = useRouter(); // useRouter を宣言
+
     if (responseLoginUserData !== null) {
-        localStorage.setItem("token",responseLoginUserData)
-        window.location.href = '/'
+        localStorage.setItem("token", responseLoginUserData)
+        router.push("/"); // 成功時にトップページヘ遷移
     }
+
     return (
 
         <div className="flex justify-center">
@@ -36,12 +66,12 @@ export default function Login() {
                 <h1 className="mb-5 text-5xl text-center">
                     ログイン
                 </h1>
-                <p>
-                    ユーザー名 : {responseLoginUserData?.username}
-                </p>
-                <p>
-                    メールアドレス: {responseLoginUserData?.email}
-                </p>
+                {/*<p>*/}
+                {/*    ユーザー名 : {responseLoginUserData?.username}*/}
+                {/*</p>*/}
+                {/*<p>*/}
+                {/*    メールアドレス: {responseLoginUserData?.email}*/}
+                {/*</p>*/}
                 <form>
                     <div className="mb-5">
                         <label className="block mb-3 w-[500px] text-text">
@@ -55,6 +85,9 @@ export default function Login() {
                             placeholder="メールアドレスを入力してください"
                             className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
+                        {emailError && (
+                            <span className="text-red-500 text-sm">{emailError}</span>
+                        )}
                     </div>
 
                     <div className="mb-5">
@@ -69,6 +102,9 @@ export default function Login() {
                             placeholder="パスワードを入力してください"
                             className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
+                        {passwordError && (
+                            <span className="text-red-500 text-sm">{passwordError}</span>
+                        )}
                     </div>
 
                     <p className="text-right mb-5 text-text cursor-pointer underline">
@@ -78,7 +114,7 @@ export default function Login() {
                     <button
                         onClick={handleLogin}
                         type="submit"
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         ログイン
                     </button>
@@ -89,7 +125,7 @@ export default function Login() {
                     <br/>
                     <button
                         onClick={() => window.location.href = '/register'}
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         新規会員登録
                     </button>
