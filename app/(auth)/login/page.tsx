@@ -36,14 +36,14 @@ export default function Login() {
         return valid;
     }
 
-    const handleLogin = async (e) => {
+    const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault()
         if (!validateFields()) return;
         const response = await loginUser(email)
-        if (response) {
+        if (response && typeof response !== 'string') {
             console.log(response)
             // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
-            if (response?.loginUser !== null) {
+            if (response.loginUser !== null) {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser)
                 setResponseLoginUserData(responseParse)
@@ -55,7 +55,7 @@ export default function Login() {
     const router = useRouter(); // useRouter を宣言
 
     if (responseLoginUserData !== null) {
-        localStorage.setItem("token", responseLoginUserData)
+        localStorage.setItem("token", JSON.stringify(responseLoginUserData))
         router.push("/"); // 成功時にトップページヘ遷移
     }
 
