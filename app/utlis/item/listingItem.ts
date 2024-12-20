@@ -8,7 +8,7 @@ const listingItemSA = async (token : string | null, itemName : string | null, it
     await connectDB();
     console.log(itemName, itemDesc)
     try {
-        const decoded : string | null = await jwt.verify(token, process.env.JWT_KEY)
+        const decoded = jwt.verify(token!, process.env.JWT_KEY!) as jwt.JwtPayload | null
         const listingUserId = decoded?._id
         const newItem = await Item.create({itemName : itemName, itemDesc : itemDesc, listingUserId : listingUserId})
         await newItem.save()
