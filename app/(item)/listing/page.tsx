@@ -21,7 +21,7 @@ export default function Listing() {
 
     const handleListing = async () => {
         const token = localStorage.getItem("token")
-        const response = await listingItemSA(token, itemName, itemDesc)
+        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc)
         console.log(response)
     }
 

@@ -6,9 +6,10 @@ import {Item} from "@/app/models/Item";
 
 const listingItemSA = async (token : string | null, itemName : string | null, itemDesc : string | null) => {
     await connectDB();
-    console.log(itemName, itemDesc)
+    console.log(token)
     try {
-        const decoded = jwt.verify(token!, process.env.JWT_KEY!) as jwt.JwtPayload | null
+        const decoded = jwt.verify(token!, process.env.JWT_KEY!)
+        console.log(decoded)
         const listingUserId = decoded?._id
         const newItem = await Item.create({itemName : itemName, itemDesc : itemDesc, listingUserId : listingUserId})
         await newItem.save()

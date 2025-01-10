@@ -2,22 +2,42 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import { PlusCircle, Heart, Zap, Edit } from 'lucide-react'
+import {PlusCircle, Heart, Zap, Edit} from 'lucide-react'
+import {useEffect, useState} from "react";
+import fetchUser from "@/app/utlis/item/fetchUser";
 
 export default function MyPage() {
+    const [loginUserData, setLoginUserData] = useState(null)
     const listedItems = [
-        { name: "出品商品1", image: "/images/item_01.jpg" },
-        { name: "出品商品2", image: "/images/item_01.jpg" },
-        { name: "出品商品3", image: "/images/item_01.jpg" },
-        { name: "出品商品4", image: "/images/item_01.jpg" },
+        {name: "出品商品1", image: "/images/item_01.jpg"},
+        {name: "出品商品2", image: "/images/item_01.jpg"},
+        {name: "出品商品3", image: "/images/item_01.jpg"},
+        {name: "出品商品4", image: "/images/item_01.jpg"},
     ]
 
     const wishlistItems = [
-        { name: "欲しいアイテム1", image: "/images/item_01.jpg" },
-        { name: "欲しいアイテム2", image: "/images/item_01.jpg" },
-        { name: "欲しいアイテム3", image: "/images/item_01.jpg" },
-        { name: "欲しいアイテム4", image: "/images/item_01.jpg" },
+        {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
+        {name: "欲しいアイテム2", image: "/images/item_01.jpg"},
+        {name: "欲しいアイテム3", image: "/images/item_01.jpg"},
+        {name: "欲しいアイテム4", image: "/images/item_01.jpg"},
     ]
+
+    const token = localStorage.getItem('token')
+    useEffect(() => {
+        const fetchUserData = async () => {
+            // ユーザー情報取得処理
+            const response = await fetchUser(JSON.parse(token!))
+            setLoginUserData(JSON.parse(response))
+            console.log(JSON.parse(response))
+        }
+        fetchUserData()
+    }, [])
+
+    const handleLogout = () => {
+        // ログアウト処理
+        localStorage.removeItem('token')
+        window.location.href = '/'
+    }
 
     return (
         <div className="max-w-4xl mx-auto">
@@ -33,19 +53,23 @@ export default function MyPage() {
                         />
                     </div>
                     <div className="text-center md:text-left flex-grow">
-                        <h1 className="text-3xl font-bold text-text mb-4">ニックネーム</h1>
+                        <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username : <p>ログインしていません</p>}</h1>
                         <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-4">
-                            <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                <Edit size={20} />
+                            <button
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
+                                <Edit size={20}/>
                                 <span>プロフィール編集</span>
                             </button>
-                            <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                <PlusCircle size={20} />
+                            <button
+                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
+                                <PlusCircle size={20}/>
                                 <span>出品する</span>
                             </button>
-                            <button className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                <Heart size={20} />
-                                <span>欲しいアイテムを追加</span>
+                            <button
+                                onClick={handleLogout}
+                                className="py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold">
+                                {/*<Heart size={20} />*/}
+                                <span>ログアウト</span>
                             </button>
                         </div>
                     </div>
@@ -67,8 +91,9 @@ export default function MyPage() {
                                 />
                             </div>
                             <p className="text-sm font-medium text-text text-center mb-2">{item.name}</p>
-                            <button className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                <Zap className="mr-1" size={12} />
+                            <button
+                                className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
+                                <Zap className="mr-1" size={12}/>
                                 ブースト
                             </button>
                         </div>

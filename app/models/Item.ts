@@ -4,7 +4,6 @@ const ItemSchema = new mongoose.Schema({
 
         listingUserId: {
             type: String,
-            unique: true,
             minlength: 3,
             maxlength: 200,
         },
