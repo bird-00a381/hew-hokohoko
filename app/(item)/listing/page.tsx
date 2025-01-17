@@ -88,14 +88,14 @@ export default function Listing() {
                         <tr>
                             <th className="w-[100px] text-left text-[1.1rem] align-top relative top-4">アイテム説明</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
-                  <textarea
-                      onChange={(e) => setItemDesc(e.target.value)}
-                      cols={70}
-                      rows={6}
-                      maxLength={1000}
-                      placeholder="色・重さ・素材などを記載しましょう"
-                      className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
-                  />
+                                <textarea
+                                    onChange={(e) => setItemDesc(e.target.value)}
+                                    cols={70}
+                                    rows={6}
+                                    maxLength={1000}
+                                    placeholder="色・重さ・素材などを記載しましょう"
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
+                                />
                             </td>
                         </tr>
                         </tbody>

@@ -19,14 +19,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     const responseParse = response ? JSON.parse(response) : null;
                     setDetailItemsData(responseParse)
                     console.log(responseParse)
-
                 }
-
                 detailItem()
             } catch (err) {
                 console.log(err)
             }
-
         }, [unwrappedParams.id]
     )
 
@@ -116,7 +113,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                             className="w-8 h-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-text"/>
                     </div>
                     <div>
-                        <p className="font-bold mb-1">ユーザー名</p>
+                        <p className="font-bold mb-1">{detailItemsData?.userName}</p>
                         <p className="text-sm text-text">登録日: 2024年1月1日</p>
                     </div>
                 </div>

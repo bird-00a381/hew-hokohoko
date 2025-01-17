@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, Heart, Zap, Edit} from 'lucide-react'
+import {PlusCircle, LogOut, Zap, Edit} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/item/fetchUser";
 
@@ -54,21 +54,21 @@ export default function MyPage() {
                     </div>
                     <div className="text-center md:text-left flex-grow">
                         <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username : <p>ログインしていません</p>}</h1>
-                        <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-4">
+                        <div className="flex flex-wrap md:justify-start gap-4">
                             <button
-                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
+                                className="flex items-center space-x-2">
                                 <Edit size={20}/>
                                 <span>プロフィール編集</span>
                             </button>
                             <button
-                                className="flex items-center space-x-2 px-4 py-2 bg-background text-text rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
+                                className="flex items-center space-x-2">
                                 <PlusCircle size={20}/>
                                 <span>出品する</span>
                             </button>
                             <button
                                 onClick={handleLogout}
-                                className="py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold">
-                                {/*<Heart size={20} />*/}
+                                className="flex items-center space-x-2">
+                                <LogOut size={20} />
                                 <span>ログアウト</span>
                             </button>
                         </div>
@@ -77,7 +77,7 @@ export default function MyPage() {
             </div>
 
             <div className="mb-10">
-                <h2 className="text-2xl font-bold text-text mb-6">出品したアイテム</h2>
+                <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {listedItems.map((item, index) => (
                         <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
@@ -102,7 +102,7 @@ export default function MyPage() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold text-text mb-6">欲しいアイテム</h2>
+                <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">欲しいアイテム</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {wishlistItems.map((item, index) => (
                         <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
