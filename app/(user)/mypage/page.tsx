@@ -23,6 +23,7 @@ export default function MyPage() {
     ]
 
     const token = localStorage.getItem('token')
+
     useEffect(() => {
         const fetchUserData = async () => {
             // ユーザー情報取得処理
@@ -31,11 +32,14 @@ export default function MyPage() {
             console.log(JSON.parse(response))
         }
         fetchUserData()
-    }, [])
+    }, [token])
+
+
 
     const handleLogout = () => {
         // ログアウト処理
         localStorage.removeItem('token')
+        // トップページにリダイレクト
         window.location.href = '/'
     }
 
