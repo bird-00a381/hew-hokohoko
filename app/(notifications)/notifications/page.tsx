@@ -1,10 +1,10 @@
 import Image from 'next/image'
 
 const notifications = [
-    { id: 1, avatar: '/images/user_01.jpg', message: 'コップハンドメイド☆さんがあなたの商品にいいねしました。' },
-    { id: 2, avatar: '/images/user_01.jpg', message: 'あなたの商品に焼きとうもろこし農家さんがコメントしました。' },
-    { id: 3, avatar: '/images/user_01.jpg', message: '猫のおもちゃさんがあなたの商品にいいねしました。' },
-    { id: 4, avatar: '/images/user_01.jpg', message: 'コプなめ次郎さんがあなたの商品にいいねしました。' },
+    { id: 1, avatar: '/images/user_01.jpg', message: 'コップハンドメイド☆さんがあなたのアイテムにいいねしました。' },
+    { id: 2, avatar: '/images/user_01.jpg', message: 'あなたのアイテムに焼きとうもろこし農家さんがコメントしました。' },
+    { id: 3, avatar: '/images/user_01.jpg', message: '猫のおもちゃさんがあなたのアイテムにいいねしました。' },
+    { id: 4, avatar: '/images/user_01.jpg', message: 'コプなめ次郎さんがあなたのアイテムにいいねしました。' },
 ]
 
 export default function NotificationsPage() {

@@ -6,17 +6,25 @@ const ItemSchema = new mongoose.Schema({
             type: String,
             minlength: 3,
             maxlength: 200,
+            required : true
         },
         itemName: {
             type: String,
             min: 1,
             max: 20,
+            required : true
         },
         itemDesc: {
             type: String,
             min: 1,
             max: 20,
+            required : true
+
         },
+        itemImage: {
+            type: String,
+            required : true
+        }
 
 
     },

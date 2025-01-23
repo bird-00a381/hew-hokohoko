@@ -63,7 +63,7 @@ export default function Search() {
                             onClick={() => setIsConditionOpen(!isConditionOpen)}
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
                         >
-                            商品の状態
+                            アイテムの状態
                             {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isConditionOpen && (
@@ -126,7 +126,7 @@ export default function Search() {
                                     <Image
                                         src={`/images/item_00.jpg`}
                                         // src={`/images/item_${String(i + 1).padStart(2, '0')}.jpg`}
-                                        alt="商品画像"
+                                        alt="アイテム画像"
                                         layout="fill"
                                         objectFit="contain"
                                         className="rounded"

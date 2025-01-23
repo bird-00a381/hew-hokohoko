@@ -9,10 +9,10 @@ import fetchUser from "@/app/utlis/item/fetchUser";
 export default function MyPage() {
     const [loginUserData, setLoginUserData] = useState(null)
     const listedItems = [
-        {name: "出品商品1", image: "/images/item_01.jpg"},
-        {name: "出品商品2", image: "/images/item_01.jpg"},
-        {name: "出品商品3", image: "/images/item_01.jpg"},
-        {name: "出品商品4", image: "/images/item_01.jpg"},
+        {name: "出品アイテム1", image: "/images/item_01.jpg"},
+        {name: "出品アイテム2", image: "/images/item_01.jpg"},
+        {name: "出品アイテム3", image: "/images/item_01.jpg"},
+        {name: "出品アイテム4", image: "/images/item_01.jpg"},
     ]
 
     const wishlistItems = [

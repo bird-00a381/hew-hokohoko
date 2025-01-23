@@ -2,13 +2,13 @@
 
 import Image from 'next/image'
 import React from 'react'
-import {Heart, MessageSquare, User} from 'lucide-react'
+import {Heart, Images, MessageSquare, User} from 'lucide-react'
 import {useEffect, useState} from "react";
 import detailItemSA from "@/app/utlis/item/detailItemSA";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
     const unwrappedParams = React.use(params)
-
+    // URL →　http://localhost:3000/item-info/(objectIdここに画像を保存してあるアイテムの_idを入力)
     const [detailItemsData, setDetailItemsData] = useState<{ itemName?: string; itemDesc?: string } | null>(null)
     console.log(detailItemsData)
     useEffect(() => {
@@ -34,7 +34,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     <div className="grid grid-cols-4 gap-6 h-[550px]">
                         <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
                             <Image
-                                src="/images/item_00.jpg"
+                                src={detailItemsData?.itemImage}
                                 alt="メイン画像"
                                 layout="fill"
                                 objectFit="contain"
@@ -114,13 +114,15 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     </div>
                     <div>
                         <p className="font-bold mb-1">{detailItemsData?.userName}</p>
+                        {/*<p className="font-bold mb-1">アイテム画像 : </p>*/}
+                        {/*<Image src={detailItemsData?.itemImage} width={377} height={377} alt={"選択した商品画像"}/>*/}
                         <p className="text-sm text-text">登録日: 2024年1月1日</p>
                     </div>
                 </div>
             </div>
 
             <div className="bg-bg rounded-[20px] shadow-neumorph p-5">
-                <h2 className="text-xl mb-4">商品の情報</h2>
+                <h2 className="text-xl mb-4">アイテムの情報</h2>
                 <table className="w-full">
                     <tbody>
                     <tr className="border-b border-[#BABECC]">
@@ -128,11 +130,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         <td className="py-4">カプセルトイ</td>
                     </tr>
                     <tr className="border-b border-[#BABECC]">
-                        <th className="py-4 text-left">商品の状態</th>
+                        <th className="py-4 text-left">アイテムの状態</th>
                         <td className="py-4">新品・未使用</td>
                     </tr>
                     <tr>
-                        <th className="py-4 text-left align-top">商品の説明</th>
+                        <th className="py-4 text-left align-top">アイテムの説明</th>
                         <td className="py-4">
                             {detailItemsData?.itemDesc}
                         </td>

@@ -1,13 +1,30 @@
 "use client"
-
 import {Camera} from 'lucide-react'
-import {useState} from "react";
+import React, {useState} from 'react';
+import Image from "next/image"
+
+
 import listingItemSA from "@/app/utlis/item/listingItem";
 
 export default function Listing() {
 
     const [itemName, setItemName] = useState<string>("")
     const [itemDesc, setItemDesc] = useState<string>("")
+    const [itemImage, setItemImage] = useState<string>("")
+    console.log(itemImage)
+
+
+    const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files
+        if (files && files.length > 0) {
+            const file = files[0]
+            const render = new FileReader()
+            render.onloadend = () => {
+                setItemImage(render.result as string)
+            }
+            render.readAsDataURL(file)
+        }
+    };
 
     // useEffect(() => {
     //     const token = localStorage.getItem("token")
@@ -21,30 +38,34 @@ export default function Listing() {
 
     const handleListing = async () => {
         const token = localStorage.getItem("token")
-        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc)
+        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage)
         console.log(response)
     }
 
-
     return (
         <div>
-
             <div className="p-5 rounded-[20px] shadow-neumorph">
                 <h1 className="text-4xl font-normal mb-[30px] text-center">
                     アイテム出品
                 </h1>
                 <h1 className="text-[1.1rem]">交換アイテムの画像 (最大5枚)</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
-                    {[...Array(5)].map((_, i) => (
-                        <div key={i}
-                             className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
-                            <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                            <input type="file" multiple className="w-full h-full cursor-pointer opacity-0"/>
-                        </div>
-                    ))}
+                    <div
+                        className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        {/*<Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>*/}
+                        {itemImage ?
+                            <Image className={"rounded-[20px]"} src={itemImage} width={220} height={220} alt={"選択した商品画像"}/>
+                            :
+                            <label>
+                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
+                                <input type="file" onChange={productImageFile} multiple
+                                       className="w-full h-full cursor-pointer opacity-0"/>
+                            </label>
+                        }
+                    </div>
+
                 </div>
             </div>
-
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
                 <form>
                     <table className="w-full max-w-[600px] mx-auto border-separate border-spacing-[5px]">
