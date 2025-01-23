@@ -7,15 +7,17 @@ import loginUser from "@/app/utlis/user/loginUser";
 // import {redirect} from "next/navigation";
 
 export default function Login() {
-    const [email, setEmail] = useState<string>("")
-    const [password, setPassword] = useState<string>("")
-    const [emailError, setEmailError] = useState<string>("")
-    const [passwordError, setPasswordError] = useState<string>("")
-    const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null)
+    const [email, setEmail] = useState<string>(""); // emailの代入
+    const [password, setPassword] = useState<string>(""); // passwordの代入
+    const [emailError, setEmailError] = useState<string>(""); // emailのエラーの代入
+    const [passwordError, setPasswordError] = useState<string>(""); // passwordのエラーの代入
+    // ログインユーザーの代入
+    const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null);
 
     console.log(responseLoginUserData)
     console.log(email, password, responseLoginUserData)
 
+    // 入力チェック
     const validateFields = (): boolean => {
         let valid = true;
         if (!email) {
@@ -36,11 +38,16 @@ export default function Login() {
         return valid;
     }
 
+    // ログイン
     const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        // フォーム送信を防ぐ
         e.preventDefault()
+        // 入力チェック
         if (!validateFields()) return;
-        const response = await loginUser(email)
-        if (response && typeof response !== 'string') {
+        // ログインユーザーを取得
+        const response = await loginUser(email, password)
+
+        if (response) {
             console.log(response)
             // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
             if (response.loginUser !== null) {
