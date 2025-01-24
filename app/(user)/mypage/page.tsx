@@ -5,7 +5,6 @@ import Image from 'next/image'
 import {PlusCircle, LogOut, Zap, Edit} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/item/fetchUser";
-import ListingItem from "@/app/utlis/item/listingItem";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
 
 export default function MyPage() {
