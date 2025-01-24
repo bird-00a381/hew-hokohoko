@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
 
+export interface ItemType {
+    listingUserId?: string;
+    itemName?: string;
+    itemDesc?: string;
+    itemImage?: string;
+}
+
 const ItemSchema = new mongoose.Schema({
 
         listingUserId: {
