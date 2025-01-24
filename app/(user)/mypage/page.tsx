@@ -10,12 +10,7 @@ import fetchListedItems from "@/app/utlis/item/fetchListedItems";
 export default function MyPage() {
     const [loginUserData, setLoginUserData] = useState(null);
 
-    const [listedItems, setListedItems] = useState([
-        {name: "出品アイテム1", image: "/images/item_01.jpg"},
-        {name: "出品アイテム2", image: "/images/item_01.jpg"},
-        {name: "出品アイテム3", image: "/images/item_01.jpg"},
-        {name: "出品アイテム4", image: "/images/item_01.jpg"},
-    ]);
+    const [listedItems, setListedItems] = useState([]);
 
     const [wishlistItems, setWishlistItems] = useState([
         {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
@@ -26,34 +21,28 @@ export default function MyPage() {
 
     useEffect(() => {
         const token = localStorage.getItem('token');
-        console.log('token: ', token);
 
+        // ログイン中の場合
         if (token) {
-            console.log('ログイン中');
-
             // ユーザー情報取得処理
             const fetchUserData = async () => {
                 const response = await fetchUser(JSON.parse(token!));
-                setLoginUserData(response !== null ? JSON.parse(response) : response);
-                // console.log(JSON.parse(response))
+                if (response !== null) {
+                    setLoginUserData(JSON.parse(response));
+                }
             };
             fetchUserData();
 
             // ユーザーの出品アイテム取得処理
             const fetchListedItemData = async () => {
                 const response = await fetchListedItems(JSON.parse(token!));
-                console.log(response);
                 if (response !== null) {
                     setListedItems(JSON.parse(response));
                 }
             }
             fetchListedItemData();
-        } else {
-            console.log('ログインしていません');
-            setLoginUserData(null);
         }
     }, []);
-
 
 
     const handleLogout = () => {
@@ -77,7 +66,8 @@ export default function MyPage() {
                         />
                     </div>
                     <div className="text-center md:text-left flex-grow">
-                        <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username : <p>ログインしていません</p>}</h1>
+                        <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username :
+                            <p>ログインしていません</p>}</h1>
                         <div className="flex flex-wrap md:justify-start gap-4">
                             <button
                                 className="flex items-center space-x-2">
@@ -92,7 +82,7 @@ export default function MyPage() {
                             <button
                                 onClick={handleLogout}
                                 className="flex items-center space-x-2">
-                                <LogOut size={20} />
+                                <LogOut size={20}/>
                                 <span>ログアウト</span>
                             </button>
                         </div>
@@ -101,7 +91,7 @@ export default function MyPage() {
             </div>
 
             {
-                loginUserData !== null && (
+                loginUserData && (
                     <>
                         <div className="mb-10">
                             <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
@@ -110,17 +100,17 @@ export default function MyPage() {
                                     <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
                                         <div className="aspect-square rounded-xl overflow-hidden mb-2">
                                             <Image
-                                                src={item.image}
-                                                alt={item.name}
+                                                src={item.itemImage}
+                                                alt={item.itemName}
                                                 width={150}
                                                 height={150}
                                                 className="object-cover w-full h-full"
                                             />
                                         </div>
-                                        <p className="text-sm font-medium text-text text-center mb-2">{item.name}</p>
+                                        <p className="text-sm font-medium text-text text-center mb-2">{item.itemName}</p>
                                         <button
                                             className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                            <Zap className="mr-1" size={12} />
+                                            <Zap className="mr-1" size={12}/>
                                             ブースト
                                         </button>
                                     </div>
