@@ -12,12 +12,12 @@ export default function MyPage() {
 
     const [listedItems, setListedItems] = useState([]);
 
-    const [wishlistItems, setWishlistItems] = useState([
+    const wishlistItems = [
         {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
         {name: "欲しいアイテム2", image: "/images/item_01.jpg"},
         {name: "欲しいアイテム3", image: "/images/item_01.jpg"},
         {name: "欲しいアイテム4", image: "/images/item_01.jpg"},
-    ]);
+    ];
 
     useEffect(() => {
         const token = localStorage.getItem('token');
