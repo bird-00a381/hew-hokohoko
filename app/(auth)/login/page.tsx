@@ -14,8 +14,8 @@ export default function Login() {
     // ログインユーザーの代入
     const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null);
 
-    console.log(responseLoginUserData)
-    console.log(email, password, responseLoginUserData)
+    console.log(responseLoginUserData);
+    console.log(email, password, responseLoginUserData);
 
     // 入力チェック
     const validateFields = (): boolean => {
@@ -41,19 +41,19 @@ export default function Login() {
     // ログイン
     const handleLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
         // フォーム送信を防ぐ
-        e.preventDefault()
+        e.preventDefault();
         // 入力チェック
         if (!validateFields()) return;
         // ログインユーザーを取得
-        const response = await loginUser(email, password)
+        const response = await loginUser(email, password);
 
         if (response) {
-            console.log(response)
+            console.log(response);
             // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
             if (response.loginUser !== null) {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
-                const responseParse = JSON.parse(response.loginUser)
-                setResponseLoginUserData(responseParse)
+                const responseParse = JSON.parse(response.loginUser);
+                setResponseLoginUserData(responseParse);
                 // localStorage.setItem('token', responseLoginUserData?.encode)
             }
         }
@@ -62,7 +62,7 @@ export default function Login() {
     const router = useRouter(); // useRouter を宣言
 
     if (responseLoginUserData !== null) {
-        localStorage.setItem("token", JSON.stringify(responseLoginUserData))
+        localStorage.setItem("token", JSON.stringify(responseLoginUserData));
         router.push("/"); // 成功時にトップページヘ遷移
     }
 
