@@ -12,7 +12,6 @@ const fetchListedItems = async (token: string | null): Promise<string | null> =>
         const decoded = jwt.verify(token!, process.env.JWT_KEY!)
         const userId = decoded?._id;
         const items = await Item.find({listingUserId: userId});
-        console.log(items);
         return JSON.stringify(items);
     } catch (err) {
         console.log(err);
