@@ -1,6 +1,7 @@
-import mongoose from "mongoose";
+import mongoose, {ObjectId} from "mongoose";
 
 export interface ItemType {
+    _id: ObjectId;
     listingUserId?: string;
     itemName?: string;
     itemDesc?: string;
