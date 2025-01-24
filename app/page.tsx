@@ -14,10 +14,11 @@ import Image from 'next/image'
 import Slider from "@/app/components/Slider";
 import {useEffect, useState} from "react";
 import fetchItems from "@/app/utlis/item/fetchItems";
+import {ItemType} from "@/app/models/Item";
 
 export default function Home() {
 
-    const [itemsList, setItemsList] = useState<{ _id: string; itemName: string }[] | undefined>()
+    const [itemsList, setItemsList] = useState<ItemType[] | undefined>()
     console.log(itemsList)
 
     useEffect(() => {
@@ -27,7 +28,7 @@ export default function Home() {
             const responseParse = response ? JSON.parse(response) : []
             setItemsList(responseParse)
         }
-        getItem()
+        getItem();
     }, []);
 
     return (
@@ -38,12 +39,12 @@ export default function Home() {
                     アイテム一覧
                 </h2>
                 <div className="grid grid-cols-5 gap-6">
-                    {itemsList?.map((itemContent: { _id: string; itemName: string }) => (
-                        <Link href={`/item-info/${itemContent._id}`} className="block" key={itemContent._id}>
+                    {itemsList?.map((itemContent) => (
+                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block" key={itemContent._id.toString()}>
                             <div
                                 className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                 <div className="relative h-[150px] rounded-[4px]">
-                                    <Image src={"/images/item_01.jpg"} alt="Product" layout="fill" objectFit="cover"
+                                    <Image src={itemContent?.itemImage ? itemContent.itemImage : '/images/item_01.jpg'} alt="Product" layout="fill" objectFit="cover"
                                            className="rounded-[4px]"/>
                                 </div>
                                 <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
