@@ -2,14 +2,13 @@ import mongoose, {ObjectId} from "mongoose";
 
 export interface ItemType {
     _id: ObjectId;
-    listingUserId?: string;
-    itemName?: string;
+    listingUserId: string;
+    itemName: string;
     itemDesc?: string;
     itemImage?: string;
 }
 
 const ItemSchema = new mongoose.Schema({
-
         listingUserId: {
             type: String,
             minlength: 3,
