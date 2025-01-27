@@ -6,11 +6,13 @@ import {PlusCircle, LogOut, Zap, Edit} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/item/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
+import {ItemType} from "@/app/models/Item";
+import {UserType} from "@/app/models/User";
 
 export default function MyPage() {
-    const [loginUserData, setLoginUserData] = useState(null);
+    const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
 
-    const [listedItems, setListedItems] = useState([]);
+    const [listedItems, setListedItems] = useState<ItemType[]>([]);
 
     const wishlistItems = [
         {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
@@ -100,7 +102,7 @@ export default function MyPage() {
                                     <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
                                         <div className="aspect-square rounded-xl overflow-hidden mb-2">
                                             <Image
-                                                src={item.itemImage}
+                                                src={item?.itemImage ? item?.itemImage : "/images/item_01.jpg"}
                                                 alt={item.itemName}
                                                 width={150}
                                                 height={150}
