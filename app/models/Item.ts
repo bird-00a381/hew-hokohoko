@@ -2,6 +2,7 @@ import mongoose, {ObjectId} from "mongoose";
 
 export interface ItemType {
     _id: ObjectId;
+    itemType: 'listing' | 'request';
     listingUserId: string;
     itemName: string;
     itemDesc?: string;
