@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, {ObjectId} from "mongoose";
 
 export interface UserType {
     userId: string;
@@ -7,8 +7,12 @@ export interface UserType {
     email: string;
 }
 
-const UserSchema = new mongoose.Schema({
+export interface LoginDataType {
+    _id: ObjectId;
+    email: string;
+}
 
+const UserSchema = new mongoose.Schema({
         userId: {
             type: String,
             unique: true,
