@@ -4,13 +4,13 @@ import {connectDB} from "@/app/lib/mongodb";
 import {Item} from "@/app/models/Item";
 
 const fetchItems = async () => {
-    await connectDB()
+    await connectDB();
     try {
-        const items = await Item.find()
-        console.log(items)
-        return JSON.stringify(items)
+        const items = await Item.find({itemType: 'listing'});
+        console.log(items);
+        return JSON.stringify(items);
     }catch(err) {
-        console.log(err)
+        console.log(err);
     }
 }
 
