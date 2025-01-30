@@ -9,6 +9,10 @@ export interface ItemType {
 }
 
 const ItemSchema = new mongoose.Schema({
+        itemType: {
+            type: String,
+            enum: ['listing', 'request'],
+        },
         listingUserId: {
             type: String,
             minlength: 3,
