@@ -2,17 +2,17 @@
 import {Camera} from 'lucide-react'
 import React, {useState} from 'react';
 import Image from "next/image"
+import requestItemSA from "@/app/utlis/item/requestItem";
+import { useRouter } from "next/router";
+import createOrder from "@/app/utlis/item/createOrder";
 
-
-import listingItemSA from "@/app/utlis/item/listingItem";
 
 export default function Listing() {
-
+    const router = useRouter();
     const [itemName, setItemName] = useState<string>("")
     const [itemDesc, setItemDesc] = useState<string>("")
     const [itemImage, setItemImage] = useState<string>("")
     console.log(itemImage)
-
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files
@@ -26,20 +26,18 @@ export default function Listing() {
         }
     };
 
-    // useEffect(() => {
-    //     const token = localStorage.getItem("token")
-    //
-    //     const listingItems = async () => {
-    //         const response = await listingItemSA(token)
-    //         console.log(response)
-    //     }
-    //     listingItems()
-    // }, []);
+    // 交換申請ボタンが押されたときのリクエスト処理
+    const handleRequest = async () => {
+        const token = localStorage.getItem("token");
+        const listingItemId = router.query.id as string | undefined;
+        if (!token) return;
 
-    const handleListing = async () => {
-        const token = localStorage.getItem("token")
-        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage)
-        console.log(response)
+        const requestItem = await requestItemSA(JSON.parse(token!), itemName, itemDesc, itemImage);
+
+        if (listingItemId && requestItem) {
+            const order = await createOrder(token, listingItemId, requestItem._id.toString());
+            console.log(order);
+        }
     }
 
     return (
@@ -123,7 +121,7 @@ export default function Listing() {
                     </table>
                     <div className="text-center">
                         <button
-                            onClick={handleListing}
+                            onClick={handleRequest}
                             type="submit"
                             className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
