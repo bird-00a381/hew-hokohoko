@@ -9,7 +9,6 @@ const listingItemSA = async (token: string | null, itemName: string | null, item
     await connectDB();
     try {
         const decoded = jwt.verify(token!, process.env.JWT_KEY!) as LoginDataType;
-        console.log(decoded);
         const listingUserId = decoded?._id;
         const newItem = await Item.create({
             itemStatus: 'listing',
