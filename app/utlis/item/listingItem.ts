@@ -7,13 +7,12 @@ import {LoginDataType} from "@/app/models/User";
 
 const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null) => {
     await connectDB();
-    console.log(token)
     try {
         const decoded = jwt.verify(token!, process.env.JWT_KEY!) as LoginDataType;
         console.log(decoded);
         const listingUserId = decoded?._id;
         const newItem = await Item.create({
-            itemType: 'listing',
+            itemStatus: 'listing',
             itemName: itemName,
             itemDesc: itemDesc,
             listingUserId: listingUserId,

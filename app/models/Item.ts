@@ -2,7 +2,7 @@ import mongoose, {ObjectId} from "mongoose";
 
 export interface ItemType {
     _id: ObjectId;
-    itemType: 'listing' | 'request';
+    itemStatus: 'listing' | 'request';
     listingUserId: string;
     itemName: string;
     itemDesc?: string;
@@ -10,9 +10,9 @@ export interface ItemType {
 }
 
 const ItemSchema = new mongoose.Schema({
-        itemType: {
+        itemStatus: {
             type: String,
-            enum: ['listing', 'request'],
+            enum: ['listing', 'request'], // 出品中, 提示中
         },
         listingUserId: {
             type: String,
@@ -37,7 +37,6 @@ const ItemSchema = new mongoose.Schema({
             type: String,
             required : true
         }
-
     },
     {timestamps: true,}
 )
