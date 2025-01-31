@@ -30,7 +30,7 @@ export default function Footer() {
             <div className="mb-5">
                 {loginUserData ? (
                     <>
-                        <Link href="/" className="text-text no-underline mx-2.5">ほこほこ</Link>
+                        <Link href="/" className="text-text no-underline mx-2.5">トップページ</Link>
                         <Link href="/search" className="text-text no-underline mx-2.5">アイテム一覧</Link>
                         <Link href="/listing" className="text-text no-underline mx-2.5">出品</Link>
                         <Link href="/mypage" className="text-text no-underline mx-2.5">マイページ</Link>
@@ -38,7 +38,7 @@ export default function Footer() {
                     </>
                 ) : (
                     <>
-                        <Link href="/" className="text-text no-underline mx-2.5">ほこほこ</Link>
+                        <Link href="/" className="text-text no-underline mx-2.5">トップページ</Link>
                         <Link href="/register" className="text-text no-underline mx-2.5">会員登録</Link>
                         <Link href="/login" className="text-text no-underline mx-2.5">ログイン</Link>
                         <Link href="/search" className="text-text no-underline mx-2.5">アイテム一覧</Link>
