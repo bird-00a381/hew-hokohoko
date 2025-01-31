@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Zap, Edit, User, LogIn} from 'lucide-react'
+import {PlusCircle, LogOut, Edit, User, LogIn} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/item/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -15,12 +15,12 @@ export default function MyPage() {
 
     const [listedItems, setListedItems] = useState<ItemType[]>([]);
 
-    const wishlistItems = [
-        {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
-        {name: "欲しいアイテム2", image: "/images/item_01.jpg"},
-        {name: "欲しいアイテム3", image: "/images/item_01.jpg"},
-        {name: "欲しいアイテム4", image: "/images/item_01.jpg"},
-    ];
+    // const wishlistItems = [
+    //     {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
+    //     {name: "欲しいアイテム2", image: "/images/item_01.jpg"},
+    //     {name: "欲しいアイテム3", image: "/images/item_01.jpg"},
+    //     {name: "欲しいアイテム4", image: "/images/item_01.jpg"},
+    // ];
 
     useEffect(() => {
         const token = localStorage.getItem('token');
