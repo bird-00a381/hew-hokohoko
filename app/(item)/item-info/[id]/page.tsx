@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import React from 'react'
-import {Heart, MessageSquare, User } from 'lucide-react'
+import { User } from 'lucide-react'
 import {useEffect, useState} from "react";
 import detailItemSA from "@/app/utlis/item/detailItemSA";
 import Link from "next/link";
@@ -98,16 +98,16 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {/*<p>アイテム名が入ります。</p>*/}
                     </div>
                     <div className="flex flex-col items-center gap-4">
-                        <div className="flex justify-end w-full">
-                            <span className="flex items-center mx-2">
-                                <Heart className="text-text"/>
-                                <span className="ml-1">1</span>
-                            </span>
-                            <span className="flex items-center mx-2">
-                                <MessageSquare className="text-text"/>
-                                <span className="ml-1">2</span>
-                            </span>
-                        </div>
+                        {/*<div className="flex justify-end w-full">*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <Heart className="text-text"/>*/}
+                        {/*        <span className="ml-1">1</span>*/}
+                        {/*    </span>*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <MessageSquare className="text-text"/>*/}
+                        {/*        <span className="ml-1">2</span>*/}
+                        {/*    </span>*/}
+                        {/*</div>*/}
                         <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
                             <button
                                 className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
