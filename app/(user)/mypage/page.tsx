@@ -72,16 +72,20 @@ export default function MyPage() {
                         <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username :
                             <p>ログインしていません</p>}</h1>
                         <div className="flex flex-wrap md:justify-start gap-4">
+                            <Link href={"/profile-edit"}>
                             <button
                                 className="flex items-center space-x-2">
                                 <Edit size={20}/>
                                 <span>プロフィール編集</span>
                             </button>
-                            <button
-                                className="flex items-center space-x-2">
-                                <PlusCircle size={20}/>
-                                <span>出品する</span>
-                            </button>
+                            </Link>
+                            <Link href={"/listing"}>
+                                <button
+                                    className="flex items-center space-x-2">
+                                    <PlusCircle size={20}/>
+                                    <span>出品する</span>
+                                </button>
+                            </Link>
                             <button
                                 onClick={handleLogout}
                                 className="flex items-center space-x-2">
