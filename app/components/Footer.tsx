@@ -13,7 +13,7 @@ export default function Footer() {
                 <Link href="/inquiry" className="text-text no-underline mx-2.5">お問い合わせ</Link>
             </div>
             <div className="text-text text-sm">
-                © 2024 ほこほこ All rights reserved.
+                © 2025 ほこほこ All rights reserved.
             </div>
         </footer>
     )

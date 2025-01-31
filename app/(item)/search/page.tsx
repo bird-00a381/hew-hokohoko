@@ -1,9 +1,11 @@
 'use client'
 
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {ChevronDown, ChevronUp} from 'lucide-react'
+import {ItemType} from "@/app/models/Item";
+import fetchItems from "@/app/utlis/item/fetchItems";
 
 export default function Search() {
     const [selectedCategory, setSelectedCategory] = useState('')
@@ -16,6 +18,19 @@ export default function Search() {
     const totalItems = 50
     const itemsPerPage = 12
     const totalPages = Math.ceil(totalItems / itemsPerPage)
+
+    const [itemsList, setItemsList] = useState<ItemType[] | undefined>()
+    console.log(itemsList)
+
+    useEffect(() => {
+        const getItem = async () => {
+            const response = await fetchItems()
+            console.log(response)
+            const responseParse = response ? JSON.parse(response) : []
+            setItemsList(responseParse)
+        }
+        getItem();
+    }, []);
 
     const generatePageNumbers = () => {
         const pages = []
@@ -118,21 +133,15 @@ export default function Search() {
                 </div>
 
                 <div className="grid grid-cols-4 gap-6">
-                    {[...Array(12)].map((_, i) => (
-                        <Link href="/item-info" key={i} className="no-underline">
+                    {itemsList?.map((itemContent) => (
+                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block" key={itemContent._id.toString()}>
                             <div
-                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-100 hover:shadow-btn-hover active:shadow-btn-active">
-                                <div className="relative aspect-square mb-2 rounded">
-                                    <Image
-                                        src={`/images/item_00.jpg`}
-                                        // src={`/images/item_${String(i + 1).padStart(2, '0')}.jpg`}
-                                        alt="アイテム画像"
-                                        layout="fill"
-                                        objectFit="contain"
-                                        className="rounded"
-                                    />
+                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                <div className="relative h-[150px] rounded-[4px]">
+                                    <Image src={itemContent?.itemImage ? itemContent.itemImage : '/images/item_01.jpg'} alt="Product" layout="fill" objectFit="cover"
+                                           className="rounded-[4px]"/>
                                 </div>
-                                <p className="text-sm m-0">アイテム名が入ります</p>
+                                <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
                             </div>
                         </Link>
                     ))}
