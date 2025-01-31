@@ -136,8 +136,7 @@ export default function MyPage() {
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
                                       key={item._id.toString()}>
-                                    <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
-
+                                    <div key={index} className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
                                         <div className="aspect-square rounded-xl overflow-hidden mb-2">
                                             <Image
@@ -148,36 +147,36 @@ export default function MyPage() {
                                                 className="object-cover w-full h-full"
                                             />
                                         </div>
-                                        <p className="text-sm font-medium text-text text-center mb-2">{item.itemName}</p>
-                                        <button
-                                            className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">
-                                            <Zap className="mr-1" size={12}/>
-                                            ブースト
-                                        </button>
+                                        <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{item.itemName}</p>
+                                        {/*<button*/}
+                                        {/*    className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">*/}
+                                        {/*    <Zap className="mr-1" size={12}/>*/}
+                                        {/*    ブースト*/}
+                                        {/*</button>*/}
                                     </div>
                                 </Link>
                             ))}
                         </div>
                     </div>
-                    <div>
-                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">欲しいアイテム</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                            {wishlistItems.map((item, index) => (
-                                <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
-                                    <div className="aspect-square rounded-xl overflow-hidden mb-2">
-                                        <Image
-                                            src={item.image}
-                                            alt={item.name}
-                                            width={150}
-                                            height={150}
-                                            className="object-cover w-full h-full"
-                                        />
-                                    </div>
-                                    <p className="text-sm font-medium text-text text-center">{item.name}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    {/*<div>*/}
+                    {/*    <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">欲しいアイテム</h2>*/}
+                    {/*    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">*/}
+                    {/*        {wishlistItems.map((item, index) => (*/}
+                    {/*            <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">*/}
+                    {/*                <div className="aspect-square rounded-xl overflow-hidden mb-2">*/}
+                    {/*                    <Image*/}
+                    {/*                        src={item.image}*/}
+                    {/*                        alt={item.name}*/}
+                    {/*                        width={150}*/}
+                    {/*                        height={150}*/}
+                    {/*                        className="object-cover w-full h-full"*/}
+                    {/*                    />*/}
+                    {/*                </div>*/}
+                    {/*                <p className="text-sm font-medium text-text text-center">{item.name}</p>*/}
+                    {/*            </div>*/}
+                    {/*        ))}*/}
+                    {/*    </div>*/}
+                    {/*</div>*/}
                 </>
             )}
 

@@ -40,11 +40,13 @@ export default function Home() {
                 </h2>
                 <div className="grid grid-cols-5 gap-6">
                     {itemsList?.map((itemContent) => (
-                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block" key={itemContent._id.toString()}>
+                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
+                              key={itemContent._id.toString()}>
                             <div
                                 className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                 <div className="relative h-[150px] rounded-[4px]">
-                                    <Image src={itemContent?.itemImage ? itemContent.itemImage : '/images/item_01.jpg'} alt="Product" layout="fill" objectFit="cover"
+                                    <Image src={itemContent?.itemImage ? itemContent.itemImage : '/images/item_01.jpg'}
+                                           alt="Product" layout="fill" objectFit="cover"
                                            className="rounded-[4px]"/>
                                 </div>
                                 <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
