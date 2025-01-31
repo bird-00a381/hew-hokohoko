@@ -7,13 +7,14 @@ import loginUser from "@/app/utlis/user/loginUser";
 // import {redirect} from "next/navigation";
 
 export default function Login() {
+    // useRouter を宣言
+    const router = useRouter();
     const [email, setEmail] = useState<string>(""); // emailの代入
     const [password, setPassword] = useState<string>(""); // passwordの代入
     const [emailError, setEmailError] = useState<string>(""); // emailのエラーの代入
     const [passwordError, setPasswordError] = useState<string>(""); // passwordのエラーの代入
     // ログインユーザーの代入
     const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null);
-
     console.log(responseLoginUserData);
     console.log(email, password, responseLoginUserData);
 
@@ -58,8 +59,6 @@ export default function Login() {
             }
         }
     }
-
-    const router = useRouter(); // useRouter を宣言
 
     if (responseLoginUserData !== null) {
         localStorage.setItem("token", JSON.stringify(responseLoginUserData));

@@ -26,16 +26,7 @@ export default function Listing() {
         }
     };
 
-    // useEffect(() => {
-    //     const token = localStorage.getItem("token")
-    //
-    //     const listingItems = async () => {
-    //         const response = await listingItemSA(token)
-    //         console.log(response)
-    //     }
-    //     listingItems()
-    // }, []);
-
+    // 出品ボタンがされたときの出品処理
     const handleListing = async () => {
         const token = localStorage.getItem("token")
         const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage)

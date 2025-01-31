@@ -17,9 +17,7 @@ import fetchItems from "@/app/utlis/item/fetchItems";
 import {ItemType} from "@/app/models/Item";
 
 export default function Home() {
-
     const [itemsList, setItemsList] = useState<ItemType[] | undefined>()
-    console.log(itemsList)
 
     useEffect(() => {
         const getItem = async () => {
