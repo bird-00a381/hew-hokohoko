@@ -43,13 +43,16 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                 <div className="col-span-2">
                     <div className="grid grid-cols-4 gap-6 h-[550px]">
                         <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
-                            <Image
-                                src={detailItemsData?.itemImage || '/images/item_01.jpg'}
-                                alt="メイン画像"
-                                layout="fill"
-                                objectFit="contain"
-                                className="rounded-[10px]"
-                            />
+                            {
+                                detailItemsData?.itemImage &&
+                                <Image
+                                    src={detailItemsData.itemImage}
+                                    alt="メイン画像"
+                                    layout="fill"
+                                    objectFit="contain"
+                                    className="rounded-[10px]"
+                                />
+                            }
                         </div>
                         <div className="relative rounded-[10px] shadow-neumorph">
                             <Image
