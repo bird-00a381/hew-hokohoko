@@ -1,29 +1,30 @@
 "use server"
 
 import {connectDB} from "@/app/lib/mongodb";
-import jwt from "jsonwebtoken";
 import {Item} from "@/app/models/Item";
-import {LoginDataType} from "@/app/models/User";
 import {Order, OrderType} from "@/app/models/Order";
+import fetchUser from "@/app/utlis/item/fetchUser";
 
 const createOrder = async (token: string, listingItemId: string, requestItemId: string): Promise<OrderType|null> => {
     await connectDB();
     try {
-        const decoded = jwt.verify(token!, process.env.JWT_KEY!) as LoginDataType;
+        const requestUser = await fetchUser(token);
+        if (!requestUser) return null;
+        const requestUserId = requestUser._id.toString();
 
         const listingItem = await Item.findOne({_id: listingItemId, itemStatus: 'listing'});
-        const requestItem = await Item.findOne({_id: requestItemId, itemStatus: 'request'});
+        const requestItem = await Item.findOne({_id: requestItemId, itemStatus: 'request', listingUserId: requestUserId});
 
-        if (decoded && listingItem && requestItem) {
+        if (listingItem && requestItem) {
             const newOrder = await Order.create({
                 orderStatus: 'pending_approval',
                 listingItemId,
                 requestItemId,
-                requestUserid: decoded._id,
+                requestUserid: requestUserId,
             });
             await newOrder.save();
-            console.log(newOrder);
-            return newOrder;
+            console.log('create order:', newOrder);
+            return JSON.parse(JSON.stringify(newOrder));
         }
         return null;
     } catch (err) {
