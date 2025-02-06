@@ -31,6 +31,7 @@ export default function Listing() {
         // e.preventDefault();
         const token = localStorage.getItem("token");
         const listingItemId = params.id as string | null;
+        console.log('listingItemId: ',listingItemId);
 
         if (token && listingItemId) {
             const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage);

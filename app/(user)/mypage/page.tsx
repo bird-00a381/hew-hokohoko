@@ -31,7 +31,7 @@ export default function MyPage() {
             const fetchUserData = async () => {
                 const response = await fetchUser(JSON.parse(token!));
                 if (response !== null) {
-                    setLoginUserData(JSON.parse(response));
+                    setLoginUserData(response);
                 }
             };
             fetchUserData();
@@ -40,7 +40,7 @@ export default function MyPage() {
             const fetchListedItemData = async () => {
                 const response = await fetchListedItems(JSON.parse(token!));
                 if (response !== null) {
-                    setListedItems(JSON.parse(response));
+                    setListedItems(response);
                 }
             }
             fetchListedItemData();

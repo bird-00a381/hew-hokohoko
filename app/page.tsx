@@ -22,7 +22,7 @@ export default function Home() {
 
     useEffect(() => {
         const getItem = async () => {
-            const response = await fetchItems()
+            const response = await fetchItems();
             console.log(response)
             const responseParse = response ? JSON.parse(response) : []
             setItemsList(responseParse)
