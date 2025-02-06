@@ -2,30 +2,40 @@
 
 import Image from 'next/image'
 import React from 'react'
-import {Heart, Images, MessageSquare, User} from 'lucide-react'
+import { User } from 'lucide-react'
 import {useEffect, useState} from "react";
 import detailItemSA from "@/app/utlis/item/detailItemSA";
+import Link from "next/link";
+import {ItemType} from "@/app/models/Item";
+import fetchUserById from "@/app/utlis/user/fetchUserById";
+import {UserType} from "@/app/models/User";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
-    const unwrappedParams = React.use(params)
+    const unwrappedParams = React.use(params);
     // URL →　http://localhost:3000/item-info/(objectIdここに画像を保存してあるアイテムの_idを入力)
-    const [detailItemsData, setDetailItemsData] = useState<{ itemName?: string; itemDesc?: string } | null>(null)
-    console.log(detailItemsData)
+    const [detailItemsData, setDetailItemsData] = useState<ItemType | null>(null);
+    const [listingUser, setListingUser] = useState<UserType | null>('');
+
     useEffect(() => {
-            try {
+        try {
                 const detailItem = async () => {
                     // console.log(typeof params?.id)
-                    const response = await detailItemSA(unwrappedParams.id ? unwrappedParams.id.toString() : null)
+                    const response = await detailItemSA(unwrappedParams.id ? unwrappedParams.id.toString() : null);
                     const responseParse = response ? JSON.parse(response) : null;
-                    setDetailItemsData(responseParse)
-                    console.log(responseParse)
+                    if (responseParse) {
+                        setDetailItemsData(responseParse);
+                        const listingUser = await fetchUserById(responseParse.listingUserId);
+                        if (listingUser) {
+                            setListingUser(listingUser);
+                        }
+                    }
                 }
-                detailItem()
+                detailItem();
             } catch (err) {
                 console.log(err)
             }
         }, [unwrappedParams.id]
-    )
+    );
 
     return (
         <div>
@@ -33,13 +43,16 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                 <div className="col-span-2">
                     <div className="grid grid-cols-4 gap-6 h-[550px]">
                         <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
-                            <Image
-                                src={detailItemsData?.itemImage}
-                                alt="メイン画像"
-                                layout="fill"
-                                objectFit="contain"
-                                className="rounded-[10px]"
-                            />
+                            {
+                                detailItemsData?.itemImage &&
+                                <Image
+                                    src={detailItemsData.itemImage}
+                                    alt="メイン画像"
+                                    layout="fill"
+                                    objectFit="contain"
+                                    className="rounded-[10px]"
+                                />
+                            }
                         </div>
                         <div className="relative rounded-[10px] shadow-neumorph">
                             <Image
@@ -85,20 +98,22 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {/*<p>アイテム名が入ります。</p>*/}
                     </div>
                     <div className="flex flex-col items-center gap-4">
-                        <div className="flex justify-end w-full">
-                            <span className="flex items-center mx-2">
-                                <Heart className="text-text"/>
-                                <span className="ml-1">1</span>
-                            </span>
-                            <span className="flex items-center mx-2">
-                                <MessageSquare className="text-text"/>
-                                <span className="ml-1">2</span>
-                            </span>
-                        </div>
-                        <button
-                            className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                            交換申請
-                        </button>
+                        {/*<div className="flex justify-end w-full">*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <Heart className="text-text"/>*/}
+                        {/*        <span className="ml-1">1</span>*/}
+                        {/*    </span>*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <MessageSquare className="text-text"/>*/}
+                        {/*        <span className="ml-1">2</span>*/}
+                        {/*    </span>*/}
+                        {/*</div>*/}
+                        <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
+                            <button
+                                className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                交換申請
+                            </button>
+                        </Link>
                     </div>
                 </div>
 
@@ -108,12 +123,12 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             <div className="bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                 <h2 className="text-xl mb-4">出品者</h2>
                 <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 relative rounded-full shadow-neumorph">
+                <div className="w-16 h-16 relative rounded-full shadow-neumorph">
                         <User
                             className="w-8 h-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-text"/>
                     </div>
                     <div>
-                        <p className="font-bold mb-1">{detailItemsData?.userName}</p>
+                        <p className="font-bold mb-1">{listingUser?.username}</p>
                         {/*<p className="font-bold mb-1">アイテム画像 : </p>*/}
                         {/*<Image src={detailItemsData?.itemImage} width={377} height={377} alt={"選択した商品画像"}/>*/}
                         <p className="text-sm text-text">登録日: 2024年1月1日</p>

@@ -1,7 +1,31 @@
+'use client'
+
 import Link from 'next/link'
 import { Search, Bell, Heart, User } from 'lucide-react'
+import {useEffect, useState} from "react";
+import {UserType} from "@/app/models/User";
+import fetchUser from "@/app/utlis/item/fetchUser";
 
 export default function Header() {
+
+    const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+
+        // ログイン中の場合
+        if (token) {
+            // ユーザー情報取得処理
+            const fetchUserData = async () => {
+                const response = await fetchUser(JSON.parse(token!));
+                if (response !== null) {
+                    setLoginUserData(JSON.parse(response));
+                }
+            };
+            fetchUserData();
+        }
+    }, []);
+
     return (
         <header className="flex justify-between items-center px-8 py-4 bg-bg rounded-full shadow-neumorph w-full max-w-[1200px] mx-auto my-[50px] box-border">
             <Link href="/" className="text-4xl font-bold text-text no-underline">
@@ -25,8 +49,8 @@ export default function Header() {
                     <Link href="/mypage#faveslistid" className="text-text">
                         <Heart size={24} />
                     </Link>
-                    <Link href="/mypage" className="text-text">
-                        <User size={24} />
+                    <Link href="/mypage" className="text-text relative">
+                        <User size={24} className={loginUserData ? "text-blue-500" : "text-text"} />
                     </Link>
                 </div>
             </div>
