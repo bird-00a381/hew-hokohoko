@@ -7,13 +7,16 @@ import fetchUser from "@/app/utlis/item/fetchUser";
 
 const createOrder = async (token: string, listingItemId: string, requestItemId: string): Promise<OrderType|null> => {
     await connectDB();
+    console.log('-----createOrder-----\n\n\n\n');
     try {
         const requestUser = await fetchUser(token);
+        console.log('if 1: ', Boolean(requestUser));
         if (!requestUser) return null;
         const requestUserId = requestUser._id.toString();
 
         const listingItem = await Item.findOne({_id: listingItemId, itemStatus: 'listing'});
         const requestItem = await Item.findOne({_id: requestItemId, itemStatus: 'request', listingUserId: requestUserId});
+        console.log('if 2: ',Boolean(listingItem), Boolean(requestItem));
 
         if (listingItem && requestItem) {
             const newOrder = await Order.create({
