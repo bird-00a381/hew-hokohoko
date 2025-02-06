@@ -11,17 +11,21 @@ export default function Footer() {
 
     useEffect(() => {
         const token = localStorage.getItem('token');
-
+        if (token !== undefined || token !== null) {
+            console.log("ログインしてない")
+        }
         // ログイン中の場合
         if (token) {
+            setLoginUserData(JSON.parse(token));
+
             // ユーザー情報取得処理
-            const fetchUserData = async () => {
-                const response = await fetchUser(JSON.parse(token!));
-                if (response !== null) {
-                    setLoginUserData(JSON.parse(response));
-                }
-            };
-            fetchUserData();
+            // const fetchUserData = async () => {
+            //     const response = await fetchUser(JSON.parse(token!));
+            //     if (response !== null) {
+            //         setLoginUserData(JSON.parse(response));
+            //     }
+            // };
+            // fetchUserData();
         }
     }, []);
 
