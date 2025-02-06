@@ -44,6 +44,17 @@ export default function MyPage() {
                 }
             }
             fetchListedItemData();
+
+            fetchUserData();
+
+            // ユーザーのいいねアイテム取得処理
+            const likeItemData = async () => {
+                const response = await fetchListedItems(JSON.parse(token!));
+                if (response !== null) {
+                    setListedItems(JSON.parse(response));
+                }
+            }
+            likeItemData();
         }
     }, []);
 
@@ -132,6 +143,34 @@ export default function MyPage() {
                 <>
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            {listedItems.map((item, index) => (
+                                <Link href={`/item-info/${item._id.toString()}`} className="block"
+                                      key={item._id.toString()}>
+                                    <div key={index} className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+
+                                        <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                            <Image
+                                                src={item?.itemImage ? item?.itemImage : "/images/item_01.jpg"}
+                                                alt={item.itemName}
+                                                width={150}
+                                                height={150}
+                                                className="object-cover w-full h-full"
+                                            />
+                                        </div>
+                                        <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{item.itemName}</p>
+                                        {/*<button*/}
+                                        {/*    className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">*/}
+                                        {/*    <Zap className="mr-1" size={12}/>*/}
+                                        {/*    ブースト*/}
+                                        {/*</button>*/}
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="mb-10">
+                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">いいねしたアイテム</h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
