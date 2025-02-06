@@ -1,46 +1,37 @@
 "use client"
-import {Camera} from 'lucide-react'
-import React, {useState} from 'react';
-import Image from "next/image"
-
+import { Camera, Trash2 } from 'lucide-react';
+import React, { useState } from 'react';
+import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
 
 export default function Listing() {
 
-    const [itemName, setItemName] = useState<string>("")
-    const [itemDesc, setItemDesc] = useState<string>("")
-    const [itemImage, setItemImage] = useState<string>("")
-    console.log(itemImage)
-
+    const [itemName, setItemName] = useState<string>("");
+    const [itemDesc, setItemDesc] = useState<string>("");
+    const [itemImage, setItemImage] = useState<string>("");
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const files = e.target.files
+        const files = e.target.files;
         if (files && files.length > 0) {
-            const file = files[0]
-            const render = new FileReader()
-            render.onloadend = () => {
-                setItemImage(render.result as string)
-            }
-            render.readAsDataURL(file)
+            const file = files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setItemImage(reader.result as string);
+            };
+            reader.readAsDataURL(file);
         }
     };
 
-    // useEffect(() => {
-    //     const token = localStorage.getItem("token")
-    //
-    //     const listingItems = async () => {
-    //         const response = await listingItemSA(token)
-    //         console.log(response)
-    //     }
-    //     listingItems()
-    // }, []);
+    const removeImage = () => {
+        setItemImage("");
+    };
 
     const handleListing = async () => {
-        const token = localStorage.getItem("token")
-        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage)
-        console.log(response)
-    }
+        const token = localStorage.getItem("token");
+        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage);
+        console.log(response);
+    };
 
     return (
         <div>
@@ -50,20 +41,24 @@ export default function Listing() {
                 </h1>
                 <h1 className="text-[1.1rem]">交換アイテムの画像 (最大5枚)</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
-                    <div
-                        className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
-                        {/*<Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>*/}
-                        {itemImage ?
-                            <Image className={"rounded-[20px]"} src={itemImage} width={220} height={220} alt={"選択した商品画像"}/>
-                            :
+                    <div className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        {itemImage ? (
+                            <div className="relative">
+                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220} alt="選択した商品画像" />
+                                <button
+                                    onClick={removeImage}
+                                    className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
+                                >
+                                    <Trash2 size={20} />
+                                </button>
+                            </div>
+                        ) : (
                             <label>
-                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} multiple
-                                       className="w-full h-full cursor-pointer opacity-0"/>
+                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto" />
+                                <input type="file" onChange={productImageFile} multiple className="w-full h-full cursor-pointer opacity-0" />
                             </label>
-                        }
+                        )}
                     </div>
-
                 </div>
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
@@ -79,7 +74,7 @@ export default function Listing() {
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
                                     required
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border"
+                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
                                 />
                             </td>
                         </tr>
@@ -87,7 +82,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
@@ -98,7 +93,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
                                     <option value="">新品・未使用</option>
                                     <option value="">目立った傷や汚れなし</option>
                                     <option value="">傷や汚れあり</option>
@@ -107,16 +102,16 @@ export default function Listing() {
                             </td>
                         </tr>
                         <tr>
-                            <th className="w-[100px] text-left text-[1.1rem] align-top relative top-4">アイテム説明</th>
+                            <th className="w-[100px] text-left text-[1.1rem]">アイテム説明</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
-                                <textarea
-                                    onChange={(e) => setItemDesc(e.target.value)}
-                                    cols={70}
-                                    rows={6}
-                                    maxLength={1000}
-                                    placeholder="色・重さ・素材などを記載しましょう"
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
-                                />
+                                    <textarea
+                                        onChange={(e) => setItemDesc(e.target.value)}
+                                        cols={70}
+                                        rows={6}
+                                        maxLength={1000}
+                                        placeholder="色・重さ・素材などを記載しましょう"
+                                        className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
+                                    />
                             </td>
                         </tr>
                         </tbody>
@@ -125,7 +120,7 @@ export default function Listing() {
                         <button
                             onClick={handleListing}
                             type="submit"
-                            className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 bg-text text-bg font-semibold shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             出品する
                         </button>
@@ -133,5 +128,5 @@ export default function Listing() {
                 </form>
             </div>
         </div>
-    )
+    );
 }
