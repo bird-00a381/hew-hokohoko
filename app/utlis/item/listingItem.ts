@@ -1,15 +1,17 @@
 "use server"
 
 import {connectDB} from "@/app/lib/mongodb";
-import jwt from "jsonwebtoken";
 import {Item} from "@/app/models/Item";
-import {LoginDataType} from "@/app/models/User";
+import fetchUser from "@/app/utlis/item/fetchUser";
 
 const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null) => {
     await connectDB();
     try {
-        const decoded = jwt.verify(token!, process.env.JWT_KEY!) as LoginDataType;
-        const listingUserId = decoded?._id;
+        const listingUser = await fetchUser(token);
+        if (listingUser === null) {
+            return null;
+        }
+        const listingUserId = listingUser?._id;
         const newItem = await Item.create({
             itemStatus: 'listing',
             itemName: itemName,

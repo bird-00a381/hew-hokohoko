@@ -2,8 +2,6 @@
 
 import {connectDB} from "@/app/lib/mongodb";
 import {Item, ItemType} from "@/app/models/Item";
-import jwt from "jsonwebtoken";
-import {LoginDataType} from "@/app/models/User";
 import fetchUser from "@/app/utlis/item/fetchUser";
 
 

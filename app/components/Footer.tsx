@@ -16,7 +16,7 @@ export default function Footer() {
         if (token) {
             // ユーザー情報取得処理
             const fetchUserData = async () => {
-                const response = await fetchUser(JSON.parse(token!));
+                const response = await fetchUser(token);
                 if (response !== null) {
                     setLoginUserData(response);
                 }

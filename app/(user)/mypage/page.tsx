@@ -29,7 +29,7 @@ export default function MyPage() {
         if (token) {
             // ユーザー情報取得処理
             const fetchUserData = async () => {
-                const response = await fetchUser(JSON.parse(token!));
+                const response = await fetchUser(token);
                 if (response !== null) {
                     setLoginUserData(response);
                 }
@@ -38,7 +38,7 @@ export default function MyPage() {
 
             // ユーザーの出品アイテム取得処理
             const fetchListedItemData = async () => {
-                const response = await fetchListedItems(JSON.parse(token!));
+                const response = await fetchListedItems(token);
                 if (response !== null) {
                     setListedItems(response);
                 }

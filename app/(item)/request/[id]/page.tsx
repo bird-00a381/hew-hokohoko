@@ -1,15 +1,15 @@
 "use client"
 import {Camera} from 'lucide-react'
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Image from "next/image"
 import requestItemSA from "@/app/utlis/item/requestItem";
-import {useParams} from "next/navigation";
+import {useParams, useRouter} from "next/navigation";
 import createOrder from "@/app/utlis/item/createOrder";
-import jwt from "jsonwebtoken";
-import kawaiTest from "@/app/utlis/item/kawaiTest";
+import fetchItemById from "@/app/utlis/item/fetchItemById";
 
 export default function Listing() {
     const params = useParams();
+    const router = useRouter();
     const [itemName, setItemName] = useState<string>("")
     const [itemDesc, setItemDesc] = useState<string>("")
     const [itemImage, setItemImage] = useState<string>("")
@@ -28,19 +28,33 @@ export default function Listing() {
 
     // 交換申請ボタンが押されたときのリクエスト処理
     const handleRequest = async () => {
-        // e.preventDefault();
         const token = localStorage.getItem("token");
         const listingItemId = params.id as string | null;
         console.log('listingItemId: ',listingItemId);
 
         if (token && listingItemId) {
             const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage);
+            console.log('requestItem: ', requestItem);
             if (requestItem) {
                 const order = await createOrder(token, listingItemId, requestItem._id.toString());
                 console.log(order);
             }
         }
     }
+
+    useEffect(() => {
+        const existListingItem = async () => {
+            const listingItemId = params.id as string | null;
+            if (listingItemId === null) {
+                return router.push('/');
+            }
+            const item = await fetchItemById(listingItemId, 'listing');
+            if (item === null) {
+                return router.push('/');
+            }
+        }
+        existListingItem();
+    }, []);
 
     return (
         <div>

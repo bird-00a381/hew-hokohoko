@@ -23,7 +23,7 @@ const createOrder = async (token: string, listingItemId: string, requestItemId: 
                 orderStatus: 'pending_approval',
                 listingItemId,
                 requestItemId,
-                requestUserid: requestUserId,
+                requestUserId,
             });
             await newOrder.save();
             console.log('create order:', newOrder);
@@ -31,7 +31,7 @@ const createOrder = async (token: string, listingItemId: string, requestItemId: 
         }
         return null;
     } catch (err) {
-        console.log(err);
+        console.error(err);
         return null;
     }
 }

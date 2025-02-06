@@ -29,7 +29,7 @@ export default function Listing() {
     // 出品ボタンがされたときの出品処理
     const handleListing = async () => {
         const token = localStorage.getItem("token")
-        const response = await listingItemSA(JSON.parse(token!), itemName, itemDesc, itemImage)
+        const response = await listingItemSA(token, itemName, itemDesc, itemImage)
         console.log(response)
     }
 

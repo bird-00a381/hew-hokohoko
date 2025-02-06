@@ -14,7 +14,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
     const unwrappedParams = React.use(params);
     // URL →　http://localhost:3000/item-info/(objectIdここに画像を保存してあるアイテムの_idを入力)
     const [detailItemsData, setDetailItemsData] = useState<ItemType | null>(null);
-    const [listingUser, setListingUser] = useState<UserType | null>('');
+    const [listingUser, setListingUser] = useState<UserType | null>(null);
 
     useEffect(() => {
         try {

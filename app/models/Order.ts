@@ -29,4 +29,4 @@ const OrderSchema = new mongoose.Schema({
     {timestamps: true,}
 )
 
-export const Order = mongoose.models.Item || mongoose.model("Order", OrderSchema);
+export const Order = mongoose.models.Order || mongoose.model("Order", OrderSchema);
