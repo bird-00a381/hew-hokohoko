@@ -1,10 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@font-face {
+  font-family: 'Zen Maru Gothic';
+  src: url('./fonts/ZenMaruGothic-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
 
 body {
   color: #61677C;
   background: #EBECF0;
+  font-family: 'Zen Maru Gothic', sans-serif;
 }
 
 /* 入力要素の共通スタイル */
