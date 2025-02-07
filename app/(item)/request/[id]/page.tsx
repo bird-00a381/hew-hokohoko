@@ -27,7 +27,7 @@ export default function Request() {
     };
 
     // 交換申請ボタンが押されたときのリクエスト処理
-    const handleRequest = async (e) => {
+    const handleRequest = async (e:React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem("token");
         const listingItemId = params.id as string | null;
