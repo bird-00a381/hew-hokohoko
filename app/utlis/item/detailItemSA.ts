@@ -7,7 +7,7 @@ const detailItemSA = async (id : string | null) => {
     await connectDB()
     console.log(id)
     try {
-        const detailItem = await Item.findOne({_id: id});
+        const detailItem = await Item.findById(id);
         return JSON.stringify(detailItem)
     } catch (err) {
         console.log(err)
