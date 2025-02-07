@@ -4,7 +4,7 @@
 import Image from 'next/image'
 import {PlusCircle, LogOut, Edit, User, LogIn} from 'lucide-react'
 import {useEffect, useState} from "react";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
 import {ItemType} from "@/app/models/Item";
 import {UserType} from "@/app/models/User";
