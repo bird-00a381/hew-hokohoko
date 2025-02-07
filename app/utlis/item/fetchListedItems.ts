@@ -2,7 +2,7 @@
 
 import {connectDB} from "@/app/lib/mongodb";
 import {Item, ItemType} from "@/app/models/Item";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 
 const fetchListedItems = async (token: string | null): Promise<ItemType[] | null> => {
