@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import {useEffect, useState} from "react";
-import fetchUser from "@/app/utlis/user/fetchUser";
 import {UserType} from "@/app/models/User";
 
 export default function Footer() {
@@ -14,14 +13,15 @@ export default function Footer() {
 
         // ログイン中の場合
         if (token) {
+            setLoginUserData(JSON.parse(token))
             // ユーザー情報取得処理
-            const fetchUserData = async () => {
-                const response = await fetchUser(token);
-                if (response !== null) {
-                    setLoginUserData(response);
-                }
-            };
-            fetchUserData();
+            // const fetchUserData = async () => {
+            //     const response = await fetchUser(JSON.parse(token!));
+            //     if (response !== null) {
+            //         setLoginUserData(JSON.parse(response));
+            //     }
+            // };
+            // fetchUserData();
         }
     }, []);
 
