@@ -9,12 +9,32 @@ import Link from "next/link";
 import {ItemType} from "@/app/models/Item";
 import fetchUserById from "@/app/utlis/user/fetchUserById";
 import {UserType} from "@/app/models/User";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
+
     const unwrappedParams = React.use(params);
     // URL →　http://localhost:3000/item-info/(objectIdここに画像を保存してあるアイテムの_idを入力)
     const [detailItemsData, setDetailItemsData] = useState<ItemType | null>(null);
     const [listingUser, setListingUser] = useState<UserType | null>(null);
+
+    const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+
+        // ログイン中の場合
+        if (token) {
+            // ユーザー情報取得処理
+            const fetchUserData = async () => {
+                const response = await fetchUser(JSON.parse(token!));
+                if (response !== null) {
+                    setLoginUserData(JSON.parse(response));
+                }
+            };
+            fetchUserData();
+        }
+    }, []);
 
     useEffect(() => {
         try {
@@ -108,12 +128,14 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {/*        <span className="ml-1">2</span>*/}
                         {/*    </span>*/}
                         {/*</div>*/}
-                        <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
-                            <button
-                                className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                交換申請
-                            </button>
-                        </Link>
+                        {loginUserData && (
+                                    <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
+                                        <button
+                                            className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                            交換申請
+                                        </button>
+                                    </Link>
+                                )}
                     </div>
                 </div>
 
