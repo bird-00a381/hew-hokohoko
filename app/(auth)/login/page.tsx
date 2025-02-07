@@ -57,7 +57,7 @@ export default function Login() {
             }
             if (responseLoginUserData !== null) {
                 localStorage.setItem("token", JSON.stringify(responseLoginUserData));
-                router.push("/"); // 成功時にトップページヘ遷移
+                window.location.href = '/'; // 成功時にトップページヘ遷移
             }
         }
     }
