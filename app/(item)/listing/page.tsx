@@ -1,6 +1,6 @@
 "use client"
-import { Camera, Trash2 } from 'lucide-react';
-import React, { useState } from 'react';
+import {Camera, Trash2} from 'lucide-react';
+import React, {useState} from 'react';
 import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
@@ -42,21 +42,24 @@ export default function Listing() {
                 </h1>
                 <h1 className="text-[1.1rem]">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
-                    <div className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                    <div
+                        className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
                         {itemImage ? (
                             <div className="relative">
-                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220} alt="選択した商品画像" />
+                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
+                                       alt="選択した商品画像"/>
                                 <button
                                     onClick={removeImage}
                                     className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
                                 >
-                                    <Trash2 size={20} />
+                                    <Trash2 size={20}/>
                                 </button>
                             </div>
                         ) : (
                             <label>
-                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto" />
-                                <input type="file" onChange={productImageFile} multiple className="w-full h-full cursor-pointer opacity-0" />
+                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
+                                <input type="file" onChange={productImageFile} multiple
+                                       className="w-full h-full cursor-pointer opacity-0"/>
                             </label>
                         )}
                     </div>

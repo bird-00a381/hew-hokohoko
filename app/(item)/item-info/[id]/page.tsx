@@ -27,9 +27,9 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
         if (token) {
             // ユーザー情報取得処理
             const fetchUserData = async () => {
-                const response = await fetchUser(JSON.parse(token!));
+                const response = await fetchUser(token);
                 if (response !== null) {
-                    setLoginUserData(JSON.parse(response));
+                    setLoginUserData(response);
                 }
             };
             fetchUserData();
@@ -164,11 +164,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     <tbody>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left w-1/4">カテゴリ</th>
-                        <td className="py-4">カプセルトイ</td>
+                        <td className="py-4"></td>
                     </tr>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left">アイテムの状態</th>
-                        <td className="py-4">新品・未使用</td>
+                        <td className="py-4"></td>
                     </tr>
                     <tr>
                         <th className="py-4 text-left align-top">アイテムの説明</th>
