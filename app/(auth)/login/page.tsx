@@ -1,14 +1,14 @@
 "use client"
 
 import {useState} from "react";
-import {useRouter} from "next/navigation";
+// import {useRouter} from "next/navigation";
 import loginUser from "@/app/utlis/user/loginUser";
 // import jwt from "jsonwebtoken";
 // import {redirect} from "next/navigation";
 
 export default function Login() {
     // useRouter を宣言
-    const router = useRouter();
+    // const router = useRouter();
     const [email, setEmail] = useState<string>(""); // emailの代入
     const [password, setPassword] = useState<string>(""); // passwordの代入
     const [emailError, setEmailError] = useState<string>(""); // emailのエラーの代入
@@ -50,7 +50,7 @@ export default function Login() {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser);
                 localStorage.setItem("token", JSON.stringify(responseParse));
-                router.push("/"); // 成功時にトップページヘ遷移
+                window.location.href = (`/`); // 成功時にトップページヘ遷移
             }
         }
     }
