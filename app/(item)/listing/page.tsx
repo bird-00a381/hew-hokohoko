@@ -40,7 +40,7 @@ export default function Listing() {
                 <h1 className="text-4xl font-normal mb-[30px] text-center">
                     アイテム出品
                 </h1>
-                <h1 className="text-[1.1rem]">交換アイテムの画像 (最大5枚)</h1>
+                <h1 className="text-[1.1rem]">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
                         {itemImage ? (
