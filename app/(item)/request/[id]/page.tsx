@@ -7,7 +7,7 @@ import {useParams, useRouter} from "next/navigation";
 import createOrder from "@/app/utlis/item/createOrder";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 
-export default function Listing() {
+export default function Request() {
     const params = useParams();
     const router = useRouter();
     const [itemName, setItemName] = useState<string>("")
@@ -27,7 +27,8 @@ export default function Listing() {
     };
 
     // 交換申請ボタンが押されたときのリクエスト処理
-    const handleRequest = async () => {
+    const handleRequest = async (e) => {
+        e.preventDefault();
         const token = localStorage.getItem("token");
         const listingItemId = params.id as string | null;
         console.log('listingItemId: ',listingItemId);
@@ -38,6 +39,7 @@ export default function Listing() {
             if (requestItem) {
                 const order = await createOrder(token, listingItemId, requestItem._id.toString());
                 console.log(order);
+                window.location.href = (`/`);
             }
         }
     }
