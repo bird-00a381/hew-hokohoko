@@ -49,20 +49,17 @@ export default function Login() {
         const response = await loginUser(email, password);
 
         if (response) {
-            console.log(response);
             // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
             if (response.loginUser !== null) {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser);
                 setResponseLoginUserData(responseParse);
-                // localStorage.setItem('token', responseLoginUserData?.encode)
+            }
+            if (responseLoginUserData !== null) {
+                localStorage.setItem("token", JSON.stringify(responseLoginUserData));
+                router.push("/"); // 成功時にトップページヘ遷移
             }
         }
-    }
-
-    if (responseLoginUserData !== null) {
-        localStorage.setItem("token", JSON.stringify(responseLoginUserData));
-        router.push("/"); // 成功時にトップページヘ遷移
     }
 
     return (
