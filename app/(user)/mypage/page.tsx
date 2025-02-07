@@ -45,19 +45,16 @@ export default function MyPage() {
             }
             fetchListedItemData();
 
-            fetchUserData();
-
             // ユーザーのいいねアイテム取得処理
             const likeItemData = async () => {
-                const response = await fetchListedItems(JSON.parse(token!));
+                const response = await fetchListedItems(token);
                 if (response !== null) {
-                    setListedItems(JSON.parse(response));
+                    setListedItems(response);
                 }
             }
             likeItemData();
         }
     }, []);
-
 
     const handleLogout = () => {
         // ログアウト処理
