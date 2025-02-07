@@ -56,7 +56,7 @@ export default function Request() {
             }
         }
         existListingItem();
-    }, []);
+    }, [params.id, router]);
 
     return (
         <div>
