@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import {useEffect, useState} from "react";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 import {UserType} from "@/app/models/User";
 
 export default function Footer() {

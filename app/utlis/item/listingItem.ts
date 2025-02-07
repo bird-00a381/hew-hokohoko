@@ -2,7 +2,7 @@
 
 import {connectDB} from "@/app/lib/mongodb";
 import {Item} from "@/app/models/Item";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null) => {
     await connectDB();

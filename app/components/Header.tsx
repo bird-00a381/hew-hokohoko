@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Search, Bell, Heart, User } from 'lucide-react'
 import {useEffect, useState} from "react";
 import {UserType} from "@/app/models/User";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 export default function Header() {
 

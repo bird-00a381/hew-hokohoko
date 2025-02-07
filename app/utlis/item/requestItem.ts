@@ -1,11 +1,8 @@
 "use server"
 
 import {connectDB} from "@/app/lib/mongodb";
-import jwt from "jsonwebtoken";
 import {Item, ItemType} from "@/app/models/Item";
-import {LoginDataType} from "@/app/models/User";
-import fetchUserById from "@/app/utlis/user/fetchUserById";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 const requestItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null): Promise<ItemType|null> => {
     await connectDB();

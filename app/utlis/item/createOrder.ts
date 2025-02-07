@@ -3,7 +3,7 @@
 import {connectDB} from "@/app/lib/mongodb";
 import {Item} from "@/app/models/Item";
 import {Order, OrderType} from "@/app/models/Order";
-import fetchUser from "@/app/utlis/item/fetchUser";
+import fetchUser from "@/app/utlis/user/fetchUser";
 
 const createOrder = async (token: string, listingItemId: string, requestItemId: string): Promise<OrderType|null> => {
     await connectDB();

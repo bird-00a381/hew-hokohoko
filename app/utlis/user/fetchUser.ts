@@ -10,7 +10,7 @@ const fetchUser = async (token: string | null): Promise<UserType | null> => {
     try {
         const decoded = jwt.verify(JSON.parse(token), process.env.JWT_KEY!) as { _id: string };
         const userId = decoded?._id;
-        const userData = await User.findOne({_id: userId});
+        const userData = await User.findById(userId);
         return JSON.parse(JSON.stringify(userData));
     } catch (err) {
         if (err instanceof jwt.TokenExpiredError) {
