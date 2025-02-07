@@ -49,10 +49,7 @@ export default function Login() {
             if (response.loginUser !== null) {
                 // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
                 const responseParse = JSON.parse(response.loginUser);
-                setResponseLoginUserData(responseParse);
-            }
-            if (responseLoginUserData !== null) {
-                localStorage.setItem("token", JSON.stringify(responseLoginUserData));
+                localStorage.setItem("token", JSON.stringify(responseParse));
                 router.push("/"); // 成功時にトップページヘ遷移
             }
         }
