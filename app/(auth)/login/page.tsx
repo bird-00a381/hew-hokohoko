@@ -13,10 +13,6 @@ export default function Login() {
     const [password, setPassword] = useState<string>(""); // passwordの代入
     const [emailError, setEmailError] = useState<string>(""); // emailのエラーの代入
     const [passwordError, setPasswordError] = useState<string>(""); // passwordのエラーの代入
-    // ログインユーザーの代入
-    const [responseLoginUserData, setResponseLoginUserData] = useState<{ loginUser: string | null } | null>(null);
-    console.log(responseLoginUserData);
-    console.log(email, password, responseLoginUserData);
 
     // 入力チェック
     const validateFields = (): boolean => {
@@ -57,7 +53,7 @@ export default function Login() {
             }
             if (responseLoginUserData !== null) {
                 localStorage.setItem("token", JSON.stringify(responseLoginUserData));
-                window.location.href = '/'; // 成功時にトップページヘ遷移
+                router.push("/"); // 成功時にトップページヘ遷移
             }
         }
     }
