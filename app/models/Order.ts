@@ -4,6 +4,7 @@ export interface OrderType {
     _id: ObjectId;
     orderStatus: 'pending_approval' | 'approved' | 'canceled';
     listingItemId: string;
+    listingUserId: string;
     requestItemId: string;
     requestUserId: string;
 }
@@ -14,6 +15,10 @@ const OrderSchema = new mongoose.Schema({
             enum: ['pending_approval', 'approved' , 'canceled'],// 承認待ち, 承認済み, キャンセル
         },
         listingItemId: {
+            type: String,
+            required: true,
+        },
+        listingUserId: {
             type: String,
             required: true,
         },

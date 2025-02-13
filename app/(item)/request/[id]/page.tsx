@@ -4,7 +4,7 @@ import React, {useEffect, useState} from 'react';
 import Image from "next/image"
 import requestItemSA from "@/app/utlis/item/requestItem";
 import {useRouter} from "next/navigation";
-import createOrder from "@/app/utlis/item/createOrder";
+import createOrder from "@/app/utlis/order/createOrder";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 
 export default function Request({params}: {params:Promise<{id: string | null}>}) {
