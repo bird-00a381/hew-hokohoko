@@ -3,12 +3,13 @@ import {Camera} from 'lucide-react'
 import React, {useEffect, useState} from 'react';
 import Image from "next/image"
 import requestItemSA from "@/app/utlis/item/requestItem";
-import {useParams, useRouter} from "next/navigation";
+import {useRouter} from "next/navigation";
 import createOrder from "@/app/utlis/item/createOrder";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 
-export default function Request() {
-    const params = useParams();
+export default function Request({params}: {params:Promise<{id: string | null}>}) {
+    const unwrappedParams = React.use(params);
+    const listingItemId = unwrappedParams.id ? unwrappedParams.id.toString() : null;
     const router = useRouter();
     const [itemName, setItemName] = useState<string>("")
     const [itemDesc, setItemDesc] = useState<string>("")
@@ -30,7 +31,6 @@ export default function Request() {
     const handleRequest = async (e:React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem("token");
-        const listingItemId = params.id as string | null;
         console.log('listingItemId: ',listingItemId);
 
         if (token && listingItemId) {
@@ -46,7 +46,6 @@ export default function Request() {
 
     useEffect(() => {
         const existListingItem = async () => {
-            const listingItemId = params.id as string | null;
             if (listingItemId === null) {
                 return router.push('/');
             }
@@ -56,7 +55,7 @@ export default function Request() {
             }
         }
         existListingItem();
-    }, [params.id, router]);
+    }, [router]);
 
     return (
         <div>
