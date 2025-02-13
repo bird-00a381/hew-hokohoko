@@ -51,6 +51,7 @@ export default function MyPage() {
             const fetchListedOrdersData = async () => {
                 const response = await fetchOrdersByUser(token);
                 if (response !== null) {
+
                     const items = response.map(async order => {
                         return await fetchItemById(order.listingItemId, 'listing');
                     }).filter(item => item !== null);
