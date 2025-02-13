@@ -55,7 +55,7 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
             }
         }
         existListingItem();
-    }, [router]);
+    }, [listingItemId, router]);
 
     return (
         <div>
