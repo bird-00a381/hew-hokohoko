@@ -9,9 +9,6 @@ import 'swiper/css/autoplay'
 import 'swiper/css/pagination'
 import './globals.css';
 import Image from 'next/image'
-// import Register from "@/app/(auth)/register/page";
-// import {useEffect} from "react";
-// import listingItemSA from "@/app/utlis/item/listingItem";
 import Slider from "@/app/components/Slider";
 import {useEffect, useState} from "react";
 import fetchItems from "@/app/utlis/item/fetchItems";
