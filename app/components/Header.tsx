@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import {Search, Bell, User, PlusCircle} from 'lucide-react'
+import {Search, Bell, User, PlusCircle, LogIn} from 'lucide-react'
 import {useEffect, useState} from "react";
 import {UserType} from "@/app/models/User";
 import fetchUser from "@/app/utlis/user/fetchUser";
@@ -47,11 +47,17 @@ export default function Header() {
                     <Link href="/notifications" className="text-text">
                         <Bell size={24}/>
                     </Link>
-                    <Link href="/listing" className="text-text">
-                        <PlusCircle size={24}/>
-                    </Link>
+                    {loginUserData ? (
+                        <Link href="/listing" className="text-text">
+                            <PlusCircle size={24}/>
+                        </Link>
+                    ) : (
+                        <Link href="/login" className="text-text">
+                            <LogIn size={24}/>
+                        </Link>
+                    )}
                     <Link href="/mypage" className="text-text relative">
-                        <User size={24} className={loginUserData ? "text-blue-500" : "text-text"}/>
+                        <User size={24} className="text-text"/>
                     </Link>
                 </div>
             </div>
