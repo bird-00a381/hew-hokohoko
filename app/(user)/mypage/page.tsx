@@ -9,7 +9,7 @@ import fetchListedItems from "@/app/utlis/item/fetchListedItems";
 import {ItemType} from "@/app/models/Item";
 import {UserType} from "@/app/models/User";
 import Link from "next/link";
-import fetchOrdersByUser from "@/app/utlis/order/fetchOrdersByUser";
+import fetchOrderByUser from "@/app/utlis/order/fetchOrdersByUser";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 
 export default function MyPage() {
@@ -56,7 +56,7 @@ export default function MyPage() {
 
             // ユーザーへの交換リクエスト取得処理
             const fetchRequestData = async () => {
-                const orders = await fetchOrdersByUser(token);
+                const orders = await fetchOrderByUser(token);
                 if (orders !== null) {
                     const requestData = (await Promise.all(
                         orders.map(async (order) => {
