@@ -47,7 +47,7 @@ export default function Header() {
                     />
                     <button
                         type="submit"
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-transparent border-none cursor-pointer p-1 hover:bg-gray-200 rounded-full transition-colors duration-200"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-transparent border-none cursor-pointer p-1 shadow-none hover:shadow-none focus:shadow-none"
                     >
                         <Search className="text-text" />
                     </button>
