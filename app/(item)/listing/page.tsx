@@ -58,7 +58,7 @@ export default function Listing() {
                         ) : (
                             <label>
                                 <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} multiple
+                                <input type="file" onChange={productImageFile} multiple accept="image/*"
                                        className="w-full h-full cursor-pointer opacity-0"/>
                             </label>
                         )}
