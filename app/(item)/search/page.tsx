@@ -49,12 +49,12 @@ export default function Search() {
                 case "oldest":
                     filtered.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
                     break
-                case "likes":
-                    filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0))
-                    break
-                case "comments":
-                    filtered.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0))
-                    break
+                // case "likes":
+                //   filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0))
+                //   break
+                // case "comments":
+                //   filtered.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0))
+                //   break
                 default: // newest
                     filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
             }
@@ -158,8 +158,8 @@ export default function Search() {
                         >
                             <option value="newest">新しい順</option>
                             <option value="oldest">古い順</option>
-                            <option value="likes">いいね！の多い順</option>
-                            <option value="comments">コメントの多い順</option>
+                            {/* <option value="likes">いいね！の多い順</option> */}
+                            {/* <option value="comments">コメントの多い順</option> */}
                         </select>
                         <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text" />
                     </div>
@@ -190,7 +190,7 @@ export default function Search() {
                         <button
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === 1
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
@@ -214,7 +214,7 @@ export default function Search() {
                         <button
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === totalPages
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
