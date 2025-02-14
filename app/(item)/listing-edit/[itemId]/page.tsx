@@ -49,7 +49,7 @@ export default function Listing() {
                 <h1 className="text-4xl font-normal mb-[30px] text-center">
                     出品アイテム情報変更
                 </h1>
-                <h1 className="text-[1.1rem]">交換アイテムの画像</h1>
+                <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     {[...Array(5)].map((_, i) => (
                         <div key={i}
