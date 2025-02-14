@@ -1,5 +1,5 @@
 "use client"
-import {Camera} from 'lucide-react'
+import {Camera, Trash2} from 'lucide-react'
 import React, {useEffect, useState} from 'react';
 import Image from "next/image"
 import requestItemSA from "@/app/utlis/item/requestItem";
@@ -25,6 +25,11 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
             }
             render.readAsDataURL(file);
         }
+    };
+
+    // 出品ボタンがされたときの出品処理
+    const removeImage = () => {
+        setItemImage("");
     };
 
     // 交換申請ボタンが押されたときのリクエスト処理
@@ -60,25 +65,28 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
     return (
         <div>
             <div className="p-5 rounded-[20px] shadow-neumorph">
-                <h1 className="text-4xl font-normal mb-[30px] text-center">
-                    アイテム交換申請
-                </h1>
+                <h1 className="text-4xl font-normal mb-[30px] text-center">アイテム交換申請</h1>
                 <h1 className="text-[1.1rem]">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div
                         className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
-                        {/*<Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>*/}
-                        {itemImage ?
-                            <Image className={"rounded-[20px]"} src={itemImage} width={220} height={220} alt={"選択した商品画像"}/>
-                            :
+                        {itemImage ? (
+                            <div className="relative">
+                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
+                                       alt="選択した商品画像"/>
+                                <button onClick={removeImage}
+                                        className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition">
+                                    <Trash2 size={20}/>
+                                </button>
+                            </div>
+                        ) : (
                             <label>
                                 <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} multiple accept="image/*"
+                                <input type="file" onChange={productImageFile} accept="image/*"
                                        className="w-full h-full cursor-pointer opacity-0"/>
                             </label>
-                        }
+                        )}
                     </div>
-
                 </div>
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
