@@ -1,27 +1,26 @@
 "use server"
 
 import {connectDB} from "@/app/lib/mongodb";
-import {Item} from "@/app/models/Item";
+import {Item, ItemType} from "@/app/models/Item";
 import {Order, OrderType} from "@/app/models/Order";
 import fetchUser from "@/app/utlis/user/fetchUser";
 
 const createOrder = async (token: string, listingItemId: string, requestItemId: string): Promise<OrderType|null> => {
     await connectDB();
-    console.log('-----createOrder-----\n\n\n\n');
     try {
         const requestUser = await fetchUser(token);
-        console.log('if 1: ', Boolean(requestUser));
         if (!requestUser) return null;
         const requestUserId = requestUser._id.toString();
 
-        const listingItem = await Item.findOne({_id: listingItemId, itemStatus: 'listing'});
-        const requestItem = await Item.findOne({_id: requestItemId, itemStatus: 'request', listingUserId: requestUserId});
-        console.log('if 2: ',Boolean(listingItem), Boolean(requestItem));
+        const listingItem = await Item.findOne({_id: listingItemId, itemStatus: 'listing'}) as ItemType | null;
+        const requestItem = await Item.findOne({_id: requestItemId, itemStatus: 'request', listingUserId: requestUserId}) as ItemType | null;
 
         if (listingItem && requestItem) {
+            const listingUserId = listingItem.listingUserId;
             const newOrder = await Order.create({
                 orderStatus: 'pending_approval',
                 listingItemId,
+                listingUserId,
                 requestItemId,
                 requestUserId,
             });
@@ -35,5 +34,4 @@ const createOrder = async (token: string, listingItemId: string, requestItemId: 
         return null;
     }
 }
-
 export default createOrder
