@@ -15,7 +15,14 @@ import fetchItemById from "@/app/utlis/item/fetchItemById";
 export default function MyPage() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
     const [listedItems, setListedItems] = useState<ItemType[]>([]);
-    const [requestedItems, setRequestedItems] = useState<ItemType[]>([]);
+    const [requestData, setRequestData] = useState<{listingItem: ItemType, requestItem: ItemType}[]>([]);
+
+    // const reuqestData = [
+    //     {
+    //         listingItem: item,
+    //         requestItem: item,
+    //     }
+    // ]
 
     // const wishlistItems = [
     //     {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
@@ -48,17 +55,22 @@ export default function MyPage() {
             fetchListedItemData();
 
             // ユーザーへの交換リクエスト取得処理
-            const fetchListedOrdersData = async () => {
-                const response = await fetchOrdersByUser(token);
-                if (response !== null) {
+            const fetchRequestData = async () => {
+                const orders = await fetchOrdersByUser(token);
+                if (orders !== null) {
+                    const requestData = (await Promise.all(
+                        orders.map(async (order) => {
+                            const listingItem = await fetchItemById(order.listingItemId);
+                            const requestItem = await fetchItemById(order.requestItemId);
 
-                    const items = response.map(async order => {
-                        return await fetchItemById(order.listingItemId, 'listing');
-                    }).filter(item => item !== null);
-                    setRequestedItems(items);
+                            if (!listingItem || !requestItem) return null;
+                            return { listingItem, requestItem };
+                        })
+                    )).filter(req => req !== null);
+                    setRequestData(requestData);
                 }
             }
-            fetchListedOrdersData();
+            fetchRequestData();
 
             // ユーザーのいいねアイテム取得処理
             const likeItemData = async () => {
@@ -185,30 +197,39 @@ export default function MyPage() {
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">交換リクエスト</h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                            {listedItems.map((item, index) => (
-                                <Link href={`/item-info/${item._id.toString()}`} className="block"
-                                      key={item._id.toString()}>
-                                    <div key={index}
-                                         className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                            {requestData.map((request, index) => {
+                                const listingItem = request.listingItem;
+                                const requestItem = request.requestItem;
+                                return (
+                                    <Link href={`/item-info/${listingItem._id.toString()}`} className="block"
+                                          key={listingItem._id.toString()}>
+                                        <div key={index}
+                                             className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
-                                        <div className="aspect-square rounded-xl overflow-hidden mb-2">
-                                            <Image
-                                                src={item?.itemImage ? item?.itemImage : "/images/item_01.jpg"}
-                                                alt={item.itemName}
-                                                width={150}
-                                                height={150}
-                                                className="object-cover w-full h-full"
-                                            />
+                                            <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                                <Image
+                                                    src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
+                                                    alt={listingItem.itemName}
+                                                    width={150}
+                                                    height={150}
+                                                    className="object-cover w-full h-full"
+                                                />
+                                            </div>
+                                            <p className="mt-[3px] p-[5px] break-words max-w-md truncate">
+                                                交換元:　{listingItem.itemName}
+                                            </p>
+                                            <p className="mt-[3px] p-[5px] break-words max-w-md truncate">
+                                                交換先:　{requestItem.itemName}
+                                            </p>
+                                            {/*<button*/}
+                                            {/*    className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">*/}
+                                            {/*    <Zap className="mr-1" size={12}/>*/}
+                                            {/*    ブースト*/}
+                                            {/*</button>*/}
                                         </div>
-                                        <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{item.itemName}</p>
-                                        {/*<button*/}
-                                        {/*    className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">*/}
-                                        {/*    <Zap className="mr-1" size={12}/>*/}
-                                        {/*    ブースト*/}
-                                        {/*</button>*/}
-                                    </div>
-                                </Link>
-                            ))}
+                                    </Link>
+                                )
+                            })}
                         </div>
                     </div>
                     <div className="mb-10">
