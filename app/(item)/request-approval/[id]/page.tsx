@@ -64,7 +64,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
         } catch (err) {
             console.log(err)
         }
-        }, [orderId, router]
+        }, [orderId, router, loginUserData]
     );
 
     return (
