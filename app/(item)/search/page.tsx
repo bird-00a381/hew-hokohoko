@@ -1,12 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import {useEffect, useState} from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
-import type { ItemType } from "@/app/models/Item"
+import {ChevronDown, ChevronUp, ChevronLeft, ChevronRight} from "lucide-react"
+import type {ItemType} from "@/app/models/Item"
 import fetchItems from "@/app/utlis/item/fetchItems"
-import { useSearchParams } from "next/navigation"
+import {useSearchParams} from "next/navigation"
 
 export default function Search() {
     const [selectedCategory, setSelectedCategory] = useState("")
@@ -87,7 +87,7 @@ export default function Search() {
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
                         >
                             カテゴリから探す
-                            {isCategoryOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                            {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isCategoryOpen && (
                             <div className="mt-3 space-y-2 pl-2">
@@ -114,7 +114,7 @@ export default function Search() {
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
                         >
                             アイテムの状態
-                            {isConditionOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                            {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isConditionOpen && (
                             <div className="mt-3 space-y-2 pl-2">
@@ -161,14 +161,17 @@ export default function Search() {
                             {/* <option value="likes">いいね！の多い順</option> */}
                             {/* <option value="comments">コメントの多い順</option> */}
                         </select>
-                        <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text" />
+                        <ChevronDown
+                            className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text"/>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     {paginatedItems?.map((itemContent) => (
-                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block" key={itemContent._id.toString()}>
-                            <div className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
+                              key={itemContent._id.toString()}>
+                            <div
+                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                 <div className="relative h-[150px] rounded-[4px]">
                                     <Image
                                         src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
@@ -196,9 +199,9 @@ export default function Search() {
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronLeft size={20} />
+                            <ChevronLeft size={20}/>
                         </button>
-                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                        {Array.from({length: totalPages}, (_, i) => i + 1).map((pageNum) => (
                             <button
                                 key={pageNum}
                                 onClick={() => handlePageChange(pageNum)}
@@ -220,7 +223,7 @@ export default function Search() {
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronRight size={20} />
+                            <ChevronRight size={20}/>
                         </button>
                     </div>
                 )}

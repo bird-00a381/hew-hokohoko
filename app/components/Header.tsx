@@ -1,10 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Search, Bell, User, PlusCircle, LogIn } from "lucide-react"
-import { useEffect, useState } from "react"
-import type { UserType } from "@/app/models/User"
+import {useRouter} from "next/navigation"
+import {Search, Bell, User, PlusCircle, LogIn} from "lucide-react"
+import {useEffect, useState} from "react"
+import type {UserType} from "@/app/models/User"
 import fetchUser from "@/app/utlis/user/fetchUser"
 
 export default function Header() {
@@ -32,7 +32,8 @@ export default function Header() {
     }
 
     return (
-        <header className="flex justify-between items-center px-8 py-4 bg-bg rounded-full shadow-neumorph w-full max-w-[1200px] mx-auto my-[50px] box-border">
+        <header
+            className="flex justify-between items-center px-8 py-4 bg-bg rounded-full shadow-neumorph w-full max-w-[1200px] mx-auto my-[50px] box-border">
             <Link href="/" className="text-4xl font-bold text-text no-underline">
                 ほこほこ
             </Link>
@@ -49,24 +50,24 @@ export default function Header() {
                         type="submit"
                         className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-transparent border-none cursor-pointer p-1 shadow-none hover:shadow-none focus:shadow-none"
                     >
-                        <Search className="text-text" />
+                        <Search className="text-text"/>
                     </button>
                 </form>
                 <div className="flex items-center gap-6">
                     <Link href="/notifications" className="text-text">
-                        <Bell size={24} />
+                        <Bell size={24}/>
                     </Link>
                     {loginUserData ? (
                         <Link href="/listing" className="text-text">
-                            <PlusCircle size={24} />
+                            <PlusCircle size={24}/>
                         </Link>
                     ) : (
                         <Link href="/login" className="text-text">
-                            <LogIn size={24} />
+                            <LogIn size={24}/>
                         </Link>
                     )}
                     <Link href="/mypage" className="text-text relative">
-                        <User size={24} className="text-text" />
+                        <User size={24} className="text-text"/>
                     </Link>
                 </div>
             </div>
