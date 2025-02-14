@@ -16,14 +16,14 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
     const [itemImage, setItemImage] = useState<string>("")
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const files = e.target.files
+        const files = e.target.files;
         if (files && files.length > 0) {
-            const file = files[0]
-            const render = new FileReader()
+            const file = files[0];
+            const render = new FileReader();
             render.onloadend = () => {
-                setItemImage(render.result as string)
+                setItemImage(render.result as string);
             }
-            render.readAsDataURL(file)
+            render.readAsDataURL(file);
         }
     };
 
@@ -73,7 +73,7 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
                             :
                             <label>
                                 <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} multiple
+                                <input type="file" onChange={productImageFile} multiple accept="image/*"
                                        className="w-full h-full cursor-pointer opacity-0"/>
                             </label>
                         }
