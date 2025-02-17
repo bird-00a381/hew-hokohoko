@@ -47,9 +47,6 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             try {
                 const order = await fetchOrderById(orderId);
                 if (order?.orderStatus === 'pending_approval') {
-                    console.log('listingUserId: ', order.listingUserId);
-                    console.log('loginUserData: ', loginUserData?._id);
-
                     if (order.listingUserId !== loginUserData._id.toString()) {
                         return router.push('/');
                     }
@@ -78,7 +75,14 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
         e.preventDefault();
         const isCancel = window.confirm('本当にお断りしますか？');
         if (isCancel && loginUserData && orderId) {
-            listingCancelOrder(loginUserData?._id.toString(), orderId);
+            const cancel = async () => {
+                const result = await listingCancelOrder(loginUserData?._id.toString(), orderId);
+                if (result) {
+                    window.alert('お断りしました。');
+                    router.push('/');
+                }
+            }
+            cancel();
         }
     }
 
