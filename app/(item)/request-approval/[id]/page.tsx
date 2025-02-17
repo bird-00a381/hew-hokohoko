@@ -44,7 +44,8 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     const order = await fetchOrderById(orderId);
                     if (order?.orderStatus === 'pending_approval') {
                         if (order.listingUserId !== loginUserData?._id.toString()) {
-                            return router.push('/');
+                            console.log('所有者ではない')
+                            // return router.push('/');
                         }
                         const listingItem = await fetchItemById(order.listingItemId);
                         const requestItem = await fetchItemById(order.requestItemId);
@@ -56,7 +57,8 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                             setListingUser(listingUser);
                         }
                     } else {
-                        return router.push('/');
+                        console.log('承認待ちではない')
+                        // return router.push('/');
                     }
                 }
             }
