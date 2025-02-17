@@ -27,7 +27,6 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
     useEffect(() => {
         const token = localStorage.getItem('token');
-        // ログイン中の場合
         if (token) {
             // ユーザー情報取得処理
             const fetchUserData = async () => {
@@ -38,36 +37,42 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             };
             fetchUserData();
         }
-        try {
-            const detailItem = async () => {
-                if (orderId) {
-                    const order = await fetchOrderById(orderId);
-                    if (order?.orderStatus === 'pending_approval') {
-                        if (order.listingUserId !== loginUserData?._id.toString()) {
-                            console.log('所有者ではない')
-                            // return router.push('/');
-                        }
-                        const listingItem = await fetchItemById(order.listingItemId);
-                        const requestItem = await fetchItemById(order.requestItemId);
-                        const listingUser = await fetchUserById(order.listingUserId);
+    }, []); // 初回のみ実行
 
-                        if (listingItem && requestItem && listingUser) {
-                            setListingItem(listingItem);
-                            setRequestItem(requestItem);
-                            setListingUser(listingUser);
-                        }
-                    } else {
-                        console.log('承認待ちではない')
-                        // return router.push('/');
+    useEffect(() => {
+        if (!loginUserData || !orderId) return; // ログイン情報が取得できるまで待つ
+
+        const fetchOrderDetails = async () => {
+            try {
+                const order = await fetchOrderById(orderId);
+                if (order?.orderStatus === 'pending_approval') {
+                    console.log('listingUserId: ', order.listingUserId);
+                    console.log('loginUserData: ', loginUserData?._id);
+
+                    if (order.listingUserId !== loginUserData._id.toString()) {
+                        return router.push('/');
                     }
+
+                    const listingItem = await fetchItemById(order.listingItemId);
+                    const requestItem = await fetchItemById(order.requestItemId);
+                    const listingUser = await fetchUserById(order.listingUserId);
+
+                    if (listingItem && requestItem && listingUser) {
+                        setListingItem(listingItem);
+                        setRequestItem(requestItem);
+                        setListingUser(listingUser);
+                    }
+                } else {
+                    return router.push('/');
                 }
+            } catch (err) {
+                console.log(err);
             }
-            detailItem();
-        } catch (err) {
-            console.log(err)
-        }
-        }, [orderId, router, loginUserData]
-    );
+        };
+
+        fetchOrderDetails();
+    }, [orderId, loginUserData, router]); // loginUserData が取得されたら実行
+
 
     return (
         <div>
@@ -97,7 +102,8 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                 </div>
 
 
-            </div><div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+            </div>
+            <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                 <div className="col-span-1">
                     <div className="grid grid-cols-4 gap-6 h-[500px]">
                         <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
@@ -112,42 +118,6 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                                 />
                             }
                         </div>
-                        {/*<div className="relative rounded-[10px] shadow-neumorph">*/}
-                        {/*    <Image*/}
-                        {/*        src="/images/item_00.jpg"*/}
-                        {/*        alt="サムネイル1"*/}
-                        {/*        layout="fill"*/}
-                        {/*        objectFit="contain"*/}
-                        {/*        className="rounded-[10px]"*/}
-                        {/*    />*/}
-                        {/*</div>*/}
-                        {/*<div className="relative rounded-[10px] shadow-neumorph">*/}
-                        {/*    <Image*/}
-                        {/*        src="/images/item_00.jpg"*/}
-                        {/*        alt="サムネイル2"*/}
-                        {/*        layout="fill"*/}
-                        {/*        objectFit="contain"*/}
-                        {/*        className="rounded-[10px]"*/}
-                        {/*    />*/}
-                        {/*</div>*/}
-                        {/*<div className="relative rounded-[10px] shadow-neumorph">*/}
-                        {/*    <Image*/}
-                        {/*        src="/images/item_00.jpg"*/}
-                        {/*        alt="サムネイル3"*/}
-                        {/*        layout="fill"*/}
-                        {/*        objectFit="contain"*/}
-                        {/*        className="rounded-[10px]"*/}
-                        {/*    />*/}
-                        {/*</div>*/}
-                        {/*<div className="relative rounded-[10px] shadow-neumorph">*/}
-                        {/*    <Image*/}
-                        {/*        src="/images/item_00.jpg"*/}
-                        {/*        alt="サムネイル3"*/}
-                        {/*        layout="fill"*/}
-                        {/*        objectFit="contain"*/}
-                        {/*        className="rounded-[10px]"*/}
-                        {/*    />*/}
-                        {/*</div>*/}
                     </div>
                 </div>
                 <div className="relative p-5 flex flex-col justify-between">
