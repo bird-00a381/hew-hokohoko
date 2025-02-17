@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Edit, User, LogIn, ArrowLeft} from 'lucide-react'
+import {PlusCircle, LogOut, Edit, User, LogIn} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -17,12 +17,6 @@ export default function MyPage() {
     const [listedItems, setListedItems] = useState<ItemType[]>([]);
     const [requestData, setRequestData] = useState<{listingItem: ItemType, requestItem: ItemType, orderId: string}[]>([]);
 
-    // const reuqestData = [
-    //     {
-    //         listingItem: item,
-    //         requestItem: item,
-    //     }
-    // ]
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -269,6 +263,7 @@ export default function MyPage() {
                     {/*</div>*/}
                 </>
             )}
+
         </div>
     )
 }
