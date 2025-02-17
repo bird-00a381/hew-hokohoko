@@ -12,6 +12,7 @@ import fetchOrderById from "@/app/utlis/order/fetchOrderById";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 import fetchUserById from "@/app/utlis/user/fetchUserById";
 import {useRouter} from "next/navigation";
+import listingCancelOrder from "@/app/utlis/order/listingCancelOrder";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
@@ -73,6 +74,13 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
         fetchOrderDetails();
     }, [orderId, loginUserData, router]); // loginUserData が取得されたら実行
 
+    const handleCancelClick = (e: React.MouseEvent) => {
+        e.preventDefault();
+        const isCancel = window.confirm('本当にお断りしますか？');
+        if (isCancel && loginUserData && orderId) {
+            listingCancelOrder(loginUserData?._id.toString(), orderId);
+        }
+    }
 
     return (
         <div>
@@ -144,7 +152,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                             </button>
                         </Link>
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
-                            <button
+                            <button onClick={handleCancelClick}
                                 className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 お断り
                             </button>
