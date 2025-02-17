@@ -7,7 +7,7 @@ import {useRouter} from "next/navigation";
 import createOrder from "@/app/utlis/order/createOrder";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
 
-export default function Request({params}: {params:Promise<{id: string | null}>}) {
+export default function Request({params}: { params: Promise<{ id: string | null }> }) {
     const unwrappedParams = React.use(params);
     const listingItemId = unwrappedParams.id ? unwrappedParams.id.toString() : null;
     const router = useRouter();
@@ -33,10 +33,10 @@ export default function Request({params}: {params:Promise<{id: string | null}>})
     };
 
     // 交換申請ボタンが押されたときのリクエスト処理
-    const handleRequest = async (e:React.FormEvent) => {
+    const handleRequest = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem("token");
-        console.log('listingItemId: ',listingItemId);
+        console.log('listingItemId: ', listingItemId);
 
         if (token && listingItemId) {
             const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage);
