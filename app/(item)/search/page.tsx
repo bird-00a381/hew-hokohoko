@@ -90,7 +90,7 @@ export default function Search() {
                             {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isCategoryOpen && (
-                            <div className="mt-3 space-y-2 pl-2">
+                            <div className="mt-3 space-y-3 pl-2">
                                 {["カプセルトイ", "グッズ", "衣類", "本・マンガ", "おもちゃ・フィギュア"].map((category) => (
                                     <button
                                         key={category}
@@ -117,7 +117,7 @@ export default function Search() {
                             {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isConditionOpen && (
-                            <div className="mt-3 space-y-2 pl-2">
+                            <div className="mt-3 space-y-3 pl-2">
                                 {["新品・未使用", "目立った傷や汚れなし", "傷や汚れあり", "全体的に状態が悪い"].map((condition) => (
                                     <button
                                         key={condition}
