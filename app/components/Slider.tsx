@@ -20,7 +20,7 @@ export default function Slider () {
                     } as React.CSSProperties}>
                     <SwiperSlide>
                         <Image
-                            src="/images/item_01.jpg"
+                            src="/images/info_01.png"
                             alt="Featured item 1"
                             layout="fill"
                             objectFit="cover"
@@ -29,7 +29,7 @@ export default function Slider () {
                     </SwiperSlide>
                     <SwiperSlide>
                         <Image
-                            src="/images/item_02.jpg"
+                            src="/images/info_01.png"
                             alt="Featured item 2"
                             layout="fill"
                             objectFit="cover"
@@ -38,7 +38,7 @@ export default function Slider () {
                     </SwiperSlide>
                     <SwiperSlide>
                         <Image
-                            src="/images/item_03.jpg"
+                            src="/images/info_01.png"
                             alt="Featured item 3"
                             layout="fill"
                             objectFit="cover"
