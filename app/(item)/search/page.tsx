@@ -154,7 +154,7 @@ export default function Search() {
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
-                            className="appearance-none p-4 rounded-full bg-bg text-text pr-8 shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
+                            className="appearance-none p-4 pr-12 rounded-full bg-bg text-text pr-8 shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             <option value="newest">新しい順</option>
                             <option value="oldest">古い順</option>
