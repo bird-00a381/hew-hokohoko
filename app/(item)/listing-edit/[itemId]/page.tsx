@@ -1,16 +1,30 @@
 "use client"
 
-import {Camera} from 'lucide-react'
-import {useState} from "react";
+import {Camera, Trash2} from 'lucide-react'
+import React, {useState} from "react";
 import listingItemEditSA from "@/app/utlis/item/listingItemEditSA";
 import listingItemDeleteSA from "@/app/utlis/item/listingItemDeleteSA";
+import Image from "next/image";
 
 export default function Listing() {
 
     const [itemName, setItemName] = useState<string>("")
     const [itemDesc, setItemDesc] = useState<string>("")
+    const [itemImage, setItemImage] = useState<string>("");
 
-    const itemId = "678a05a6fd7e81367ea8bde5"
+    const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files;
+        if (files && files.length > 0) {
+            const file = files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setItemImage(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    // const itemId = "678a05a6fd7e81367ea8bde5"
     // 消さないで
     // const query = new URLSearchParams(window.location.search);
     // const itemId = query.get('item_id');
@@ -30,7 +44,7 @@ export default function Listing() {
     const handleListingEdit = async () => {
         const token = await localStorage.getItem("token")
         const response = await listingItemEditSA(JSON.parse(token!), itemId, itemName, itemDesc)
-        window.location.href = ("/listing-edit/678a05a6fd7e81367ea8bde5")
+        // window.location.href = ("/listing-edit/678a05a6fd7e81367ea8bde5")
         // window.location.href = (`/listing-edit/${itemId}`)
         console.log(response)
     }
@@ -40,6 +54,10 @@ export default function Listing() {
         const response = await listingItemDeleteSA(JSON.parse(token!), itemId)
         console.log(response)
     }
+
+    const removeImage = () => {
+        setItemImage("");
+    };
 
 
     return (
@@ -51,13 +69,28 @@ export default function Listing() {
                 </h1>
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
-                    {[...Array(5)].map((_, i) => (
-                        <div key={i}
-                             className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
-                            <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                            <input type="file" multiple className="w-full h-full cursor-pointer opacity-0"/>
-                        </div>
-                    ))}
+                    <div
+                        className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        {itemImage ? (
+                            <div className="relative">
+                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
+                                       alt="選択した商品画像"/>
+                                <button
+                                    onClick={removeImage}
+                                    className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
+                                >
+                                    <Trash2 size={20}/>
+                                </button>
+                            </div>
+                        ) : (
+                            <label>
+                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
+                                <input type="file" onChange={productImageFile} multiple accept="image/*"
+                                       className="w-full h-full cursor-pointer opacity-0"/>
+                            </label>
+                        )}
+                    </div>
+
                 </div>
             </div>
 
