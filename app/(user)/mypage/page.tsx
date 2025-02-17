@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Edit, User, LogIn} from 'lucide-react'
+import {PlusCircle, LogOut, Edit, User, LogIn, ArrowRight} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -140,28 +140,6 @@ export default function MyPage() {
                                 </Link>
                             )}
                         </div>
-                        {/*<div className="flex flex-wrap md:justify-start gap-4">*/}
-                        {/*    <Link href={"/profile-edit"}>*/}
-                        {/*    <button*/}
-                        {/*        className="flex items-center space-x-2">*/}
-                        {/*        <Edit size={20}/>*/}
-                        {/*        <span>プロフィール編集</span>*/}
-                        {/*    </button>*/}
-                        {/*    </Link>*/}
-                        {/*    <Link href={"/listing"}>*/}
-                        {/*        <button*/}
-                        {/*            className="flex items-center space-x-2">*/}
-                        {/*            <PlusCircle size={20}/>*/}
-                        {/*            <span>出品する</span>*/}
-                        {/*        </button>*/}
-                        {/*    </Link>*/}
-                        {/*    <button*/}
-                        {/*        onClick={handleLogout}*/}
-                        {/*        className="flex items-center space-x-2">*/}
-                        {/*        <LogOut size={20}/>*/}
-                        {/*        <span>ログアウト</span>*/}
-                        {/*    </button>*/}
-                        {/*</div>*/}
                     </div>
                 </div>
             </div>
@@ -198,38 +176,46 @@ export default function MyPage() {
                         </div>
                     </div>
                     <div className="mb-10">
-                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">交換リクエスト</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
+                            交換リクエスト
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {requestData.map((request, index) => {
-                                const listingItem = request.listingItem;
-                                const requestItem = request.requestItem;
-                                const orderId = request.orderId;
+                                const listingItem = request.listingItem
+                                const requestItem = request.requestItem
+                                const orderId = request.orderId
                                 return (
-                                    <Link href={`/request-approval/${orderId}`} className="block"
-                                          key={`${orderId}`}>
-                                        <div key={index}
-                                             className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
-
-                                            <div className="aspect-square rounded-xl overflow-hidden mb-2">
-                                                <Image
-                                                    src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
-                                                    alt={listingItem.itemName}
-                                                    width={150}
-                                                    height={150}
-                                                    className="object-cover w-full h-full"
-                                                />
+                                    <Link href={`/request-approval/${orderId}`} className="block" key={`${orderId}`}>
+                                        <div className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                            <div className="flex items-center justify-between">
+                                                <div className="w-[45%]">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                                        <Image
+                                                            src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
+                                                            alt={listingItem.itemName}
+                                                            width={150}
+                                                            height={150}
+                                                            className="object-cover w-full h-full"
+                                                        />
+                                                    </div>
+                                                    <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{listingItem.itemName}</p>
+                                                </div>
+                                                <div className="flex items-center justify-center w-[10%]">
+                                                    <ArrowRight className="text-text" size={24} />
+                                                </div>
+                                                <div className="w-[45%]">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                                        <Image
+                                                            src={requestItem?.itemImage ? requestItem?.itemImage : "/images/item_01.jpg"}
+                                                            alt={requestItem.itemName}
+                                                            width={150}
+                                                            height={150}
+                                                            className="object-cover w-full h-full"
+                                                        />
+                                                    </div>
+                                                    <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
+                                                </div>
                                             </div>
-                                            <p className="mt-[3px] p-[5px] break-words max-w-md truncate">
-                                                交換元:　{listingItem.itemName}
-                                            </p>
-                                            <p className="mt-[3px] p-[5px] break-words max-w-md truncate">
-                                                交換先:　{requestItem.itemName}
-                                            </p>
-                                            {/*<button*/}
-                                            {/*    className="w-full flex items-center justify-center px-3 py-1 bg-background text-text text-xs rounded-full shadow-neumorph hover:shadow-input focus:shadow-input-focus transition-all duration-300">*/}
-                                            {/*    <Zap className="mr-1" size={12}/>*/}
-                                            {/*    ブースト*/}
-                                            {/*</button>*/}
                                         </div>
                                     </Link>
                                 )
