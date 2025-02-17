@@ -10,12 +10,12 @@ import {ItemType} from "@/app/models/Item";
 import {UserType} from "@/app/models/User";
 import Link from "next/link";
 import fetchOrderByUser from "@/app/utlis/order/fetchOrdersByUser";
-import fetchItemById from "@/app/utlis/item/fetchItemById";
+import fetchItemsByIds from "@/app/utlis/item/fetchItemsByIds";
 
 export default function MyPage() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
     const [listedItems, setListedItems] = useState<ItemType[]>([]);
-    const [requestData, setRequestData] = useState<{listingItem: ItemType, requestItem: ItemType}[]>([]);
+    const [requestData, setRequestData] = useState<{listingItem: ItemType, requestItem: ItemType, orderId: string}[]>([]);
 
     // const reuqestData = [
     //     {
@@ -58,16 +58,19 @@ export default function MyPage() {
             const fetchRequestData = async () => {
                 const orders = await fetchOrderByUser(token);
                 if (orders !== null) {
-                    const requestData = (await Promise.all(
-                        orders.map(async (order) => {
-                            const listingItem = await fetchItemById(order.listingItemId);
-                            const requestItem = await fetchItemById(order.requestItemId);
+                    const itemIds = Array.from(new Set(orders.flatMap(order => [order.listingItemId, order.requestItemId])));
+                    const itemsMap = await fetchItemsByIds(itemIds);
+                    if (itemsMap !== null) {
+                        const requestData = orders.map(order => {
+                            const listingItem = itemsMap.find(item => item._id.toString() === order.listingItemId);
+                            const requestItem = itemsMap.find(item => item._id.toString() === order.requestItemId);
 
                             if (!listingItem || !requestItem) return null;
-                            return { listingItem, requestItem };
-                        })
-                    )).filter(req => req !== null);
-                    setRequestData(requestData);
+                            return { listingItem, requestItem, orderId: order._id.toString() };
+                        }).filter(req => req !== null);
+                        setRequestData(requestData);
+                    }
+
                 }
             }
             fetchRequestData();
@@ -170,7 +173,7 @@ export default function MyPage() {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
-                                      key={item._id.toString()}>
+                                      key={`listing_${item._id.toString()}`}>
                                     <div key={index}
                                          className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
@@ -200,9 +203,10 @@ export default function MyPage() {
                             {requestData.map((request, index) => {
                                 const listingItem = request.listingItem;
                                 const requestItem = request.requestItem;
+                                const orderId = request.orderId;
                                 return (
-                                    <Link href={`/item-info/${listingItem._id.toString()}`} className="block"
-                                          key={listingItem._id.toString()}>
+                                    <Link href={`/request-approval/${orderId}`} className="block"
+                                          key={`${orderId}`}>
                                         <div key={index}
                                              className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
@@ -237,7 +241,7 @@ export default function MyPage() {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
-                                      key={item._id.toString()}>
+                                      key={`like_${item._id.toString()}`}>
                                     <div key={index}
                                          className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
