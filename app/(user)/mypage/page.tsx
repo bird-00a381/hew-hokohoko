@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Edit, User, LogIn, ArrowRight} from 'lucide-react'
+import {PlusCircle, LogOut, Edit, User, LogIn, ArrowLeft} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -23,13 +23,6 @@ export default function MyPage() {
     //         requestItem: item,
     //     }
     // ]
-
-    // const wishlistItems = [
-    //     {name: "欲しいアイテム1", image: "/images/item_01.jpg"},
-    //     {name: "欲しいアイテム2", image: "/images/item_01.jpg"},
-    //     {name: "欲しいアイテム3", image: "/images/item_01.jpg"},
-    //     {name: "欲しいアイテム4", image: "/images/item_01.jpg"},
-    // ];
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -175,21 +168,23 @@ export default function MyPage() {
                             ))}
                         </div>
                     </div>
+
+                    {/*交換リクエスト*/}
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             交換リクエスト
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {requestData.map((request, index) => {
-                                const listingItem = request.listingItem
-                                const requestItem = request.requestItem
+                                const listingItem = request.listingItem // 自分が出品したアイテム
+                                const requestItem = request.requestItem // 提案されたアイテム
                                 const orderId = request.orderId
                                 return (
-                                    <Link href={`/request-approval/${orderId}`} className="block" key={`${orderId}`}>
+                                    <Link href={`/request-approval/${orderId}`} className="block" key={`${orderId}_${index}`}>
                                         <div className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                             <div className="flex items-center justify-between">
                                                 <div className="w-[45%]">
-                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={listingItem.itemName}
@@ -198,13 +193,14 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
+                                                    <p className="mt-[3px] px-[5px] font-bold">出品したアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{listingItem.itemName}</p>
                                                 </div>
-                                                <div className="flex items-center justify-center w-[10%]">
-                                                    <ArrowRight className="text-text" size={24} />
+                                                <div className="flex items-center justify-center w-[10%] self-start mt-[20%]">
+                                                    <ArrowLeft className="text-text" size={24} />
                                                 </div>
                                                 <div className="w-[45%]">
-                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={requestItem?.itemImage ? requestItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={requestItem.itemName}
@@ -213,6 +209,7 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
+                                                    <p className="mt-[3px] px-[5px] font-bold">提案されたアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
                                                 </div>
                                             </div>
@@ -272,7 +269,6 @@ export default function MyPage() {
                     {/*</div>*/}
                 </>
             )}
-
         </div>
     )
 }
