@@ -1,8 +1,9 @@
 import mongoose, {ObjectId} from "mongoose";
 
+export type OrderStatus = 'pending_approval' | 'approved' | 'canceled'
 export interface OrderType {
     _id: ObjectId;
-    orderStatus: 'pending_approval' | 'approved' | 'canceled';
+    orderStatus: OrderStatus;
     listingItemId: string;
     listingUserId: string;
     requestItemId: string;
