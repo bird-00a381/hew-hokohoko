@@ -11,12 +11,28 @@ import {UserType} from "@/app/models/User";
 import Link from "next/link";
 import fetchOrderByUser from "@/app/utlis/order/fetchOrdersByUser";
 import fetchItemsByIds from "@/app/utlis/item/fetchItemsByIds";
+import fetchOrdersByRequestUser from "@/app/utlis/order/fetchOrdersByRequestUser";
+import {OrderType} from "@/app/models/Order";
 
 export default function MyPage() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
     const [listedItems, setListedItems] = useState<ItemType[]>([]);
     const [requestData, setRequestData] = useState<{listingItem: ItemType, requestItem: ItemType, orderId: string}[]>([]);
+    const [requestedData, setRequestedData] = useState<{listingItem: ItemType, requestItem: ItemType, orderId: string}[]>([]);
 
+    // 注文から商品データを取得する関数
+    const mapRequestData = async (orders: OrderType[]) => {
+        const itemIds = Array.from(new Set(orders.flatMap(order => [order.listingItemId, order.requestItemId])));
+        const itemsMap = await fetchItemsByIds(itemIds);
+        if (itemsMap === null) return null;
+        return orders.map(order => {
+            const listingItem = itemsMap.find(item => item._id.toString() === order.listingItemId);
+            const requestItem = itemsMap.find(item => item._id.toString() === order.requestItemId);
+
+            if (!listingItem || !requestItem) return null;
+            return { listingItem, requestItem, orderId: order._id.toString() };
+        }).filter(req => req !== null);
+    }
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -32,6 +48,8 @@ export default function MyPage() {
             };
             fetchUserData();
 
+
+
             // ユーザーの出品アイテム取得処理
             const fetchListedItemData = async () => {
                 const response = await fetchListedItems(token);
@@ -45,22 +63,23 @@ export default function MyPage() {
             const fetchRequestData = async () => {
                 const orders = await fetchOrderByUser(token);
                 if (orders !== null) {
-                    const itemIds = Array.from(new Set(orders.flatMap(order => [order.listingItemId, order.requestItemId])));
-                    const itemsMap = await fetchItemsByIds(itemIds);
-                    if (itemsMap !== null) {
-                        const requestData = orders.map(order => {
-                            const listingItem = itemsMap.find(item => item._id.toString() === order.listingItemId);
-                            const requestItem = itemsMap.find(item => item._id.toString() === order.requestItemId);
-
-                            if (!listingItem || !requestItem) return null;
-                            return { listingItem, requestItem, orderId: order._id.toString() };
-                        }).filter(req => req !== null);
-                        setRequestData(requestData);
-                    }
-
+                    const data = await mapRequestData(orders);
+                    if (data !== null) setRequestData(data);
                 }
             }
             fetchRequestData();
+
+
+            // ユーザーが行ったリクエスト取得処理
+            const fetchRequestedData = async () => {
+                const orders = await fetchOrdersByRequestUser(token);
+                if (orders !== null) {
+                    const data = await mapRequestData(orders);
+                    if (data !== null) setRequestedData(data);
+                }
+            }
+            fetchRequestedData();
+
 
             // ユーザーのいいねアイテム取得処理
             const likeItemData = async () => {
@@ -163,7 +182,7 @@ export default function MyPage() {
                         </div>
                     </div>
 
-                    {/*交換リクエスト*/}
+                    {/*受けた交換リクエスト*/}
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             交換リクエスト
@@ -204,6 +223,57 @@ export default function MyPage() {
                                                         />
                                                     </div>
                                                     <p className="mt-[3px] px-[5px] font-bold">提案されたアイテム</p>
+                                                    <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                )
+                            })}
+                        </div>
+                    </div>
+
+                    {/*送った交換リクエスト*/}
+                    <div className="mb-10">
+                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
+                            交換申請リクエスト
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {requestedData.map((request, index) => {
+                                const listingItem = request.listingItem // 自分が出品したアイテム
+                                const requestItem = request.requestItem // 提案されたアイテム
+                                const orderId = request.orderId
+                                return (
+                                    <Link href={`/request-approval/${orderId}`} className="block" key={`${orderId}_${index}`}>
+                                        <div className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                            <div className="flex items-center justify-between">
+                                                <div className="w-[45%]">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        <Image
+                                                            src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
+                                                            alt={listingItem.itemName}
+                                                            width={150}
+                                                            height={150}
+                                                            className="object-cover w-full h-full"
+                                                        />
+                                                    </div>
+                                                    <p className="mt-[3px] px-[5px] font-bold">出品されたアイテム</p>
+                                                    <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{listingItem.itemName}</p>
+                                                </div>
+                                                <div className="flex items-center justify-center w-[10%] self-start mt-[20%]">
+                                                    <ArrowLeft className="text-text" size={24} />
+                                                </div>
+                                                <div className="w-[45%]">
+                                                    <div className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        <Image
+                                                            src={requestItem?.itemImage ? requestItem?.itemImage : "/images/item_01.jpg"}
+                                                            alt={requestItem.itemName}
+                                                            width={150}
+                                                            height={150}
+                                                            className="object-cover w-full h-full"
+                                                        />
+                                                    </div>
+                                                    <p className="mt-[3px] px-[5px] font-bold">提案したアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
                                                 </div>
                                             </div>
