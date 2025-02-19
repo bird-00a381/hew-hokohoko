@@ -24,17 +24,22 @@ export const metadata: Metadata = {
     },
 };
 
-export default function RootLayout({children,}: {
+export default function RootLayout({ children }: {
     children: React.ReactNode;
 }) {
     return (
         <html lang="ja">
-        {/*<body className={zenMaruGothic.className}>*/}
-        <body style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}>
+        <body style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              className="min-h-screen flex flex-col">
+        {/* ヘッダー */}
         <Header />
-        <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* メインコンテンツ */}
+        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
             {children}
         </main>
+
+        {/* フッター */}
         <Footer />
         </body>
         </html>
