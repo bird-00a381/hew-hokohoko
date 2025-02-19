@@ -188,11 +188,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     <tbody>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left w-1/4">カテゴリ</th>
-                        <td className="py-4"></td>
+                        <td className="py-4">グッズ</td>
                     </tr>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left">アイテムの状態</th>
-                        <td className="py-4"></td>
+                        <td className="py-4">目立った傷や汚れなし</td>
                     </tr>
                     <tr>
                         <th className="py-4 text-left align-top">アイテムの説明</th>
