@@ -11,9 +11,9 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const unwrappedParams = React.use(params);
     const listingItemId = unwrappedParams.id ? unwrappedParams.id.toString() : null;
     const router = useRouter();
-    const [itemName, setItemName] = useState<string>("")
-    const [itemDesc, setItemDesc] = useState<string>("")
-    const [itemImage, setItemImage] = useState<string>("")
+    const [itemName, setItemName] = useState<string>("");
+    const [itemDesc, setItemDesc] = useState<string>("");
+    const [itemImage, setItemImage] = useState<string>("");
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -27,7 +27,6 @@ export default function Request({params}: { params: Promise<{ id: string | null 
         }
     };
 
-    // 出品ボタンがされたときの出品処理
     const removeImage = () => {
         setItemImage("");
     };
@@ -36,14 +35,11 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const handleRequest = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem("token");
-        console.log('listingItemId: ', listingItemId);
 
         if (token && listingItemId) {
             const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage);
-            console.log('requestItem: ', requestItem);
             if (requestItem) {
-                const order = await createOrder(token, listingItemId, requestItem._id.toString());
-                console.log(order);
+                await createOrder(token, listingItemId, requestItem._id.toString());
                 window.location.href = (`/`);
             }
         }
