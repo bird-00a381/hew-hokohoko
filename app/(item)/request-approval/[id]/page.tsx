@@ -51,9 +51,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         return router.push('/');
                     }
 
-                    const listingItem = await fetchItemById(order.listingItemId);
-                    const requestItem = await fetchItemById(order.requestItemId);
-                    const listingUser = await fetchUserById(order.listingUserId);
+                    const [listingItem, requestItem, listingUser] = await Promise.all([
+                        fetchItemById(order.listingItemId),
+                        fetchItemById(order.requestItemId),
+                        fetchUserById(order.listingUserId),
+                    ]);
 
                     if (listingItem && requestItem && listingUser) {
                         setListingItem(listingItem);
@@ -106,7 +108,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     </div>
                 </div>
                 <div className="relative p-5 flex flex-col justify-between">
-                    <div className="mb-5">
+                    <div className="">
                         <p>出品したアイテム</p>
                         <h2 className="text-xl font-bold mb-2">{listingItem?.itemName}</h2>
                         {/*<p>アイテム名が入ります。</p>*/}
