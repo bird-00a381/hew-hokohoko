@@ -128,7 +128,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {/*        <span className="ml-1">2</span>*/}
                         {/*    </span>*/}
                         {/*</div>*/}
-                        {loginUserData && (
+                        {loginUserData && detailItemsData?.listingUserId?.toString() !== loginUserData._id.toString() && (
                             <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
                                 <button
                                     className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
