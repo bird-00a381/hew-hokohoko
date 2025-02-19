@@ -1,10 +1,10 @@
 "use server"
 
 import {connectDB} from "@/app/lib/mongodb";
-import {Item} from "@/app/models/Item";
+import {Item, ItemType} from "@/app/models/Item";
 import fetchUser from "@/app/utlis/user/fetchUser";
 
-const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null) => {
+const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null): Promise<ItemType | null> => {
     await connectDB();
     try {
         const listingUser = await fetchUser(token);
@@ -20,13 +20,11 @@ const listingItemSA = async (token: string | null, itemName: string | null, item
             itemImage: itemImage
         });
         await newItem.save();
-        console.log(newItem);
-
-        // const one = await Item.findOne({listingUserId: newItem.listingUserId}).select("itemDesc")
-        // console.log(one)
+        return JSON.parse(JSON.stringify(newItem));
 
     } catch (err) {
         console.log(err)
+        return null;
     }
 }
 
