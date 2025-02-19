@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'ほこほこ',
     description: '物々交換C to Cサービス',
     icons: {
-        icon: '/favicon.ico',
+        icon: '/icon.png',
     },
     openGraph: {
         title: 'ほこほこ',

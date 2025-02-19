@@ -138,7 +138,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                 </div>
                 <div className="relative p-5 flex flex-col justify-between">
                     <div className="mb-5">
-                        <h2 className="text-xl font-bold mb-2">{requestItem?.itemName}</h2>
+                        <h2 className="text-3xl font-bold mb-2">{requestItem?.itemName}</h2>
                         {/*<p>アイテム名が入ります。</p>*/}
                     </div>
                     <div className="flex flex-col items-center gap-4">
