@@ -2,8 +2,6 @@
 
 import {Camera, Trash2} from 'lucide-react'
 import React, {useState} from "react";
-import listingItemEditSA from "@/app/utlis/item/listingItemEditSA";
-import listingItemDeleteSA from "@/app/utlis/item/listingItemDeleteSA";
 import Image from "next/image";
 
 export default function Listing() {
@@ -22,14 +20,8 @@ export default function Listing() {
             };
             reader.readAsDataURL(file);
         }
+        console.log(itemName, itemDesc);
     };
-
-    // const itemId = "678a05a6fd7e81367ea8bde5"
-    // 消さないで
-    // const query = new URLSearchParams(window.location.search);
-    // const itemId = query.get('item_id');
-    // console.log(itemId)
-
 
     // useEffect(() => {
     //     const token = localStorage.getItem("token")
