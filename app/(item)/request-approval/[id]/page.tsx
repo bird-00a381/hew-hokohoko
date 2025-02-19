@@ -13,6 +13,7 @@ import fetchItemById from "@/app/utlis/item/fetchItemById";
 import fetchUserById from "@/app/utlis/user/fetchUserById";
 import {useRouter} from "next/navigation";
 import listingCancelOrder from "@/app/utlis/order/listingCancelOrder";
+import approvalOrder from "@/app/utlis/order/approvalOrder";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
@@ -72,6 +73,21 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
         fetchOrderDetails();
     }, [orderId, loginUserData, router]); // loginUserData が取得されたら実行
+
+    const handleApprovalClick = (e: React.MouseEvent) => {
+        e.preventDefault();
+        const isApproval = window.confirm('本当に承認しますか？');
+        if (isApproval && loginUserData && orderId) {
+            const approval = async () => {
+                const result = await approvalOrder(loginUserData?._id.toString(), orderId);
+                if (result) {
+                    window.alert('リクエストを承認しました。');
+                    router.push('/');
+                }
+            }
+            approval();
+        }
+    }
 
     const handleCancelClick = (e: React.MouseEvent) => {
         e.preventDefault();
@@ -154,7 +170,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {/*</div>*/}
 
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
-                            <button
+                            <button onClick={handleApprovalClick}
                                 className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 承諾する
                             </button>
