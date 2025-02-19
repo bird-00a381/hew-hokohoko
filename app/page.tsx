@@ -20,7 +20,6 @@ export default function Home() {
     useEffect(() => {
         const getItem = async () => {
             const response = await fetchItems();
-            console.log(response)
             const responseParse = response ? JSON.parse(response) : []
             setItemsList(responseParse)
         }
@@ -40,7 +39,7 @@ export default function Home() {
                             <div
                                 className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                 <div className="relative h-[150px] rounded-[4px]">
-                                    <Image src={itemContent?.itemImage || '/images/item_01.jpg'} alt="Product" layout="fill" objectFit="cover"
+                                    <Image src={itemContent?.itemImage || '/images/item_01.jpg'} alt="Product" layout="fill" objectFit="cover" quality={20}
                                            className="rounded-[4px]"/>
                                 </div>
                                 <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
