@@ -236,7 +236,7 @@ export default function MyPage() {
                                 const requestItem = request.requestItem // 提案されたアイテム
                                 const orderId = request.orderId
                                 return (
-                                    <Link href={`/request-approval/${orderId}`} className="block"
+                                    <Link href={`/requested-approval/${orderId}`} className="block"
                                           key={`${orderId}_${index}`}>
                                         <div
                                             className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
