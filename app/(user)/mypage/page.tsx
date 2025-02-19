@@ -172,7 +172,7 @@ export default function MyPage() {
                     {/*受けた交換リクエスト*/}
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
-                            交換リクエスト
+                            届いた交換リクエスト
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {requestData.map((request, index) => {
@@ -228,7 +228,7 @@ export default function MyPage() {
                     {/*送った交換リクエスト*/}
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
-                            交換申請リクエスト
+                            申請中の交換リクエスト
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {requestedData.map((request, index) => {
