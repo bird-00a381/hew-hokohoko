@@ -7,6 +7,9 @@ export interface ItemType {
     itemName: string;
     itemDesc?: string;
     itemImage?: string;
+    category?: string;
+    condition?:string;
+    createdAt: Date;
 }
 
 const ItemSchema = new mongoose.Schema({
