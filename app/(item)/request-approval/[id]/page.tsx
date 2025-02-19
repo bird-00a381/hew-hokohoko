@@ -90,33 +90,35 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
     return (
         <div>
-            <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
-                <div className="col-span-1">
-                    <div className="grid grid-cols-4 gap-6 h-[100px]">
-                        <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
-                            {
-                                listingItem?.itemImage &&
-                                <Image
-                                    src={listingItem.itemImage}
-                                    alt="メイン画像"
-                                    layout="fill"
-                                    objectFit="cover"
-                                    className="rounded-[10px]"
-                                />
-                            }
+            <Link href={`/item-info/${listingItem?._id.toString()}`}>
+                <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+                    <div className="col-span-1">
+                        <div className="grid grid-cols-4 gap-6 h-[100px]">
+                            <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
+                                {
+                                    listingItem?.itemImage &&
+                                    <Image
+                                        src={listingItem.itemImage}
+                                        alt="メイン画像"
+                                        layout="fill"
+                                        objectFit="cover"
+                                        className="rounded-[10px]"
+                                    />
+                                }
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div className="relative p-5 flex flex-col justify-between">
-                    <div className="">
-                        <p>出品したアイテム</p>
-                        <h2 className="text-xl font-bold mb-2">{listingItem?.itemName}</h2>
-                        {/*<p>アイテム名が入ります。</p>*/}
+                    <div className="relative p-5 flex flex-col justify-between">
+                        <div className="">
+                            <p>出品したアイテム</p>
+                            <h2 className="text-xl font-bold mb-2">{listingItem?.itemName}</h2>
+                            {/*<p>アイテム名が入ります。</p>*/}
+                        </div>
                     </div>
+
+
                 </div>
-
-
-            </div>
+            </Link>
             <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                 <div className="col-span-1">
                     <div className="grid grid-cols-4 gap-6 h-[500px]">
@@ -159,7 +161,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         </Link>
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
                             <button onClick={handleCancelClick}
-                                className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                    className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 お断り
                             </button>
                         </Link>
