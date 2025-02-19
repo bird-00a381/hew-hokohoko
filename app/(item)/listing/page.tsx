@@ -4,9 +4,11 @@ import React, {useState} from 'react';
 import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
+import {useRouter} from "next/navigation";
 
 export default function Listing() {
 
+    const router = useRouter();
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
@@ -28,10 +30,13 @@ export default function Listing() {
         setItemImage("");
     };
 
-    const handleListing = async () => {
+    const handleListing = async (e: React.MouseEvent) => {
+        e.preventDefault();
         const token = localStorage.getItem("token");
-        const response = await listingItemSA(token, itemName, itemDesc, itemImage);
-        console.log(response);
+        const item = await listingItemSA(token, itemName, itemDesc, itemImage);
+        if (item) {
+            return router.push(`/item-info/${item._id.toString()}`);
+        }
     }
 
     return (
