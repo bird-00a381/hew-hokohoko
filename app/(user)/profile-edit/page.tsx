@@ -97,23 +97,23 @@ export default function Register() {
                     )}
                 </div>
 
-                {/*<div className="mb-5">*/}
-                {/*    <label className="block mb-3 text-text">*/}
-                {/*        パスワード*/}
-                {/*    </label>*/}
-                {/*    <input*/}
-                {/*        onChange={(e) => {*/}
-                {/*            setPassword(e.target.value)*/}
-                {/*        }}*/}
+                <div className="mb-5">
+                    <label className="block mb-3 text-text">
+                        パスワード
+                    </label>
+                    <input
+                        onChange={(e) => {
+                            setPassword(e.target.value)
+                        }}
 
-                {/*        type="password"*/}
-                {/*        placeholder="パスワードを入力してください"*/}
-                {/*        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"*/}
-                {/*    />*/}
-                {/*    {passwordError && (*/}
-                {/*        <span className="text-red-500 text-sm">{passwordError}</span>*/}
-                {/*    )}*/}
-                {/*</div>*/}
+                        type="password"
+                        placeholder="パスワードを入力してください"
+                        className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                    />
+                    {passwordError && (
+                        <span className="text-red-500 text-sm">{passwordError}</span>
+                    )}
+                </div>
 
                 <div className="mt-10 text-center">
                     <button
