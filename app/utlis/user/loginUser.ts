@@ -14,17 +14,13 @@ const loginUser = async (email: string, password: string): Promise<{ loginUser: 
 
         // ユーザーが見つからない場合
         if (!loginUser) {
-            console.log("メールアドレスが違います。");
             return null;
         }
 
         // パスワードが一致するか確認
         if (loginUser.password !== password) {
-            console.log("パスワードが違います。");
             return null;
         }
-
-        console.log("メールアドレスおよびパスワード認証完了。");
 
         const jwtKey = process.env.JWT_KEY;
         if (!jwtKey) {
