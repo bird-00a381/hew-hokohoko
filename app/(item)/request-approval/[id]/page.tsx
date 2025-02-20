@@ -106,10 +106,63 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
     return (
         <div>
+            <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+                <div className="col-span-1">
+                    <div className="grid grid-cols-4 gap-6 h-[500px]">
+                        <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
+                            {
+                                requestItem?.itemImage &&
+                                <Image
+                                    src={requestItem.itemImage}
+                                    alt="メイン画像"
+                                    layout="fill"
+                                    objectFit="cover"
+                                    className="rounded-[10px]"
+                                />
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div className="relative p-5 flex flex-col justify-between">
+                    <div className="mb-5">
+                        <p className={"mb-2"}>提案されたアイテム</p>
+                        <h2 className="text-3xl font-bold mb-2">{requestItem?.itemName}</h2>
+                        {/*<p>アイテム名が入ります。</p>*/}
+                    </div>
+                    <div className="flex flex-col items-center gap-4">
+                        {/*<div className="flex justify-end w-full">*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <Heart className="text-text"/>*/}
+                        {/*        <span className="ml-1">1</span>*/}
+                        {/*    </span>*/}
+                        {/*    <span className="flex items-center mx-2">*/}
+                        {/*        <MessageSquare className="text-text"/>*/}
+                        {/*        <span className="ml-1">2</span>*/}
+                        {/*    </span>*/}
+                        {/*</div>*/}
+
+                        <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
+                            <button onClick={handleApprovalClick}
+                                    className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                承諾する
+                            </button>
+                        </Link>
+                        <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
+                            <button onClick={handleCancelClick}
+                                    className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                お断り
+                            </button>
+                        </Link>
+
+                    </div>
+                </div>
+
+
+            </div>
             <Link href={`/item-info/${listingItem?._id.toString()}`}>
                 <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                     <div className="col-span-1">
-                        <div className="grid grid-cols-4 gap-6 h-[100px]">
+                        <div className="grid grid-cols-4 gap-6 h-[200px]">
                             <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
                                 {
                                     listingItem?.itemImage &&
@@ -135,58 +188,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
                 </div>
             </Link>
-            <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
-                <div className="col-span-1">
-                    <div className="grid grid-cols-4 gap-6 h-[500px]">
-                        <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
-                            {
-                                requestItem?.itemImage &&
-                                <Image
-                                    src={requestItem.itemImage}
-                                    alt="メイン画像"
-                                    layout="fill"
-                                    objectFit="cover"
-                                    className="rounded-[10px]"
-                                />
-                            }
-                        </div>
-                    </div>
-                </div>
-                <div className="relative p-5 flex flex-col justify-between">
-                    <div className="mb-5">
-                        <h2 className="text-3xl font-bold mb-2">{requestItem?.itemName}</h2>
-                        {/*<p>アイテム名が入ります。</p>*/}
-                    </div>
-                    <div className="flex flex-col items-center gap-4">
-                        {/*<div className="flex justify-end w-full">*/}
-                        {/*    <span className="flex items-center mx-2">*/}
-                        {/*        <Heart className="text-text"/>*/}
-                        {/*        <span className="ml-1">1</span>*/}
-                        {/*    </span>*/}
-                        {/*    <span className="flex items-center mx-2">*/}
-                        {/*        <MessageSquare className="text-text"/>*/}
-                        {/*        <span className="ml-1">2</span>*/}
-                        {/*    </span>*/}
-                        {/*</div>*/}
 
-                        <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
-                            <button onClick={handleApprovalClick}
-                                className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                承諾する
-                            </button>
-                        </Link>
-                        <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
-                            <button onClick={handleCancelClick}
-                                    className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                お断り
-                            </button>
-                        </Link>
-
-                    </div>
-                </div>
-
-
-            </div>
 
             <div className="bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                 <h2 className="text-xl mb-4">出品者</h2>
