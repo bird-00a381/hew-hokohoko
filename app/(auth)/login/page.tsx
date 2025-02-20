@@ -1,10 +1,7 @@
 "use client"
 
 import {useState} from "react";
-// import {useRouter} from "next/navigation";
 import loginUser from "@/app/utlis/user/loginUser";
-// import jwt from "jsonwebtoken";
-// import {redirect} from "next/navigation";
 
 export default function Login() {
     // useRouter を宣言
@@ -79,7 +76,7 @@ export default function Login() {
                             }}
                             type="email"
                             placeholder="メールアドレスを入力してください"
-                            className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
+                            className="border-0 outline-0 text-base rounded-full p-4 px-5 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
                         {emailError && (
                             <span className="text-red-500 text-sm">{emailError}</span>
@@ -121,10 +118,9 @@ export default function Login() {
 
                 <div className="mt-10 text-center">
                     <p className="text-text">会員登録がまだの方はこちら</p>
-                    <br/>
                     <button
                         onClick={() => window.location.href = '/register'}
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 mt-4 bg-bg text-text font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         新規会員登録
                     </button>
