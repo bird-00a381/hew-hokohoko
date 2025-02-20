@@ -41,7 +41,7 @@ const loginUser = async (email: string, password: string): Promise<{ loginUser: 
         console.log(token);
 
         // オブジェクトとして渡せないため、文字列変換し返す
-        return { loginUser: JSON.stringify(token) };
+        return JSON.parse(JSON.stringify(token));
 
     } catch (err) {
         console.error("エラーが発生しました:", err);

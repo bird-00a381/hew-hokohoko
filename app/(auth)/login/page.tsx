@@ -13,6 +13,7 @@ export default function Login() {
     const [password, setPassword] = useState<string>(""); // passwordの代入
     const [emailError, setEmailError] = useState<string>(""); // emailのエラーの代入
     const [passwordError, setPasswordError] = useState<string>(""); // passwordのエラーの代入
+    const [loginError, setLoginError] = useState<string>("");
 
     // 入力チェック
     const validateFields = (): boolean => {
@@ -44,14 +45,13 @@ export default function Login() {
         // ログインユーザーを取得
         const response = await loginUser(email, password);
 
-        if (response) {
-            // オプショナルチェーン　→　nullの可能性がある場合に型エラーを回避するため
-            if (response.loginUser !== null) {
-                // JSON.stringifyでキーをloginUserとして文字型変形→JSON.parseでloginUserを省略？？？
-                const responseParse = JSON.parse(response.loginUser);
-                localStorage.setItem("token", JSON.stringify(responseParse));
-                window.location.href = (`/`); // 成功時にトップページヘ遷移
-            }
+        if (response !== null) {
+            setLoginError('');
+            localStorage.setItem("token", JSON.stringify(response));
+            window.location.href = (`/`); // 成功時にトップページヘ遷移
+        } else {
+            // ログイン失敗の場合
+            setLoginError('メールアドレス又はパスワードが間違っています。');
         }
     }
 
@@ -99,7 +99,10 @@ export default function Login() {
                             className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-input focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                         />
                         {passwordError && (
-                            <span className="text-red-500 text-sm">{passwordError}</span>
+                            <div className="text-red-500 text-sm">{passwordError}</div>
+                        )}
+                        {loginError && (
+                            <div className="text-red-500 text-sm">{loginError}</div>
                         )}
                     </div>
 
