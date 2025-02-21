@@ -1,12 +1,12 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useState, useCallback } from "react"
+import {useEffect, useState, useCallback} from "react"
 import Link from "next/link"
 import fetchOrderByUser from "@/app/utlis/order/fetchOrdersByUser"
 import fetchItemsByIds from "@/app/utlis/item/fetchItemsByIds"
-import type { OrderType } from "@/app/models/Order"
-import type { ItemType } from "@/app/models/Item"
+import type {OrderType} from "@/app/models/Order"
+import type {ItemType} from "@/app/models/Item"
 
 export default function NotificationsPage() {
     const [requestData, setRequestData] = useState<
@@ -28,7 +28,7 @@ export default function NotificationsPage() {
                 const requestItem = itemsMap.find((item) => item._id.toString() === order.requestItemId)
 
                 if (!listingItem || !requestItem) return null
-                return { listingItem, requestItem, orderId: order._id.toString() }
+                return {listingItem, requestItem, orderId: order._id.toString()}
             })
             .filter((req) => req !== null)
     }, [])
@@ -56,7 +56,7 @@ export default function NotificationsPage() {
                 <ul className="space-y-4">
                     {requestData.map((request) => (
                         <Link href={`/request-approval/${request.orderId}`} key={request.orderId}>
-                            <li className="flex items-center p-4 bg-bg rounded-full shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
+                            <li className="flex items-center p-4 mt-4 bg-bg rounded-full shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
                                 <div className="w-10 h-10 rounded-full overflow-hidden mr-4">
                                     <Image
                                         src={request.requestItem?.itemImage || "/placeholder.svg"}
@@ -67,9 +67,8 @@ export default function NotificationsPage() {
                                     />
                                 </div>
                                 <span className="text-text">
-                  あなたの「{request.listingItem.itemName}」に対して「{request.requestItem.itemName}
-                                    」との交換リクエストが届いています。
-                </span>
+                                    あなたの「{request.listingItem.itemName}」に対して「{request.requestItem.itemName}」との交換リクエストが届いています。
+                                </span>
                             </li>
                         </Link>
                     ))}
