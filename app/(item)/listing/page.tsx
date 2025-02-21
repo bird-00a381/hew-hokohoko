@@ -81,7 +81,7 @@ export default function Listing() {
                                 <Image
                                     className="rounded-[20px] w-full h-auto object-contain"
                                     src={itemImage}
-                                    width={700} // 最大サイズを700pxに設定
+                                    width={600} // 最大サイズを600pxに設定
                                     height={400}
                                     alt="選択した商品画像"
                                     onLoad={(e) => {
