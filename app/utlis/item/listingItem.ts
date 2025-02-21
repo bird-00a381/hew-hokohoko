@@ -4,7 +4,14 @@ import {connectDB} from "@/app/lib/mongodb";
 import {Item, ItemType} from "@/app/models/Item";
 import fetchUser from "@/app/utlis/user/fetchUser";
 
-const listingItemSA = async (token: string | null, itemName: string | null, itemDesc: string | null, itemImage: string | null): Promise<ItemType | null> => {
+const listingItemSA = async (
+    token: string | null,
+    itemName: string | null,
+    itemDesc: string | null,
+    itemImage: string | null,
+    itemCategory: string | null,
+    itemCondition: string | null,
+): Promise<ItemType | null> => {
     await connectDB();
     try {
         const listingUser = await fetchUser(token);
@@ -17,7 +24,9 @@ const listingItemSA = async (token: string | null, itemName: string | null, item
             itemName: itemName,
             itemDesc: itemDesc,
             listingUserId: listingUserId,
-            itemImage: itemImage
+            itemImage: itemImage,
+            itemCategory: itemCategory,
+            itemCondition: itemCondition,
         });
         await newItem.save();
         return JSON.parse(JSON.stringify(newItem));
