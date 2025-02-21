@@ -41,7 +41,7 @@ export default function PaymentPage() {
                                     value={method}
                                     checked={paymentMethod === method}
                                     onChange={(e) => setPaymentMethod(e.target.value)}
-                                    className="mr-2"
+                                    className="mr-2 accent-text"
                                 />
                                 <span className="text-text">{getPaymentMethodLabel(method)}</span>
                             </label>
