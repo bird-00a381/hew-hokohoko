@@ -69,7 +69,7 @@ export default function Listing() {
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div
-                        className="relative flex-1 aspect-square max-w-[220px] max-h-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        className="relative flex-1 aspect-square max-w-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
                         {itemImage ? (
                             <div className="relative">
                                 <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
