@@ -38,11 +38,11 @@ export default function Search() {
             let filtered = itemsList.filter((item) => item.itemName.toLowerCase().includes(searchQuery.toLowerCase()))
 
             if (selectedCategory) {
-                filtered = filtered.filter((item) => item.category === selectedCategory)
+                filtered = filtered.filter((item) => item.itemCategory === selectedCategory)
             }
 
             if (selectedCondition) {
-                filtered = filtered.filter((item) => item.condition === selectedCondition)
+                filtered = filtered.filter((item) => item.itemCondition === selectedCondition)
             }
 
             switch (sortBy) {
@@ -154,7 +154,7 @@ export default function Search() {
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
-                            className="appearance-none p-4 pr-12 rounded-full bg-bg text-text pr-8 shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
+                            className="appearance-none p-4 pr-12 rounded-full bg-bg text-text shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             <option value="newest">新しい順</option>
                             <option value="oldest">古い順</option>

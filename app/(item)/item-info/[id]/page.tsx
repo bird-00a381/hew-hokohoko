@@ -177,7 +177,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         <p className="font-bold mb-1">{listingUser?.username}</p>
                         {/*<p className="font-bold mb-1">アイテム画像 : </p>*/}
                         {/*<Image src={detailItemsData?.itemImage} width={377} height={377} alt={"選択した商品画像"}/>*/}
-                        <p className="text-sm text-text">登録日: 2024年1月1日</p>
+                        {/*<p className="text-sm text-text">登録日: 2024年1月1日</p>*/}
                     </div>
                 </div>
             </div>

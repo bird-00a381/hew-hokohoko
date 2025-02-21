@@ -1,6 +1,6 @@
 "use client"
 
-import {Camera, Trash2} from 'lucide-react'
+import {ImagePlus, Trash2} from 'lucide-react'
 import React, {useState} from "react";
 import Image from "next/image";
 
@@ -76,7 +76,7 @@ export default function Listing() {
                             </div>
                         ) : (
                             <label>
-                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
+                                <ImagePlus className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
                                 <input type="file" onChange={productImageFile} multiple accept="image/*"
                                        className="w-full h-full cursor-pointer opacity-0"/>
                             </label>
@@ -92,14 +92,14 @@ export default function Listing() {
                         <tbody>
                         <tr>
                             <th className="w-[100px] text-left text-[1.1rem]">
-                                アイテム名 <span className="text-[#ff311a] text-[0.9rem]">※必須</span>
+                                アイテム名 <span className="text-red-500 text-[0.9rem]">※必須</span>
                             </th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <input
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
                                     required
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border"
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border"
                                 />
                             </td>
                         </tr>
@@ -107,7 +107,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
@@ -118,7 +118,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
                                     <option value="">新品・未使用</option>
                                     <option value="">目立った傷や汚れなし</option>
                                     <option value="">傷や汚れあり</option>
@@ -135,7 +135,7 @@ export default function Listing() {
                         rows={6}
                         maxLength={1000}
                         placeholder="色・重さ・素材などを記載しましょう"
-                        className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
+                        className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
                     />
                             </td>
                         </tr>

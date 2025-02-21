@@ -1,5 +1,5 @@
 "use client";
-import { Camera, Trash2 } from "lucide-react";
+import {ImagePlus, Trash2} from "lucide-react";
 import React, { useState } from "react";
 import Image from "next/image";
 
@@ -100,7 +100,7 @@ export default function Listing() {
                             </div>
                         ) : (
                             <label className="w-full h-full flex justify-center items-center cursor-pointer">
-                                <Camera className="w-[70px] h-[70px] text-text"/>
+                                <ImagePlus className="w-[70px] h-[70px] text-text"/>
                                 <input
                                     type="file"
                                     onChange={productImageFile}
@@ -119,7 +119,7 @@ export default function Listing() {
                         <tbody>
                         <tr>
                             <th className="w-[100px] text-left text-[1.1rem]">
-                                アイテム名 <span className="text-[#ff311a] text-[0.9rem]">※必須</span>
+                                アイテム名 <span className="text-red-500 text-[0.9rem]">※必須</span>
                             </th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <input
@@ -127,7 +127,7 @@ export default function Listing() {
                                     type="text"
                                     placeholder="アイテム名を入力してください"
                                     required
-                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
                                 />
                                 {itemNameError && (
                                     <span className="text-red-500 text-sm">{itemNameError}</span>
@@ -139,7 +139,7 @@ export default function Listing() {
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
                                     onChange={(e) => setItemCategory(e.target.value)}
-                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
@@ -154,7 +154,7 @@ export default function Listing() {
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
                                     onChange={(e) => setItemCondition(e.target.value)}
-                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all">
                                     <option value="new">新品・未使用</option>
                                     <option value="like_new">目立った傷や汚れなし</option>
                                     <option value="good">傷や汚れあり</option>
@@ -171,7 +171,7 @@ export default function Listing() {
                                         rows={6}
                                         maxLength={1000}
                                         placeholder="色・重さ・素材などを記載しましょう"
-                                        className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
+                                        className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
                                     />
                                 {itemDescError && (
                                     <span className="text-red-500 text-sm">{itemDescError}</span>
