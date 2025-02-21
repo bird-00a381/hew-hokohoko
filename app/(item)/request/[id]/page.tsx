@@ -40,8 +40,10 @@ export default function Request({params}: { params: Promise<{ id: string | null 
         if (token && listingItemId) {
             const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage, itemCategory, itemCondition);
             if (requestItem) {
-                await createOrder(token, listingItemId, requestItem._id.toString());
-                window.location.href = (`/`);
+                const requestOrder = await createOrder(token, listingItemId, requestItem._id.toString());
+                if (requestOrder) {
+                    return router.push(`/requested-approval/${requestOrder._id.toString()}`);
+                }
             }
         }
     }
