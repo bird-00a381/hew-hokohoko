@@ -14,6 +14,8 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
+    const [itemNameError, setitemNameError] = useState<string>("");
+    const [itemDescError, setitemDescError] = useState<string>("");
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -34,6 +36,24 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     // 交換申請ボタンが押されたときのリクエスト処理
     const handleRequest = async (e: React.FormEvent) => {
         e.preventDefault();
+        //入力チェック
+        const validateFields = (): boolean => {
+            let valid = true;
+            if(!itemName){
+                setitemNameError("アイテム名を入力してください");
+                valid = false;
+            } else {
+                setitemNameError("");
+            }
+            if (!itemDesc){
+                setitemDescError("アイテムの説明をしてください");
+                valid = false;
+            } else{
+                setitemDescError("");
+            }
+            return valid;
+        }
+        if (!validateFields()) return;
         const token = localStorage.getItem("token");
 
         if (token && listingItemId) {
@@ -99,9 +119,13 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                                 <input
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
+                                    placeholder="アイテム名を入力してください"
                                     required
                                     className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border"
                                 />
+                                {itemNameError && (
+                                    <span className="text-red-500 text-sm">{itemNameError}</span>
+                                )}
                             </td>
                         </tr>
                         <tr>
@@ -138,6 +162,9 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                                     placeholder="色・重さ・素材などを記載しましょう"
                                     className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border resize-none"
                                 />
+                                {itemDescError && (
+                                    <span className="text-red-500 text-sm">{itemDescError}</span>
+                                )}
                             </td>
                         </tr>
                         </tbody>
