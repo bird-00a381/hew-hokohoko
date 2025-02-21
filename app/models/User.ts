@@ -8,11 +8,6 @@ export interface UserType {
     email: string;
 }
 
-export interface LoginDataType {
-    _id: ObjectId;
-    email: string;
-}
-
 const UserSchema = new mongoose.Schema({
         userId: {
             type: String,

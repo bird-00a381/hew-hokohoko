@@ -11,6 +11,8 @@ export default function Listing() {
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
+    const [itemCategory, setItemCategory] = useState<string>("none");
+    const [itemCondition, setItemCondition] = useState<string>("new");
     const [isWideImage, setIsWideImage] = useState<boolean>(false); // 横長画像かどうかを判定するステート
     const [itemNameError, setitemNameError] = useState<string>("");
     const [itemDescError, setitemDescError] = useState<string>("");
@@ -53,7 +55,7 @@ export default function Listing() {
         if (!validateFields()) return;
 
         const token = localStorage.getItem("token");
-        const item = await listingItemSA(token, itemName, itemDesc, itemImage);
+        const item = await listingItemSA(token, itemName, itemDesc, itemImage, itemCategory, itemCondition);
         if (item) {
             return router.push(`/item-info/${item._id.toString()}`);
         }
@@ -136,10 +138,14 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
+                                    onChange={(e) => setItemCategory(e.target.value)}
                                     className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
+                                    <option value="toy">おもちゃ・フィギュア</option>
+                                    <option value="book">本・マンガ</option>
+                                    <option value="clothing">衣類</option>
                                 </select>
                             </td>
                         </tr>
@@ -147,11 +153,12 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
+                                    onChange={(e) => setItemCondition(e.target.value)}
                                     className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
-                                    <option value="">新品・未使用</option>
-                                    <option value="">目立った傷や汚れなし</option>
-                                    <option value="">傷や汚れあり</option>
-                                    <option value="">全体的に状態が悪い</option>
+                                    <option value="new">新品・未使用</option>
+                                    <option value="like_new">目立った傷や汚れなし</option>
+                                    <option value="good">傷や汚れあり</option>
+                                    <option value="poor">全体的に状態が悪い</option>
                                 </select>
                             </td>
                         </tr>

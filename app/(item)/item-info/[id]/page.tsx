@@ -1,24 +1,25 @@
 "use client"
 
 import Image from 'next/image'
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import {User} from 'lucide-react'
-import {useEffect, useState} from "react";
 import detailItemSA from "@/app/utlis/item/detailItemSA";
 import Link from "next/link";
 import {ItemType} from "@/app/models/Item";
 import fetchUserById from "@/app/utlis/user/fetchUserById";
 import {UserType} from "@/app/models/User";
 import fetchUser from "@/app/utlis/user/fetchUser";
+import getConditionName from "@/app/utlis/item/getConditionName";
+import getCategoryName from "@/app/utlis/item/getCategoryName";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
     const unwrappedParams = React.use(params);
-    // URL →　http://localhost:3000/item-info/(objectIdここに画像を保存してあるアイテムの_idを入力)
     const [detailItemsData, setDetailItemsData] = useState<ItemType | null>(null);
     const [listingUser, setListingUser] = useState<UserType | null>(null);
-
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
+    const [itemCondition, setItemCondition] = useState<string | null>('');
+    const [itemCategory, setItemCategory] = useState<string | null>('');
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -56,6 +57,15 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             }
         }, [unwrappedParams.id]
     );
+
+    useEffect(() => {
+        if (detailItemsData?.itemCategory && detailItemsData.itemCondition) {
+            setItemCategory(getCategoryName(detailItemsData.itemCategory));
+        }
+        if (detailItemsData?.itemCondition) {
+            setItemCondition(getConditionName(detailItemsData.itemCondition));
+        }
+    }, [detailItemsData?.itemCategory, detailItemsData?.itemCondition]);
 
     return (
         <div>
@@ -178,11 +188,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     <tbody>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left w-1/4">カテゴリ</th>
-                        <td className="py-4">グッズ</td>
+                        <td className="py-4">{itemCategory}</td>
                     </tr>
                     <tr className="border-b border-[#BABECC]">
                         <th className="py-4 text-left">アイテムの状態</th>
-                        <td className="py-4">目立った傷や汚れなし</td>
+                        <td className="py-4">{itemCondition}</td>
                     </tr>
                     <tr>
                         <th className="py-4 text-left align-top">アイテムの説明</th>
