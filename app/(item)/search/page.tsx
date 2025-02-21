@@ -19,7 +19,7 @@ export default function Search() {
     const [filteredItems, setFilteredItems] = useState<ItemType[] | undefined>()
 
     const searchParams = useSearchParams()
-    const searchQuery = searchParams.get("q") || ""
+    const searchQuery = searchParams?.get("q") || ""
 
     const itemsPerPage = 12
     const totalPages = Math.ceil((filteredItems?.length || 0) / itemsPerPage)
@@ -231,4 +231,3 @@ export default function Search() {
         </div>
     )
 }
-
