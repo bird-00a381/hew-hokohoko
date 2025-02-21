@@ -107,7 +107,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all duration-200 ease-in-out box-border">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
@@ -118,7 +118,7 @@ export default function Listing() {
                             <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all duration-200 ease-in-out box-border">
                                     <option value="">新品・未使用</option>
                                     <option value="">目立った傷や汚れなし</option>
                                     <option value="">傷や汚れあり</option>
@@ -145,7 +145,7 @@ export default function Listing() {
                         <button
                             onClick={handleListingEdit}
                             type="submit"
-                            className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 mb-5 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-[400px] border-0 outline-0 text-base rounded-full p-4 mb-5 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             変更する
                         </button>
@@ -156,7 +156,7 @@ export default function Listing() {
                     <button
                         onClick={handleListingDelete}
                         type="submit"
-                        className="w-[400px] border-0 outline-0 text-base rounded-[320px] p-4 bg-red-400 text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-[400px] border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         削除する
                     </button>

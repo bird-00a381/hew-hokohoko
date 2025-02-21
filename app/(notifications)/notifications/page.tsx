@@ -54,24 +54,28 @@ export default function NotificationsPage() {
             <div className="bg-bg rounded-3xl p-8 shadow-neumorph">
                 <h1 className="text-4xl text-text mb-8 text-center">お知らせ</h1>
                 <ul className="space-y-4">
-                    {requestData.map((request) => (
-                        <Link href={`/request-approval/${request.orderId}`} key={request.orderId}>
-                            <li className="flex items-center p-4 mt-4 bg-bg rounded-full shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
-                                <div className="w-10 h-10 rounded-full overflow-hidden mr-4">
-                                    <Image
-                                        src={request.requestItem?.itemImage || "/placeholder.svg"}
-                                        alt={request.requestItem.itemName}
-                                        width={40}
-                                        height={40}
-                                        className="object-cover w-full h-full"
-                                    />
-                                </div>
-                                <span className="text-text">
-                                    あなたの「{request.listingItem.itemName}」に対して「{request.requestItem.itemName}」との交換リクエストが届いています。
-                                </span>
-                            </li>
-                        </Link>
-                    ))}
+                    {requestData.length === 0 ? (
+                        <li className="text-center text-text">お知らせはありません。</li>
+                    ) : (
+                        requestData.map((request) => (
+                            <Link href={`/request-approval/${request.orderId}`} key={request.orderId}>
+                                <li className="flex items-center p-4 mt-4 bg-bg rounded-full shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
+                                    <div className="w-10 h-10 rounded-full overflow-hidden mr-4">
+                                        <Image
+                                            src={request.requestItem?.itemImage || "/placeholder.svg"}
+                                            alt={request.requestItem.itemName}
+                                            width={40}
+                                            height={40}
+                                            className="object-cover w-full h-full"
+                                        />
+                                    </div>
+                                    <span className="text-text">
+                                        あなたの「{request.listingItem.itemName}」に対して「{request.requestItem.itemName}」との交換リクエストが届いています。
+                                    </span>
+                                </li>
+                            </Link>
+                        ))
+                    )}
                 </ul>
             </div>
         </main>

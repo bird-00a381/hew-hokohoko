@@ -141,21 +141,21 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         {loginUserData && detailItemsData?.listingUserId?.toString() !== loginUserData._id.toString() ? (
                                 <Link href={`/request/${detailItemsData?._id.toString()}`} className="block w-full">
                                     <button
-                                        className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                        className="w-full p-4 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                         交換を申請
                                     </button>
                                 </Link>
                             ) : loginUserData && detailItemsData?.listingUserId?.toString() === loginUserData._id.toString() ? (
                                 <Link href={`/listing-edit/${detailItemsData?._id.toString()}`} className="block w-full">
                                     <button
-                                        className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                        className="w-full p-4 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                         出品情報を編集
                                     </button>
                                 </Link>
                             ) : (
                                 <Link href="/login" className="block w-full">
                                     <button
-                                        className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                        className="w-full p-4 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                         ログインしてください
                                     </button>
                                 </Link>

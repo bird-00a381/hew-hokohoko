@@ -143,13 +143,13 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
                             <button onClick={handleApprovalClick}
-                                    className="w-full p-4 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                    className="w-full p-4 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 承諾する
                             </button>
                         </Link>
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
                             <button onClick={handleCancelClick}
-                                    className="w-full p-4 bg-red-400 text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                    className="w-full p-4 bg-red-400 text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 お断り
                             </button>
                         </Link>
@@ -179,7 +179,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     </div>
                     <div className="relative p-5 flex flex-col justify-between">
                         <div className="">
-                            <p>出品したアイテム</p>
+                            <p>自分が出品したアイテム</p>
                             <h2 className="text-xl font-bold mb-2">{listingItem?.itemName}</h2>
                             {/*<p>アイテム名が入ります。</p>*/}
                         </div>

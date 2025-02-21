@@ -137,7 +137,7 @@ export default function Search() {
 
                     <button
                         onClick={applyFilters}
-                        className="w-full p-4 mt-6 bg-text text-bg rounded-[320px] shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         この条件で絞り込む
                     </button>
