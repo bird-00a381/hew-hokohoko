@@ -7,8 +7,8 @@ export interface ItemType {
     itemName: string;
     itemDesc?: string;
     itemImage?: string;
-    category?: string;
-    condition?:string;
+    itemCategory?: 'none' | 'capsule_toy' | 'goods' | 'toy' | 'book' | 'clothing';
+    itemCondition?: 'new' | 'like_new' | 'good' | 'poor';
     createdAt: Date;
 }
 
@@ -21,27 +21,37 @@ const ItemSchema = new mongoose.Schema({
             type: String,
             minlength: 3,
             maxlength: 200,
-            required : true
+            required: true
         },
         itemName: {
             type: String,
             min: 1,
             max: 20,
-            required : true
+            required: true
         },
         itemDesc: {
             type: String,
             min: 1,
             max: 20,
-            required : true
+            required: true
 
         },
         itemImage: {
             type: String,
-            required : true
+            required: true
+        },
+        itemCategory: {
+            type: String,
+            enum: ['none' , 'capsule_toy' , 'goods' , 'toy' , 'book' , 'clothing'],
+            required: true,
+        },
+        itemCondition: {
+            type: String,
+            enum: ['new' , 'like_new' , 'good' , 'poor'],
+            required: true,
         }
     },
     {timestamps: true,}
-)
+);
 
 export const Item = mongoose.models.Item || mongoose.model("Item", ItemSchema);
