@@ -1,14 +1,14 @@
 "use client"
 
-import {useEffect, useState} from "react"
+import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import {ChevronDown, ChevronUp, ChevronLeft, ChevronRight} from "lucide-react"
-import type {ItemType} from "@/app/models/Item"
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
+import type { ItemType } from "@/app/models/Item"
 import fetchItems from "@/app/utlis/item/fetchItems"
-import {useSearchParams} from "next/navigation"
+import { useSearchParams } from "next/navigation"
 
-export default function Search() {
+function SearchComponent() {
     const [selectedCategory, setSelectedCategory] = useState("")
     const [selectedCondition, setSelectedCondition] = useState("")
     const [sortBy, setSortBy] = useState("newest")
@@ -229,5 +229,13 @@ export default function Search() {
                 )}
             </main>
         </div>
+    )
+}
+
+export default function Search() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SearchComponent />
+        </Suspense>
     )
 }
