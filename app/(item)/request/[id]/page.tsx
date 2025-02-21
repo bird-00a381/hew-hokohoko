@@ -14,6 +14,8 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
+    const [itemCategory, setItemCategory] = useState<string>("none");
+    const [itemCondition, setItemCondition] = useState<string>("new");
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -35,9 +37,8 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const handleRequest = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem("token");
-
         if (token && listingItemId) {
-            const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage);
+            const requestItem = await requestItemSA(token, itemName, itemDesc, itemImage, itemCategory, itemCondition);
             if (requestItem) {
                 await createOrder(token, listingItemId, requestItem._id.toString());
                 window.location.href = (`/`);
@@ -108,10 +109,14 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                             <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
+                                    onChange={(e) => setItemCategory(e.target.value)}
+                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
+                                    <option value="toy">おもちゃ・フィギュア</option>
+                                    <option value="book">本・マンガ</option>
+                                    <option value="clothing">衣類</option>
                                 </select>
                             </td>
                         </tr>
@@ -119,11 +124,12 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                             <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
                             <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
                                 <select
-                                    className="w-full font-['Zen_Maru_Gothic'] text-[1.1rem] p-[10px_10px_8px_15px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all duration-200 ease-in-out box-border">
-                                    <option value="">新品・未使用</option>
-                                    <option value="">目立った傷や汚れなし</option>
-                                    <option value="">傷や汚れあり</option>
-                                    <option value="">全体的に状態が悪い</option>
+                                    onChange={(e) => setItemCondition(e.target.value)}
+                                    className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-neumorph border-none outline-none rounded-[20px] transition-all">
+                                    <option value="new">新品・未使用</option>
+                                    <option value="like_new">目立った傷や汚れなし</option>
+                                    <option value="good">傷や汚れあり</option>
+                                    <option value="poor">全体的に状態が悪い</option>
                                 </select>
                             </td>
                         </tr>
