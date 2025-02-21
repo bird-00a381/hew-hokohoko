@@ -1,17 +1,17 @@
-"use client"
-import {Camera, Trash2} from 'lucide-react';
-import React, {useState} from 'react';
+"use client";
+import { Camera, Trash2 } from "lucide-react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
-import {useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function Listing() {
-
     const router = useRouter();
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
+    const [isWideImage, setIsWideImage] = useState<boolean>(false); // 横長画像かどうかを判定するステート
     const [itemNameError, setitemNameError] = useState<string>("");
     const [itemDescError, setitemDescError] = useState<string>("");
 
@@ -27,30 +27,29 @@ export default function Listing() {
         }
     };
 
-    // 出品ボタンがされたときの出品処理
     const removeImage = () => {
         setItemImage("");
+        setIsWideImage(false); // 画像を削除したときにリセット
     };
 
     const handleListing = async (e: React.MouseEvent) => {
         e.preventDefault();
-        //入力チェック
         const validateFields = (): boolean => {
             let valid = true;
-            if(!itemName){
+            if (!itemName) {
                 setitemNameError("アイテム名を入力してください");
                 valid = false;
             } else {
                 setitemNameError("");
             }
-            if (!itemDesc){
+            if (!itemDesc) {
                 setitemDescError("アイテムの説明をしてください");
                 valid = false;
-            } else{
+            } else {
                 setitemDescError("");
             }
             return valid;
-        }
+        };
         if (!validateFields()) return;
 
         const token = localStorage.getItem("token");
@@ -58,7 +57,7 @@ export default function Listing() {
         if (item) {
             return router.push(`/item-info/${item._id.toString()}`);
         }
-    }
+    };
 
     return (
         <div>
@@ -69,11 +68,27 @@ export default function Listing() {
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div
-                        className="relative flex-1 aspect-square max-w-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        className={`relative flex-1 mx-auto bg-bg shadow-input rounded-[20px] flex justify-center items-center overflow-hidden transition-all ${
+                            itemImage
+                                ? isWideImage
+                                    ? "max-w-[600px] h-auto"
+                                    : "max-w-[300px] h-auto"
+                                : "max-w-[250px] aspect-square"
+                        }`}
+                    >
                         {itemImage ? (
-                            <div className="relative">
-                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
-                                       alt="選択した商品画像"/>
+                            <div className="relative w-full h-auto flex justify-center items-center">
+                                <Image
+                                    className="rounded-[20px] w-full h-auto object-contain"
+                                    src={itemImage}
+                                    width={700} // 最大サイズを700pxに設定
+                                    height={400}
+                                    alt="選択した商品画像"
+                                    onLoad={(e) => {
+                                        const img = e.target as HTMLImageElement;
+                                        setIsWideImage(img.naturalWidth > img.naturalHeight);
+                                    }}
+                                />
                                 <button
                                     onClick={removeImage}
                                     className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
@@ -82,14 +97,18 @@ export default function Listing() {
                                 </button>
                             </div>
                         ) : (
-                            <label>
-                                <Camera className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} multiple accept="image/*"
-                                       className="w-full h-full cursor-pointer opacity-0"/>
+                            <label className="w-full h-full flex justify-center items-center cursor-pointer">
+                                <Camera className="w-[70px] h-[70px] text-text"/>
+                                <input
+                                    type="file"
+                                    onChange={productImageFile}
+                                    multiple
+                                    accept="image/*"
+                                    className="absolute w-full h-full opacity-0"
+                                />
                             </label>
                         )}
                     </div>
-
                 </div>
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
@@ -147,9 +166,9 @@ export default function Listing() {
                                         placeholder="色・重さ・素材などを記載しましょう"
                                         className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
                                     />
-                                    {itemDescError && (
-                                        <span className="text-red-500 text-sm">{itemDescError}</span>
-                                    )}
+                                {itemDescError && (
+                                    <span className="text-red-500 text-sm">{itemDescError}</span>
+                                )}
                             </td>
                         </tr>
                         </tbody>
