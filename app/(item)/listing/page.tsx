@@ -12,6 +12,8 @@ export default function Listing() {
     const [itemName, setItemName] = useState<string>("");
     const [itemDesc, setItemDesc] = useState<string>("");
     const [itemImage, setItemImage] = useState<string>("");
+    const [itemNameError, setitemNameError] = useState<string>("");
+    const [itemDescError, setitemDescError] = useState<string>("");
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -32,6 +34,25 @@ export default function Listing() {
 
     const handleListing = async (e: React.MouseEvent) => {
         e.preventDefault();
+        //入力チェック
+        const validateFields = (): boolean => {
+            let valid = true;
+            if(!itemName){
+                setitemNameError("アイテム名を入力してください");
+                valid = false;
+            } else {
+                setitemNameError("");
+            }
+            if (!itemDesc){
+                setitemDescError("アイテムの説明をしてください");
+                valid = false;
+            } else{
+                setitemDescError("");
+            }
+            return valid;
+        }
+        if (!validateFields()) return;
+
         const token = localStorage.getItem("token");
         const item = await listingItemSA(token, itemName, itemDesc, itemImage);
         if (item) {
@@ -83,9 +104,13 @@ export default function Listing() {
                                 <input
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
+                                    placeholder="アイテム名を入力してください"
                                     required
                                     className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
                                 />
+                                {itemNameError && (
+                                    <span className="text-red-500 text-sm">{itemNameError}</span>
+                                )}
                             </td>
                         </tr>
                         <tr>
@@ -122,6 +147,9 @@ export default function Listing() {
                                         placeholder="色・重さ・素材などを記載しましょう"
                                         className="w-full text-[1.1rem] p-[10px] text-[#383b47] bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
                                     />
+                                    {itemDescError && (
+                                        <span className="text-red-500 text-sm">{itemDescError}</span>
+                                    )}
                             </td>
                         </tr>
                         </tbody>
