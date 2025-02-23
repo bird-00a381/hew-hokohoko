@@ -106,9 +106,9 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
     return (
         <div>
-            <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+            <div className="grid grid-cols-2 gap-5 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                 <div className="col-span-1">
-                    <div className="grid grid-cols-4 gap-6 h-[500px]">
+                    <div className="grid grid-cols-4 gap-5 h-[500px]">
                         <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
                             {
                                 requestItem?.itemImage &&
@@ -160,9 +160,9 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
             </div>
             <Link href={`/item-info/${listingItem?._id.toString()}`}>
-                <div className="grid grid-cols-2 gap-6 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+                <div className="grid grid-cols-2 gap-5 bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
                     <div className="col-span-1">
-                        <div className="grid grid-cols-4 gap-6 h-[200px]">
+                        <div className="grid grid-cols-4 gap-5 h-[200px]">
                             <div className="col-span-4 relative rounded-[10px] shadow-neumorph">
                                 {
                                     listingItem?.itemImage &&

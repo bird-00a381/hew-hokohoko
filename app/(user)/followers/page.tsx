@@ -16,7 +16,7 @@ export default function Followers() {
     return (
         <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-bold text-text text-center my-8">フォロワー</h1>
-            <div className="grid gap-6">
+            <div className="grid gap-5">
                 {followers.map((follower) => (
                     <div key={follower.id} className="flex items-center justify-between bg-background rounded-2xl shadow-neumorph p-6">
                         <Link href={`/app/(user)/user/${follower.id}`} className="flex items-center space-x-4">

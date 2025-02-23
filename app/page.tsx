@@ -33,7 +33,7 @@ export default function Home() {
                 <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                     アイテム一覧
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
                     {itemsList?.map((itemContent) => (
                         <Link href={`/item-info/${itemContent._id.toString()}`} className="block" key={itemContent._id.toString()}>
                             <div

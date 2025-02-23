@@ -41,7 +41,7 @@ export default function Header() {
                 <Link href="/" className="text-2xl mr-2 md:text-4xl font-bold text-text no-underline">
                     ほこほこ
                 </Link>
-                <div className="flex items-center justify-end gap-3 md:gap-6 flex-1 max-w-[600px]">
+                <div className="flex items-center justify-end gap-3 md:gap-5 flex-1 max-w-[600px]">
                     <form onSubmit={handleSearch} className="relative flex-1">
                         <input
                             type="text"
@@ -57,7 +57,7 @@ export default function Header() {
                             <Search className="text-text w-4 h-4 md:w-6 md:h-6"/>
                         </button>
                     </form>
-                    <div className="flex items-center gap-3 md:gap-6">
+                    <div className="flex items-center gap-3 md:gap-5">
                         <Link href="/notifications" className="text-text hidden md:block">
                             <Bell size={24}/>
                         </Link>

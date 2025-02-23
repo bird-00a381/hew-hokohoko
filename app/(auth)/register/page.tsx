@@ -53,11 +53,11 @@ export default function Register() {
     }
 
     return (
-        <div className="flex justify-center px-4 py-8">
+        <div className="flex justify-center">
             <div className="bg-bg p-6 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
                 <h1 className="mb-8 text-3xl md:text-5xl text-center">会員登録</h1>
 
-                <form className="space-y-6">
+                <div className="space-y-6">
                     <div>
                         <label className="block mb-2 text-text">ユーザー名</label>
                         <input
@@ -99,7 +99,7 @@ export default function Register() {
                     >
                         新規会員登録
                     </button>
-                </form>
+                </div>
             </div>
         </div>
     )

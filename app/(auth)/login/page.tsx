@@ -47,7 +47,7 @@ export default function Login() {
     }
 
     return (
-        <div className="flex justify-center px-4 py-8">
+        <div className="flex justify-center">
             <div className="bg-bg p-6 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
                 <h1 className="mb-8 text-3xl md:text-5xl text-center">ログイン</h1>
                 <form className="space-y-6">

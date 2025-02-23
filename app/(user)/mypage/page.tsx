@@ -146,7 +146,7 @@ export default function MyPage() {
                 <>
                     <div className="mb-10">
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
                                       key={`listing_${item._id.toString()}`}>
@@ -174,7 +174,7 @@ export default function MyPage() {
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             届いた交換リクエスト
                         </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             {requestData.map((request, index) => {
                                 const listingItem = request.listingItem // 自分が出品したアイテム
                                 const requestItem = request.requestItem // 提案されたアイテム
@@ -230,7 +230,7 @@ export default function MyPage() {
                         <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             申請中の交換リクエスト
                         </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             {requestedData.map((request, index) => {
                                 const listingItem = request.listingItem // 自分が出品したアイテム
                                 const requestItem = request.requestItem // 提案されたアイテム

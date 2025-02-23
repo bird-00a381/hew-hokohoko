@@ -12,7 +12,7 @@ export default function Slider() {
                     autoplay={{delay: 3000, disableOnInteraction: false}}
                     pagination={{clickable: true}}
                     loop={true}
-                    className="rounded-[20px] shadow-neumorph h-[200px] md:h-[320px]"
+                    className="rounded-[20px] shadow-neumorph h-[160px] md:h-[320px]"
                     style={{
                         "--swiper-navigation-color": "text",
                         "--swiper-pagination-color": "#EBECF0"
