@@ -14,6 +14,9 @@ export default function Register() {
     const [responseUserData, setResponseUserData] = useState<{ newUser: string } | null>(null)
     const router = useRouter()
 
+    console.log(responseUserData)
+    console.log(username, password, email)
+
     const validateFields = (): boolean => {
         let valid = true
         if (!username) {
