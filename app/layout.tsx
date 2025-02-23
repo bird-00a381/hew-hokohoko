@@ -35,7 +35,7 @@ export default function RootLayout({ children }: {
         <Header />
 
         {/* メインコンテンツ */}
-        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <main className="flex-1 w-full max-w-[1200px] mx-auto px-5">
             {children}
         </main>
 

@@ -36,7 +36,7 @@ export default function Header() {
 
     return (
         <header
-            className="relative bg-bg md:rounded-full rounded-b-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto md:my-[50px] box-border">
+            className="relative bg-bg md:rounded-full rounded-b-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mb-5 md:my-[50px] box-border">
             <div className="flex justify-between items-center px-4 md:px-8 py-4">
                 <Link href="/" className="text-2xl mr-2 md:text-4xl font-bold text-text no-underline">
                     ほこほこ
