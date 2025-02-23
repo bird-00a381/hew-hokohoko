@@ -182,7 +182,7 @@ export default function Listing() {
                         <button
                             onClick={handleListing}
                             type="submit"
-                            className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-semibold shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             出品する
                         </button>
