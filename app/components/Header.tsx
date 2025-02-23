@@ -54,7 +54,7 @@ export default function Header() {
                             type="submit"
                             className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-transparent border-none cursor-pointer p-1 shadow-none hover:shadow-none focus:shadow-none"
                         >
-                            <Search className="text-text w-4 h-4 md:w-6 md:h-6"/>
+                            <Search size={24}/>
                         </button>
                     </form>
                     <div className="flex items-center gap-3 md:gap-5">

@@ -107,7 +107,7 @@ export default function MyPage() {
                         {/*/>*/}
                     </div>
                     <div className="text-center md:text-left flex-grow">
-                        <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username :
+                        <h1 className="text-3xl font-medium text-text mb-4">{loginUserData !== null ? loginUserData?.username :
                             <p>ログインしていません</p>}</h1>
                         <div className="flex flex-wrap md:justify-start gap-4">
                             {loginUserData ? (
@@ -115,25 +115,25 @@ export default function MyPage() {
                                     <Link href={"/profile-edit"}>
                                         <button className="flex items-center space-x-2">
                                             <Edit size={20}/>
-                                            <span>プロフィール編集</span>
+                                            <span className="font-medium">プロフィール編集</span>
                                         </button>
                                     </Link>
                                     <Link href={"/listing"}>
                                         <button className="flex items-center space-x-2">
                                             <PlusCircle size={20}/>
-                                            <span>出品する</span>
+                                            <span className="font-medium">出品する</span>
                                         </button>
                                     </Link>
                                     <button onClick={handleLogout} className="flex items-center space-x-2">
                                         <LogOut size={20}/>
-                                        <span>ログアウト</span>
+                                        <span className="font-medium">ログアウト</span>
                                     </button>
                                 </>
                             ) : (
                                 <Link href={"/login"}>
                                     <button className="flex items-center space-x-2">
                                         <LogIn size={20}/>
-                                        <span>ログイン</span>
+                                        <span className="font-medium">ログイン</span>
                                     </button>
                                 </Link>
                             )}
@@ -145,7 +145,7 @@ export default function MyPage() {
             {loginUserData && (
                 <>
                     <div className="mb-10">
-                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
+                        <h2 className="inline-block py-3 px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">出品したアイテム</h2>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                             {listedItems.map((item, index) => (
                                 <Link href={`/item-info/${item._id.toString()}`} className="block"
@@ -153,7 +153,7 @@ export default function MyPage() {
                                     <div key={index}
                                          className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
 
-                                        <div className="aspect-square rounded-xl overflow-hidden mb-2">
+                                        <div className="aspect-square rounded-lg overflow-hidden mb-2">
                                             <Image
                                                 src={item?.itemImage ? item?.itemImage : "/images/item_01.jpg"}
                                                 alt={item.itemName}
@@ -171,7 +171,7 @@ export default function MyPage() {
 
                     {/*受けた交換リクエスト*/}
                     <div className="mb-10">
-                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
+                        <h2 className="inline-block py-3 px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             届いた交換リクエスト
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -187,7 +187,7 @@ export default function MyPage() {
                                             <div className="flex items-center justify-between">
                                                 <div className="w-[45%]">
                                                     <div
-                                                        className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        className="aspect-square rounded-lg overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={listingItem.itemName}
@@ -196,7 +196,7 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
-                                                    <p className="mt-[3px] px-[5px] font-bold">出品したアイテム</p>
+                                                    <p className="mt-[3px] px-[5px] font-medium">出品したアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{listingItem.itemName}</p>
                                                 </div>
                                                 <div
@@ -205,7 +205,7 @@ export default function MyPage() {
                                                 </div>
                                                 <div className="w-[45%]">
                                                     <div
-                                                        className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        className="aspect-square rounded-lg overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={requestItem?.itemImage ? requestItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={requestItem.itemName}
@@ -214,7 +214,7 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
-                                                    <p className="mt-[3px] px-[5px] font-bold">提案されたアイテム</p>
+                                                    <p className="mt-[3px] px-[5px] font-medium">提案されたアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
                                                 </div>
                                             </div>
@@ -227,7 +227,7 @@ export default function MyPage() {
 
                     {/*送った交換リクエスト*/}
                     <div className="mb-10">
-                        <h2 className="inline-block py-[15px] px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
+                        <h2 className="inline-block py-3 px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                             申請中の交換リクエスト
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -243,7 +243,7 @@ export default function MyPage() {
                                             <div className="flex items-center justify-between">
                                                 <div className="w-[45%]">
                                                     <div
-                                                        className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        className="aspect-square rounded-lg overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={listingItem?.itemImage ? listingItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={listingItem.itemName}
@@ -252,7 +252,7 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
-                                                    <p className="mt-[3px] px-[5px] font-bold">出品されたアイテム</p>
+                                                    <p className="mt-[3px] px-[5px] font-medium">出品されたアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{listingItem.itemName}</p>
                                                 </div>
                                                 <div
@@ -261,7 +261,7 @@ export default function MyPage() {
                                                 </div>
                                                 <div className="w-[45%]">
                                                     <div
-                                                        className="aspect-square rounded-xl overflow-hidden mb-2 relative">
+                                                        className="aspect-square rounded-lg overflow-hidden mb-2 relative">
                                                         <Image
                                                             src={requestItem?.itemImage ? requestItem?.itemImage : "/images/item_01.jpg"}
                                                             alt={requestItem.itemName}
@@ -270,7 +270,7 @@ export default function MyPage() {
                                                             className="object-cover w-full h-full"
                                                         />
                                                     </div>
-                                                    <p className="mt-[3px] px-[5px] font-bold">提案したアイテム</p>
+                                                    <p className="mt-[3px] px-[5px] font-medium">提案したアイテム</p>
                                                     <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{requestItem.itemName}</p>
                                                 </div>
                                             </div>

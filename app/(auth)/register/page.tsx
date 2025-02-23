@@ -54,7 +54,7 @@ export default function Register() {
 
     return (
         <div className="flex justify-center">
-            <div className="bg-bg p-6 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
+            <div className="bg-bg p-5 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
                 <h1 className="mb-8 text-3xl md:text-5xl text-center">会員登録</h1>
 
                 <div className="space-y-6">

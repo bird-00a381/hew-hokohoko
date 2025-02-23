@@ -59,7 +59,7 @@ export default function NotificationsPage() {
                     ) : (
                         requestData.map((request) => (
                             <Link href={`/request-approval/${request.orderId}`} key={request.orderId}>
-                                <li className="flex items-center p-4 mt-4 bg-bg rounded-full shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
+                                <li className="flex items-center p-4 mt-4 bg-bg rounded-xl shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active transition-all duration-200 ease-in-out cursor-pointer appearance-none">
                                     <div className="w-10 h-10 rounded-full overflow-hidden mr-4">
                                         <Image
                                             src={request.requestItem?.itemImage || "/placeholder.svg"}

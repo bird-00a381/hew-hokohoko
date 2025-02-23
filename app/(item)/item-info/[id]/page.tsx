@@ -77,10 +77,11 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         <div className="relative w-full h-[300px] md:h-[500px] rounded-[10px] shadow-neumorph">
                             {detailItemsData?.itemImage && (
                                 <Image
-                                    src={detailItemsData.itemImage || "/placeholder.svg"}
+                                    src={detailItemsData.itemImage}
                                     alt="メイン画像"
-                                    fill
-                                    className="rounded-[10px] object-cover"
+                                    layout="fill"
+                                    objectFit="cover"
+                                    className="rounded-[10px]"
                                 />
                             )}
                         </div>
@@ -118,7 +119,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
             {/* 出品者情報 */}
             <div className="bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
-                <h2 className="text-xl mb-4">出品者</h2>
+                <h2 className="text-xl mb-4 font-medium">出品者</h2>
                 <div className="flex items-center gap-4">
                     <div className="w-12 h-12 md:w-16 md:h-16 relative rounded-full shadow-neumorph">
                         <User className="w-6 h-6 md:w-8 md:h-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-text" />
@@ -131,7 +132,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
             {/* アイテム詳細情報 */}
             <div className="bg-bg rounded-[20px] shadow-neumorph p-5">
-                <h2 className="text-xl mb-4">アイテムの情報</h2>
+                <h2 className="text-xl mb-4 font-medium">アイテムの情報</h2>
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col md:flex-row border-b border-[#BABECC]">
                         <div className="font-medium w-full md:w-1/4 py-2 md:py-4">カテゴリ</div>
