@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Filter } from "lucide-react"
 import type { ItemType } from "@/app/models/Item"
 import fetchItems from "@/app/utlis/item/fetchItems"
 import { useSearchParams } from "next/navigation"
@@ -15,6 +15,7 @@ function SearchComponent() {
     const [currentPage, setCurrentPage] = useState(1)
     const [isCategoryOpen, setIsCategoryOpen] = useState(false)
     const [isConditionOpen, setIsConditionOpen] = useState(false)
+    const [isFilterOpen, setIsFilterOpen] = useState(false)
     const [itemsList, setItemsList] = useState<ItemType[] | undefined>()
     const [filteredItems, setFilteredItems] = useState<ItemType[] | undefined>()
 
@@ -49,37 +50,40 @@ function SearchComponent() {
                 case "oldest":
                     filtered.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
                     break
-                // case "likes":
-                //   filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0))
-                //   break
-                // case "comments":
-                //   filtered.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0))
-                //   break
-                default: // newest
+                default:
                     filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
             }
 
             setFilteredItems(filtered)
-            setCurrentPage(1) // Reset to first page when filters change
+            setCurrentPage(1)
         }
     }, [itemsList, searchQuery, selectedCategory, selectedCondition, sortBy])
-
-    const applyFilters = () => {
-        // Filters are already applied in the useEffect above
-        // This function is kept for future use if needed
-    }
 
     const paginatedItems = filteredItems?.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
 
     const handlePageChange = (newPage: number) => {
         setCurrentPage(newPage)
-        window.scrollTo(0, 0) // Scroll to top when page changes
+        window.scrollTo(0, 0)
     }
 
     return (
-        <div className="flex flex-1 max-w-[1200px] mx-auto">
+        <div className="flex flex-col md:flex-row gap-6 max-w-[1200px] mx-auto p-4">
+            {/* モバイルフィルターボタン */}
+            <button
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                className="md:hidden flex items-center justify-center gap-2 p-4 bg-bg rounded-full shadow-neumorph"
+            >
+                <Filter size={20} />
+                フィルター
+            </button>
+
             {/* サイドバー */}
-            <aside className="w-[250px] bg-bg p-6 rounded-[20px] shadow-neumorph h-fit">
+            <aside
+                className={`
+                md:w-[250px] bg-bg p-6 rounded-[20px] shadow-neumorph h-fit
+                ${isFilterOpen ? "block" : "hidden"} md:block
+            `}
+            >
                 <nav className="space-y-4">
                     <div>
                         <button
@@ -87,7 +91,7 @@ function SearchComponent() {
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
                         >
                             カテゴリから探す
-                            {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
+                            {isCategoryOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                         </button>
                         {isCategoryOpen && (
                             <div className="mt-3 space-y-3 pl-2">
@@ -114,7 +118,7 @@ function SearchComponent() {
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
                         >
                             アイテムの状態
-                            {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
+                            {isConditionOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                         </button>
                         {isConditionOpen && (
                             <div className="mt-3 space-y-3 pl-2">
@@ -134,54 +138,41 @@ function SearchComponent() {
                             </div>
                         )}
                     </div>
-
-                    <button
-                        onClick={applyFilters}
-                        className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active"
-                    >
-                        この条件で絞り込む
-                    </button>
                 </nav>
             </aside>
 
             {/* メインコンテンツ */}
-            <main className="flex-1 pl-8">
-                <div className="flex justify-between items-center mb-5">
-                    <h1 className="p-4 shadow-neumorph rounded-full">
+            <main className="flex-1">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <h1 className="p-4 shadow-neumorph rounded-full text-lg">
                         {searchQuery ? `"${searchQuery}"の検索結果` : "検索結果"}
                     </h1>
-                    <div className="relative">
+                    <div className="relative w-full md:w-auto">
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
-                            className="appearance-none p-4 pr-12 rounded-full bg-bg text-text shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-full md:w-auto appearance-none p-4 pr-12 rounded-full bg-bg text-text shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             <option value="newest">新しい順</option>
                             <option value="oldest">古い順</option>
-                            {/* <option value="likes">いいね！の多い順</option> */}
-                            {/* <option value="comments">コメントの多い順</option> */}
                         </select>
-                        <ChevronDown
-                            className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text"/>
+                        <ChevronDown className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none text-text" />
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {paginatedItems?.map((itemContent) => (
-                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
-                              key={itemContent._id.toString()}>
-                            <div
-                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
-                                <div className="relative h-[150px] rounded-[4px]">
+                        <Link href={`/item-info/${itemContent._id.toString()}`} key={itemContent._id.toString()} className="block">
+                            <div className="bg-bg p-3 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active">
+                                <div className="relative aspect-square rounded-[4px] overflow-hidden">
                                     <Image
                                         src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
                                         alt="Product"
-                                        layout="fill"
-                                        objectFit="cover"
-                                        className="rounded-[4px]"
+                                        fill
+                                        className="object-cover rounded-[4px]"
                                     />
                                 </div>
-                                <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
+                                <p className="mt-2 px-2 text-sm md:text-base truncate">{itemContent.itemName}</p>
                             </div>
                         </Link>
                     ))}
@@ -189,23 +180,23 @@ function SearchComponent() {
 
                 {/* ページネーション */}
                 {totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-4 mt-8">
+                    <div className="flex justify-center items-center gap-2 md:gap-4 mt-8">
                         <button
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-8 h-8 md:w-10 md:h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === 1
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronLeft size={20}/>
+                            <ChevronLeft size={16} />
                         </button>
-                        {Array.from({length: totalPages}, (_, i) => i + 1).map((pageNum) => (
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
                             <button
                                 key={pageNum}
                                 onClick={() => handlePageChange(pageNum)}
-                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
+                                className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
                                     currentPage === pageNum
                                         ? "bg-text text-bg shadow-btn-active"
                                         : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
@@ -217,13 +208,13 @@ function SearchComponent() {
                         <button
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-8 h-8 md:w-10 md:h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === totalPages
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronRight size={20}/>
+                            <ChevronRight size={16} />
                         </button>
                     </div>
                 )}
@@ -239,3 +230,4 @@ export default function Search() {
         </Suspense>
     )
 }
+
