@@ -242,7 +242,7 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
                     <button
                         onClick={handleListingDelete}
                         type="submit"
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full max-w-[600px] border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         削除する
                     </button>
