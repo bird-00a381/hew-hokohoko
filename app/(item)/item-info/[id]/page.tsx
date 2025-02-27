@@ -88,7 +88,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                     </div>
                 </div>
 
-                {/* 商品情報エリア */}
+                {/* アイテム情報エリア */}
                 <div className="relative p-3 md:p-5 flex flex-col justify-between">
                     <div className="mb-5">
                         <h2 className="text-2xl md:text-3xl font-bold mb-2">{detailItemsData?.itemName}</h2>

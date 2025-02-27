@@ -32,7 +32,7 @@ const loginUser = async (email: string, password: string): Promise<{ loginUser: 
         const token = jwt.sign({
             _id: loginUser._id.toString(),
             email: email
-        }, jwtKey, { expiresIn: "1h" }); // 1時間の有効期限
+        }, jwtKey, { expiresIn: "2 day" }); // 二日間の有効期限
 
         console.log(token);
 

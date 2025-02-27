@@ -17,7 +17,7 @@ export default function NotificationsPage() {
         }[]
     >([])
 
-    // 注文から商品データを取得する関数
+    // 注文からアイテムデータを取得する関数
     const mapRequestData = useCallback(async (orders: OrderType[]) => {
         const itemIds = Array.from(new Set(orders.flatMap((order) => [order.listingItemId, order.requestItemId])))
         const itemsMap = await fetchItemsByIds(itemIds)

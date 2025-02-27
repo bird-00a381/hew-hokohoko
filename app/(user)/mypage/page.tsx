@@ -28,7 +28,7 @@ export default function MyPage() {
         orderId: string
     }[]>([]);
 
-    // 注文から商品データを取得する関数
+    // 注文からアイテムデータを取得する関数
     const mapRequestData = async (orders: OrderType[]) => {
         const itemIds = Array.from(new Set(orders.flatMap(order => [order.listingItemId, order.requestItemId])));
         const itemsMap = await fetchItemsByIds(itemIds);

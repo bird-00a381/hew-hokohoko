@@ -1,19 +1,25 @@
 "use client"
 
 import {ImagePlus, Trash2} from 'lucide-react'
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import Image from "next/image";
+import listingItemEditSA from "@/app/utlis/item/listingItemEditSA";
+import listingItemDeleteSA from "@/app/utlis/item/listingItemDeleteSA";
+import {useRouter} from "next/navigation";
+import detailItemSA from "@/app/utlis/item/detailItemSA";
 
-export default function Listing() {
-    // const router = useRouter();
-    const [itemName, setItemName] = useState<string>("");
-    const [itemDesc, setItemDesc] = useState<string>("");
-    const [itemImage, setItemImage] = useState<string>("");
-    // const [itemCategory, setItemCategory] = useState<string>("none");
-    // const [itemCondition, setItemCondition] = useState<string>("new");
+export default function ItemEdit({params}: { params: Promise<{ itemId: string | null }> }) {
+    const router = useRouter();
+    const ItemIdParams = React.use(params);
+    const [itemName, setItemName] = useState<string | null>("");
+    const [itemDesc, setItemDesc] = useState<string | null>("");
+    const [itemImage, setItemImage] = useState<string | null>("");
+    const [itemCategory, setItemCategory] = useState<string | null>("none");
+    const [itemCondition, setItemCondition] = useState<string | null>("new");
     const [isWideImage, setIsWideImage] = useState<boolean>(false); // 横長画像かどうかを判定するステート
     const [itemNameError, setitemNameError] = useState<string>("");
     const [itemDescError, setitemDescError] = useState<string>("");
+    console.log(itemName, itemDesc, itemImage, itemCategory, itemCondition)
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -28,29 +34,45 @@ export default function Listing() {
         console.log(itemName, itemDesc);
     };
 
-    // useEffect(() => {
-    //     const token = localStorage.getItem("token")
-    //
-    //     const listingItems = async () => {
-    //         const response = await listingItemSA(token)
-    //         console.log(response)
-    //     }
-    //     listingItems()
-    // }, []);
+    useEffect(() => {
+        const token = localStorage.getItem("token")
 
-    // const handleListingEdit = async () => {
-    // const token = await localStorage.getItem("token")
-    // const response = await listingItemEditSA(JSON.parse(token!), itemId, itemName, itemDesc)
-    // // window.location.href = ("/listing-edit/678a05a6fd7e81367ea8bde5")
-    // // window.location.href = (`/listing-edit/${itemId}`)
-    // console.log(response)
-    // }
+        console.log(token)
+        const fetchItem = async () => {
+            const response = await detailItemSA(ItemIdParams.itemId)
+            console.log(response)
+            if (response !== null && response !== undefined) {
+                const responseParse = JSON.parse(response)
+                setItemName(responseParse.itemName)
+                setItemDesc(responseParse.itemDesc)
+                setItemImage(responseParse.itemImage)
+                setItemCategory(responseParse.itemCategory)
+                setItemCondition(responseParse.itemCondition)
+            }
+        }
+        fetchItem()
+    }, [ItemIdParams?.itemId]);
+
 
     const handleListingDelete = async () => {
-        // const token = await localStorage.getItem("token")
-        // const response = await listingItemDeleteSA(JSON.parse(token!), itemId)
-        // console.log(response)
+        const isDelete = window.confirm('本当に削除しますか？');
+        console.log(isDelete)
+        if (isDelete && ItemIdParams.itemId) {
+            const cancel = async () => {
+                const response = await listingItemDeleteSA(ItemIdParams.itemId)
+                console.log(response)
+                if (response) {
+                    window.alert('出品したアイテムを削除しました。');
+                    router.push("/")
+                }
+            }
+            cancel();
+        }
+
+        const response = await listingItemDeleteSA(ItemIdParams.itemId)
+        console.log(response)
     }
+
 
     const removeImage = () => {
         setItemImage("");
@@ -59,6 +81,7 @@ export default function Listing() {
 
     const handleListingEdit = async (e: React.MouseEvent) => {
         e.preventDefault();
+
         const validateFields = (): boolean => {
             let valid = true;
             if (!itemName) {
@@ -77,8 +100,8 @@ export default function Listing() {
         };
         if (!validateFields()) return;
 
-        // const token = localStorage.getItem("token");
-        // const item = await listingItemSA(token, itemName, itemDesc, itemImage, itemCategory, itemCondition);
+        const response = await listingItemEditSA(ItemIdParams.itemId, itemName, itemDesc, itemImage, itemCategory, itemCondition);
+        console.log(response);
         // if (item) {
         //     return router.push(`/item-info/${item._id.toString()}`);
         // }
@@ -109,7 +132,7 @@ export default function Listing() {
                                     src={itemImage || "/placeholder.svg"}
                                     width={600}
                                     height={400}
-                                    alt="選択した商品画像"
+                                    alt="選択したアイテム画像"
                                     onLoad={(e) => {
                                         const img = e.target as HTMLImageElement
                                         setIsWideImage(img.naturalWidth > img.naturalHeight)
@@ -135,7 +158,6 @@ export default function Listing() {
                             </label>
                         )}
                     </div>
-
                 </div>
             </div>
 
@@ -150,7 +172,7 @@ export default function Listing() {
                                 <input
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
-                                    placeholder="アイテム名を入力してください"
+                                    placeholder={itemName !== null ? itemName : "アイテム名を入力してください"}
                                     required
                                     className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
                                 />
@@ -198,7 +220,7 @@ export default function Listing() {
                         cols={70}
                         rows={6}
                         maxLength={1000}
-                        placeholder="色・重さ・素材などを記載しましょう"
+                        placeholder={itemDesc !== null ? itemDesc : "アイテム説明を入力してください"}
                         className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
                     />
                                 {itemDescError && <span className="text-red-500 text-sm">{itemDescError}</span>}
@@ -215,16 +237,16 @@ export default function Listing() {
                         </button>
                     </div>
 
-                    <div className="text-center">
-                        <button
-                            onClick={handleListingDelete}
-                            type="submit"
-                            className="w-full border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
-                        >
-                            削除する
-                        </button>
-                    </div>
                 </form>
+                <div className="text-center">
+                    <button
+                        onClick={handleListingDelete}
+                        type="submit"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                    >
+                        削除する
+                    </button>
+                </div>
             </div>
         </div>
     );

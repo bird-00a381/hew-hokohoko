@@ -107,7 +107,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                                     src={itemImage || "/placeholder.svg"}
                                     width={600}
                                     height={400}
-                                    alt="選択した商品画像"
+                                    alt="選択したアイテム画像"
                                     onLoad={(e) => {
                                         const img = e.target as HTMLImageElement
                                         setIsWideImage(img.naturalWidth > img.naturalHeight)
