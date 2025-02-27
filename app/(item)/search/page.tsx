@@ -170,7 +170,7 @@ function SearchComponent() {
                               key={itemContent._id.toString()}>
                             <div
                                 className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
-                                <div className="relative h-[150px] rounded-lg">
+                                <div className="relative rounded-lg aspect-square">
                                     <Image
                                         src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
                                         alt="Product"
