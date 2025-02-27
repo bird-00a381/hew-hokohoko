@@ -1,4 +1,5 @@
 "use client";
+
 import {ImagePlus, Trash2} from "lucide-react";
 import React, {useState} from "react";
 import Image from "next/image";
