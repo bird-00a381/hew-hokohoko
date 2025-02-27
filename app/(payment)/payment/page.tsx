@@ -6,12 +6,12 @@ export default function PaymentPage() {
     const [paymentMethod, setPaymentMethod] = useState('credit-card')
 
     return (
-        <main className="max-w-4xl mx-auto p-4">
+        <main className="max-w-4xl mx-auto">
             <div className="bg-bg rounded-3xl p-8 shadow-neumorph">
                 <h1 className="text-3xl text-text mb-8 text-center">送料と手数料のお支払い</h1>
 
                 <div className="bg-bg
-                 rounded-3xl p-6 mb-8 shadow-neumorph">
+                 rounded-3xl p-5 mb-8 shadow-neumorph">
                     <h2 className="text-2xl text-text mb-4">お支払い内容</h2>
                     <div className="flex justify-between mb-2 text-text">
                         <span>送料：</span>
@@ -29,7 +29,7 @@ export default function PaymentPage() {
                 </div>
 
                 <form className="bg-bg
-                 rounded-3xl p-6">
+                 rounded-3xl p-5">
                     <h2 className="text-2xl text-text mb-4">お支払い方法</h2>
                     <div className="grid grid-cols-2 gap-4 mb-6">
                         {['credit-card', 'konbini', 'bank-transfer', 'paypay'].map((method) => (

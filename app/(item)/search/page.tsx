@@ -1,12 +1,12 @@
 "use client"
 
-import { Suspense, useEffect, useState } from "react"
+import {Suspense, useEffect, useState} from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
-import type { ItemType } from "@/app/models/Item"
+import {ChevronDown, ChevronUp, ChevronLeft, ChevronRight} from "lucide-react"
+import type {ItemType} from "@/app/models/Item"
 import fetchItems from "@/app/utlis/item/fetchItems"
-import { useSearchParams } from "next/navigation"
+import {useSearchParams} from "next/navigation"
 
 function SearchComponent() {
     const [selectedCategory, setSelectedCategory] = useState("")
@@ -77,14 +77,14 @@ function SearchComponent() {
     }
 
     return (
-        <div className="flex flex-1 max-w-[1200px] mx-auto">
+        <div className="flex flex-col lg:flex-row flex-1 max-w-[1200px] mx-auto gap-5">
             {/* サイドバー */}
-            <aside className="w-[250px] bg-bg p-6 rounded-[20px] shadow-neumorph h-fit">
+            <aside className="w-full lg:w-[250px] bg-bg p-5 rounded-[20px] shadow-neumorph h-fit">
                 <nav className="space-y-4">
                     <div>
                         <button
                             onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                            className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
+                            className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-medium"
                         >
                             カテゴリから探す
                             {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
@@ -95,7 +95,7 @@ function SearchComponent() {
                                     <button
                                         key={category}
                                         onClick={() => setSelectedCategory(category === selectedCategory ? "" : category)}
-                                        className={`w-full py-2 px-3 rounded-full text-left transition-all duration-200 ${
+                                        className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
                                             selectedCategory === category
                                                 ? "bg-bg shadow-input focus:shadow-input-focus text-text"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
@@ -111,7 +111,7 @@ function SearchComponent() {
                     <div>
                         <button
                             onClick={() => setIsConditionOpen(!isConditionOpen)}
-                            className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-bold"
+                            className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-medium"
                         >
                             アイテムの状態
                             {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
@@ -122,7 +122,7 @@ function SearchComponent() {
                                     <button
                                         key={condition}
                                         onClick={() => setSelectedCondition(condition === selectedCondition ? "" : condition)}
-                                        className={`w-full py-2 px-3 rounded-full text-left transition-all duration-200 ${
+                                        className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
                                             selectedCondition === condition
                                                 ? "bg-bg shadow-input focus:shadow-input-focus text-text"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
@@ -137,7 +137,7 @@ function SearchComponent() {
 
                     <button
                         onClick={applyFilters}
-                        className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active font-medium"
                     >
                         この条件で絞り込む
                     </button>
@@ -145,8 +145,8 @@ function SearchComponent() {
             </aside>
 
             {/* メインコンテンツ */}
-            <main className="flex-1 pl-8">
-                <div className="flex justify-between items-center mb-5">
+            <main className="flex-1 lg:pl-8">
+                <div className="flex justify-between items-start sm:items-center gap-5 mb-5">
                     <h1 className="p-4 shadow-neumorph rounded-full">
                         {searchQuery ? `"${searchQuery}"の検索結果` : "検索結果"}
                     </h1>
@@ -158,27 +158,25 @@ function SearchComponent() {
                         >
                             <option value="newest">新しい順</option>
                             <option value="oldest">古い順</option>
-                            {/* <option value="likes">いいね！の多い順</option> */}
-                            {/* <option value="comments">コメントの多い順</option> */}
                         </select>
                         <ChevronDown
                             className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-text"/>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     {paginatedItems?.map((itemContent) => (
                         <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
                               key={itemContent._id.toString()}>
                             <div
                                 className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
-                                <div className="relative h-[150px] rounded-[4px]">
+                                <div className="relative h-[150px] rounded-lg">
                                     <Image
                                         src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
                                         alt="Product"
                                         layout="fill"
                                         objectFit="cover"
-                                        className="rounded-[4px]"
+                                        className="rounded-lg"
                                     />
                                 </div>
                                 <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
@@ -189,23 +187,23 @@ function SearchComponent() {
 
                 {/* ページネーション */}
                 {totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-4 mt-8">
+                    <div className="flex justify-center items-center gap-2 sm:gap-4 mt-8 flex-wrap">
                         <button
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-8 h-8 sm:w-10 sm:h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === 1
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronLeft size={20}/>
+                            <ChevronLeft size={16} className="sm:size-20"/>
                         </button>
                         {Array.from({length: totalPages}, (_, i) => i + 1).map((pageNum) => (
                             <button
                                 key={pageNum}
                                 onClick={() => handlePageChange(pageNum)}
-                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
+                                className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-200 ${
                                     currentPage === pageNum
                                         ? "bg-text text-bg shadow-btn-active"
                                         : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
@@ -217,13 +215,13 @@ function SearchComponent() {
                         <button
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className={`w-10 h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
+                            className={`w-8 h-8 sm:w-10 sm:h-10 p-0 rounded-full flex items-center justify-center transition-all duration-200 ${
                                 currentPage === totalPages
                                     ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                                     : "bg-bg shadow-neumorph hover:shadow-btn-hover active:shadow-btn-active"
                             }`}
                         >
-                            <ChevronRight size={20}/>
+                            <ChevronRight size={16} className="sm:size-20"/>
                         </button>
                     </div>
                 )}
@@ -235,7 +233,7 @@ function SearchComponent() {
 export default function Search() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <SearchComponent />
+            <SearchComponent/>
         </Suspense>
     )
 }

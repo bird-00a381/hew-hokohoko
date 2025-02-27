@@ -145,7 +145,7 @@ export default function Listing() {
                         <button
                             onClick={handleListingEdit}
                             type="submit"
-                            className="w-[400px] border-0 outline-0 text-base rounded-full p-4 mb-5 bg-text text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-[400px] border-0 outline-0 text-base rounded-full p-4 mb-5 bg-text text-bg font-medium shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             変更する
                         </button>
@@ -156,7 +156,7 @@ export default function Listing() {
                     <button
                         onClick={handleListingDelete}
                         type="submit"
-                        className="w-[400px] border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-semibold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-[400px] border-0 outline-0 text-base rounded-full p-4 bg-red-400 text-bg font-medium shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         削除する
                     </button>

@@ -1,10 +1,10 @@
 "use client";
 import {ImagePlus, Trash2} from "lucide-react";
-import React, { useState } from "react";
+import React, {useState} from "react";
 import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
-import { useRouter } from "next/navigation";
+import {useRouter} from "next/navigation";
 
 export default function Listing() {
     const router = useRouter();
@@ -64,9 +64,7 @@ export default function Listing() {
     return (
         <div>
             <div className="p-5 rounded-[20px] shadow-neumorph">
-                <h1 className="text-4xl font-normal mb-[30px] text-center">
-                    アイテム出品
-                </h1>
+                <h1 className="text-4xl font-normal mb-[30px] text-center">アイテム出品</h1>
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div
@@ -75,20 +73,20 @@ export default function Listing() {
                                 ? isWideImage
                                     ? "max-w-[600px] h-auto"
                                     : "max-w-[300px] h-auto"
-                                : "max-w-[250px] aspect-square"
+                                : "w-full max-w-[250px] aspect-square"
                         }`}
                     >
                         {itemImage ? (
                             <div className="relative w-full h-auto flex justify-center items-center">
                                 <Image
                                     className="rounded-[20px] w-full h-auto object-contain"
-                                    src={itemImage}
-                                    width={600} // 最大サイズを600pxに設定
+                                    src={itemImage || "/placeholder.svg"}
+                                    width={600}
                                     height={400}
                                     alt="選択した商品画像"
                                     onLoad={(e) => {
-                                        const img = e.target as HTMLImageElement;
-                                        setIsWideImage(img.naturalWidth > img.naturalHeight);
+                                        const img = e.target as HTMLImageElement
+                                        setIsWideImage(img.naturalWidth > img.naturalHeight)
                                     }}
                                 />
                                 <button
@@ -114,14 +112,13 @@ export default function Listing() {
                 </div>
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
-                <form>
-                    <table className="w-full max-w-[600px] mx-auto border-separate border-spacing-[5px]">
-                        <tbody>
-                        <tr>
-                            <th className="w-[100px] text-left text-[1.1rem]">
+                <form className="max-w-[600px] mx-auto">
+                    <div className="space-y-6">
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                            <label className="text-[1.1rem] font-medium md:w-[180px] shrink-0">
                                 アイテム名 <span className="text-red-500 text-[0.9rem]">※必須</span>
-                            </th>
-                            <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
+                            </label>
+                            <div className="flex-1">
                                 <input
                                     onChange={(e) => setItemName(e.target.value)}
                                     type="text"
@@ -129,17 +126,17 @@ export default function Listing() {
                                     required
                                     className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all"
                                 />
-                                {itemNameError && (
-                                    <span className="text-red-500 text-sm">{itemNameError}</span>
-                                )}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th className="w-[100px] text-left text-[1.1rem]">カテゴリ</th>
-                            <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
+                                {itemNameError && <span className="text-red-500 text-sm">{itemNameError}</span>}
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                            <label className="text-[1.1rem] font-medium md:w-[180px] shrink-0">カテゴリ</label>
+                            <div className="flex-1">
                                 <select
                                     onChange={(e) => setItemCategory(e.target.value)}
-                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all">
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all"
+                                >
                                     <option value="none">指定なし</option>
                                     <option value="capsule_toy">カプセルトイ</option>
                                     <option value="goods">グッズ</option>
@@ -147,44 +144,45 @@ export default function Listing() {
                                     <option value="book">本・マンガ</option>
                                     <option value="clothing">衣類</option>
                                 </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th className="w-[100px] text-left text-[1.1rem]">アイテムの状態</th>
-                            <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                            <label className="text-[1.1rem] font-medium md:w-[180px] shrink-0">アイテムの状態</label>
+                            <div className="flex-1">
                                 <select
                                     onChange={(e) => setItemCondition(e.target.value)}
-                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all">
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-neumorph border-none outline-none rounded-full transition-all"
+                                >
                                     <option value="new">新品・未使用</option>
                                     <option value="like_new">目立った傷や汚れなし</option>
                                     <option value="good">傷や汚れあり</option>
                                     <option value="poor">全体的に状態が悪い</option>
                                 </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th className="w-[100px] text-left text-[1.1rem]">アイテム説明</th>
-                            <td className="w-[300px] mb-[10px] leading-[1.6rem] p-[10px_0]">
-                                    <textarea
-                                        onChange={(e) => setItemDesc(e.target.value)}
-                                        cols={70}
-                                        rows={6}
-                                        maxLength={1000}
-                                        placeholder="色・重さ・素材などを記載しましょう"
-                                        className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
-                                    />
-                                {itemDescError && (
-                                    <span className="text-red-500 text-sm">{itemDescError}</span>
-                                )}
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    <div className="text-center">
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col md:flex-row md:items-start gap-2 md:gap-4">
+                            <label className="text-[1.1rem] font-medium md:w-[180px] shrink-0">アイテム説明</label>
+                            <div className="flex-1">
+                                <textarea
+                                    onChange={(e) => setItemDesc(e.target.value)}
+                                    cols={70}
+                                    rows={6}
+                                    maxLength={1000}
+                                    placeholder="色・重さ・素材などを記載しましょう"
+                                    className="w-full text-[1.1rem] p-[10px] text-text bg-bg shadow-input focus:shadow-input-focus border-none outline-none rounded-[20px] transition-all resize-none"
+                                />
+                                {itemDescError && <span className="text-red-500 text-sm">{itemDescError}</span>}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="text-center mt-8">
                         <button
                             onClick={handleListing}
                             type="submit"
-                            className="w-[400px] border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-semibold shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                            className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
                             出品する
                         </button>

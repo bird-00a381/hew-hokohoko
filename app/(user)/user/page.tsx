@@ -69,7 +69,7 @@ export default function UserProfile({params}: { params: Promise<{ id: string | n
             </div>
 
             <h2 className="text-2xl font-bold text-text mb-6">出品アイテム</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                 {items.map((item, index) => (
                     <div key={index} className="bg-background rounded-2xl shadow-neumorph p-4">
                         <div className="aspect-square rounded-xl overflow-hidden mb-2">

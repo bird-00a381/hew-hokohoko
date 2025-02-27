@@ -16,7 +16,7 @@ export default function InquiryPage() {
             <h1 className="text-3xl font-bold mb-8 text-center">お問い合わせ</h1>
 
             <div className="mb-8">
-                <h2 className="text-2xl font-semibold mb-4">よくある質問</h2>
+                <h2 className="text-2xl font-medium mb-4">よくある質問</h2>
                 <select
                     className="border-0 outline-0 text-base rounded-full p-4 bg-bg mr-2 shadow-neumorph hover:shadow-btn-hover focus:shadow-input-focus w-full box-border transition-all duration-200 ease-in-out appearance-none"
                     onChange={(e) => setSelectedQuestion(e.target.value)}
@@ -35,7 +35,7 @@ export default function InquiryPage() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-semibold mb-4">お問い合わせフォーム</h2>
+                <h2 className="text-2xl font-medium mb-4">お問い合わせフォーム</h2>
                 <form className="space-y-4">
                     <div>
                         <label htmlFor="name" className="block mb-1">お名前 <span className="text-red-500">※必須</span></label>
