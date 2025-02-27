@@ -18,6 +18,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const [itemDescError, setitemDescError] = useState<string>("");
     const [itemCategory, setItemCategory] = useState<string>("none");
     const [itemCondition, setItemCondition] = useState<string>("new");
+    const [isWideImage, setIsWideImage] = useState<boolean>(false);
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -90,21 +91,44 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div
-                        className="relative flex-1 aspect-square max-w-[220px] mx-auto bg-bg shadow-input rounded-[20px]">
+                        className={`relative flex-1 mx-auto bg-bg shadow-input rounded-[20px] flex justify-center items-center overflow-hidden transition-all ${
+                            itemImage
+                                ? isWideImage
+                                    ? "max-w-[600px] h-auto"
+                                    : "max-w-[300px] h-auto"
+                                : "max-w-[250px] aspect-square"
+                        }`}
+                    >
                         {itemImage ? (
-                            <div className="relative">
-                                <Image className="rounded-[20px]" src={itemImage} width={220} height={220}
-                                       alt="選択した商品画像"/>
-                                <button onClick={removeImage}
-                                        className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition">
+                            <div className="relative w-full h-auto flex justify-center items-center">
+                                <Image
+                                    className="rounded-[20px] w-full h-auto object-contain"
+                                    src={itemImage}
+                                    width={600} // 最大サイズを600pxに設定
+                                    height={400}
+                                    alt="選択した商品画像"
+                                    onLoad={(e) => {
+                                        const img = e.target as HTMLImageElement;
+                                        setIsWideImage(img.naturalWidth > img.naturalHeight);
+                                    }}
+                                />
+                                <button
+                                    onClick={removeImage}
+                                    className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
+                                >
                                     <Trash2 size={20}/>
                                 </button>
                             </div>
                         ) : (
-                            <label>
-                                <ImagePlus className="w-[30%] h-[30%] text-text absolute inset-0 m-auto"/>
-                                <input type="file" onChange={productImageFile} accept="image/*"
-                                       className="w-full h-full cursor-pointer opacity-0"/>
+                            <label className="w-full h-full flex justify-center items-center cursor-pointer">
+                                <ImagePlus className="w-[70px] h-[70px] text-text"/>
+                                <input
+                                    type="file"
+                                    onChange={productImageFile}
+                                    multiple
+                                    accept="image/*"
+                                    className="absolute w-full h-full opacity-0"
+                                />
                             </label>
                         )}
                     </div>
