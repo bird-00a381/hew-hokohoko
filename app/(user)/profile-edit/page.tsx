@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {useRouter} from "next/navigation"; // useRouter をインポート
 import editUser from "@/app/utlis/user/editUser";
 import fetchUser from "@/app/utlis/user/fetchUser";
@@ -96,6 +96,7 @@ export default function Register() {
                             required
                             className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg shadow-input focus:shadow-input-focus transition-all duration-200 ease-in-out appearance-none"
                         />
+                        {emailError && <span className="text-red-500 text-sm mt-1 block">{emailError}</span>}
                     </div>
 
                     <div>
