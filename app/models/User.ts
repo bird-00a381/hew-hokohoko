@@ -3,7 +3,7 @@ import mongoose, {ObjectId} from "mongoose";
 export interface UserType {
     _id: ObjectId;
     userId: string;
-    username?: string;
+    username: string;
     password: string;
     email: string;
 }
