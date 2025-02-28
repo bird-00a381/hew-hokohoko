@@ -1,0 +1,21 @@
+import {UserType} from "@/app/models/User";
+import {User} from "lucide-react";
+import React from "react";
+
+
+export default function ListingUserInfo({user}: { user: UserType | null }) {
+    return (
+        <div className="bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
+            <h2 className="text-xl mb-4 font-medium">出品者</h2>
+            <div className="flex items-center gap-4">
+                <div className="w-12 h-12 md:w-16 md:h-16 relative rounded-full shadow-neumorph">
+                    <User
+                        className="w-6 h-6 md:w-8 md:h-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-text"/>
+                </div>
+                <div>
+                    <p className="font-medium mb-1">{user?.username}</p>
+                </div>
+            </div>
+        </div>
+    )
+}
