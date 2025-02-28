@@ -64,10 +64,10 @@ function SearchComponent() {
         }
     }, [itemsList, searchQuery, selectedCategory, selectedCondition, sortBy])
 
-    const applyFilters = () => {
-        // Filters are already applied in the useEffect above
-        // This function is kept for future use if needed
-    }
+    // const applyFilters = () => {
+    //     // Filters are already applied in the useEffect above
+    //     // This function is kept for future use if needed
+    // }
 
     const paginatedItems = filteredItems?.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
 
@@ -82,26 +82,35 @@ function SearchComponent() {
             <aside className="w-full lg:w-[250px] bg-bg p-5 rounded-[20px] shadow-neumorph h-fit">
                 <nav className="space-y-4">
                     <div>
+                        <p className="text-text text-xl font-medium text-center mb-4">
+                            アイテムの絞り込み
+                        </p>
                         <button
                             onClick={() => setIsCategoryOpen(!isCategoryOpen)}
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-medium"
                         >
-                            カテゴリから探す
+                            カテゴリ
                             {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isCategoryOpen && (
                             <div className="mt-3 space-y-3 pl-2">
-                                {["カプセルトイ", "グッズ", "衣類", "本・マンガ", "おもちゃ・フィギュア"].map((category) => (
+                                {[
+                                    { label: "カプセルトイ", value: "capsule_toy" },
+                                    { label: "グッズ", value: "goods" },
+                                    { label: "衣類", value: "clothing" },
+                                    { label: "本・マンガ", value: "book" },
+                                    { label: "おもちゃ・フィギュア", value: "toy" }
+                                ].map((category) => (
                                     <button
-                                        key={category}
-                                        onClick={() => setSelectedCategory(category === selectedCategory ? "" : category)}
+                                        key={category.value}
+                                        onClick={() => setSelectedCategory(category.value === selectedCategory ? "" : category.value)}
                                         className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
-                                            selectedCategory === category
+                                            selectedCategory === category.value
                                                 ? "bg-bg shadow-input focus:shadow-input-focus text-text"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
                                         }`}
                                     >
-                                        {category}
+                                        {category.label}
                                     </button>
                                 ))}
                             </div>
@@ -113,34 +122,39 @@ function SearchComponent() {
                             onClick={() => setIsConditionOpen(!isConditionOpen)}
                             className="w-full py-3 px-4 rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex justify-between items-center text-[1.05rem] font-medium"
                         >
-                            アイテムの状態
+                            状態
                             {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isConditionOpen && (
                             <div className="mt-3 space-y-3 pl-2">
-                                {["新品・未使用", "目立った傷や汚れなし", "傷や汚れあり", "全体的に状態が悪い"].map((condition) => (
+                                {[
+                                    { label: "新品・未使用", value: "new" },
+                                    { label: "目立った傷や汚れなし", value: "like_new" },
+                                    { label: "傷や汚れあり", value: "good" },
+                                    { label: "全体的に状態が悪い", value: "poor" }
+                                ].map((condition) => (
                                     <button
-                                        key={condition}
-                                        onClick={() => setSelectedCondition(condition === selectedCondition ? "" : condition)}
+                                        key={condition.value}
+                                        onClick={() => setSelectedCondition(condition.value === selectedCondition ? "" : condition.value)}
                                         className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
-                                            selectedCondition === condition
+                                            selectedCondition === condition.value
                                                 ? "bg-bg shadow-input focus:shadow-input-focus text-text"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
                                         }`}
                                     >
-                                        {condition}
+                                        {condition.label}
                                     </button>
                                 ))}
                             </div>
                         )}
                     </div>
 
-                    <button
-                        onClick={applyFilters}
-                        className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active font-medium"
-                    >
-                        この条件で絞り込む
-                    </button>
+                    {/*<button*/}
+                    {/*    onClick={applyFilters}*/}
+                    {/*    className="w-full p-4 mt-6 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active font-medium"*/}
+                    {/*>*/}
+                    {/*    この条件で絞り込む*/}
+                    {/*</button>*/}
                 </nav>
             </aside>
 
