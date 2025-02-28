@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import React from 'react'
-import {User} from 'lucide-react'
 import {useEffect, useState} from "react";
 import Link from "next/link";
 import {ItemType} from "@/app/models/Item";
