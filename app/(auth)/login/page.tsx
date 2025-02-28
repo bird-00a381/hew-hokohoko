@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import {useState} from "react"
 import loginUser from "@/app/utlis/user/loginUser"
 
 export default function Login() {
@@ -79,7 +79,7 @@ export default function Login() {
                     <button
                         onClick={handleLogin}
                         type="submit"
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         ログイン
                     </button>
@@ -89,7 +89,7 @@ export default function Login() {
                     <p className="text-text mb-4">会員登録がまだの方はこちら</p>
                     <button
                         onClick={() => (window.location.href = "/register")}
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-bold shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg text-text font-medium shadow-neumorph transition-all duration-200 ease-in-out cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         新規会員登録
                     </button>
