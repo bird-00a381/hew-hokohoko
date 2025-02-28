@@ -17,6 +17,8 @@ export default function ItemEdit() {
     const [isWideImage, setIsWideImage] = useState<boolean>(false); // 横長画像かどうかを判定するステート
     const [itemNameError, setitemNameError] = useState<string>("");
     const [itemDescError, setitemDescError] = useState<string>("");
+    const [itemImageError, setItemImageError] = useState<string>("");
+
 
     const productImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -25,6 +27,7 @@ export default function ItemEdit() {
             const reader = new FileReader();
             reader.onloadend = () => {
                 setItemImage(reader.result as string);
+                setItemImageError("");
             };
             reader.readAsDataURL(file);
         }
@@ -33,6 +36,7 @@ export default function ItemEdit() {
     const removeImage = () => {
         setItemImage("");
         setIsWideImage(false); // 画像を削除したときにリセット
+        setItemImageError("画像を添付してください");
     };
 
     const handleListing = async (e: React.MouseEvent) => {
@@ -50,6 +54,12 @@ export default function ItemEdit() {
                 valid = false;
             } else {
                 setitemDescError("");
+            }
+            if (!itemImage) {
+                setItemImageError("画像を添付してください");
+                valid = false;
+            } else {
+                setItemImageError("");
             }
             return valid;
         };
@@ -111,6 +121,9 @@ export default function ItemEdit() {
                         )}
                     </div>
                 </div>
+                {itemImageError && (
+                    <p className="text-red-500 text-sm text-center">{itemImageError}</p>
+                )}
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
                 <form className="max-w-[600px] mx-auto">

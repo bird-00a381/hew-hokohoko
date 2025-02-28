@@ -17,6 +17,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const [isWideImage, setIsWideImage] = useState<boolean>(false); // 横長画像かどうかを判定するステート
     const [itemNameError, setitemNameError] = useState<string>("");
     const [itemDescError, setitemDescError] = useState<string>("");
+    const [itemImageError, setItemImageError] = useState<string>("");
     const [itemCategory, setItemCategory] = useState<string>("none");
     const [itemCondition, setItemCondition] = useState<string>("new");
 
@@ -27,6 +28,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
             const render = new FileReader();
             render.onloadend = () => {
                 setItemImage(render.result as string);
+                setItemImageError("");
             }
             render.readAsDataURL(file);
         }
@@ -35,6 +37,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     const removeImage = () => {
         setItemImage("");
         setIsWideImage(false); // 画像を削除したときにリセット
+        setItemImageError("画像を添付してください");
     };
 
     // 交換申請ボタンが押されたときのリクエスト処理
@@ -54,6 +57,12 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                 valid = false;
             } else{
                 setitemDescError("");
+            }
+            if (!itemImage) {
+                setItemImageError("画像を添付してください");
+                valid = false;
+            } else {
+                setItemImageError("");
             }
             return valid;
         };
@@ -132,6 +141,9 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                         )}
                     </div>
                 </div>
+                {itemImageError && (
+                    <p className="text-red-500 text-sm text-center">{itemImageError}</p>
+                )}
             </div>
             <div className="mt-5 p-5 rounded-[20px] shadow-neumorph">
                 <form className="max-w-[600px] mx-auto">
