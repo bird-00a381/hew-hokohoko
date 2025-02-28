@@ -1,9 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
-import type { UserType } from "@/app/models/User"
-import { Home, Search, PlusCircle, Bell, User } from "lucide-react"
+import {useEffect, useState} from "react"
+import type {UserType} from "@/app/models/User"
+import {Home, Search, PlusCircle, Bell, User} from "lucide-react"
 
 export default function Footer() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null)
@@ -16,7 +16,8 @@ export default function Footer() {
     }, [])
 
     return (
-        <footer className="bg-bg p-5 text-center md:rounded-full rounded-t-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mt-10 md:my-[50px] box-border">
+        <footer
+            className="bg-bg p-5 text-center md:rounded-full rounded-t-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mt-10 md:my-[50px] box-border">
             {/* デスクトップ表示 */}
             <div className="hidden md:block">
                 <div className="mb-5">
@@ -68,21 +69,21 @@ export default function Footer() {
             <div className="md:hidden fixed bottom-0 left-0 right-0 bg-bg shadow-neumorph rounded-t-[32px] p-2">
                 <div className="flex justify-around items-center">
                     <Link href="/" className="text-text p-2">
-                        <Home size={24} />
+                        <Home size={24}/>
                     </Link>
                     <Link href="/search" className="text-text p-2">
-                        <Search size={24} />
+                        <Search size={24}/>
                     </Link>
                     {loginUserData && (
                         <Link href="/listing" className="text-text p-2">
-                            <PlusCircle size={24} />
+                            <PlusCircle size={24}/>
                         </Link>
                     )}
                     <Link href="/notifications" className="text-text p-2">
-                        <Bell size={24} />
+                        <Bell size={24}/>
                     </Link>
                     <Link href="/mypage" className="text-text p-2">
-                        <User size={24} />
+                        <User size={24}/>
                     </Link>
                 </div>
             </div>
