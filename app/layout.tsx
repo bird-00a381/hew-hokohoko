@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type {Metadata} from 'next';
+import {SpeedInsights} from "@vercel/speed-insights/next"
 // import {Zen_Maru_Gothic} from 'next/font/google'
 import './globals.css';
 import Header from "@/app/components/Header";
@@ -24,15 +25,15 @@ export const metadata: Metadata = {
     },
 };
 
-export default function RootLayout({ children }: {
+export default function RootLayout({children}: {
     children: React.ReactNode;
 }) {
     return (
         <html lang="ja">
-        <body style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+        <body style={{fontFamily: "'Zen Maru Gothic', sans-serif"}}
               className="min-h-screen flex flex-col">
         {/* ヘッダー */}
-        <Header />
+        <Header/>
 
         {/* メインコンテンツ */}
         <main className="flex-1 w-full max-w-[1200px] mx-auto px-5">
@@ -40,7 +41,8 @@ export default function RootLayout({ children }: {
         </main>
 
         {/* フッター */}
-        <Footer />
+        <Footer/>
+        <SpeedInsights/>
         </body>
         </html>
     );
