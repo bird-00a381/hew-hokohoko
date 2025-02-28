@@ -1,6 +1,6 @@
 "use client"
 
-import React, {useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation"; // useRouter をインポート
 import editUser from "@/app/utlis/user/editUser";
 import fetchUser from "@/app/utlis/user/fetchUser";
@@ -67,7 +67,6 @@ export default function Register() {
     }
 
     return (
-
         <div className="flex justify-center">
             <div className="bg-bg p-5 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
                 <h1 className="mb-8 text-3xl md:text-5xl text-center">
