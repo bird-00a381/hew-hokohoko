@@ -58,8 +58,8 @@ export default function Register() {
     return (
 
         <div className="flex justify-center">
-            <div className="bg-bg p-10 rounded-[20px] shadow-neumorph">
-                <h1 className="mb-5 text-5xl text-center">
+            <div className="bg-bg p-5 md:p-10 rounded-[20px] shadow-neumorph w-full max-w-[500px]">
+                <h1 className="mb-8 text-3xl md:text-5xl text-center">
                     ユーザー情報変更
                 </h1>
 
@@ -118,7 +118,7 @@ export default function Register() {
                 <div className="mt-10 text-center">
                     <button
                         onClick={handleRegister}
-                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-bold shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
+                        className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph focus: transition-all duration-200 ease-in-out cursor-pointer focus:shadow-btn-hover hover:shadow-btn-hover active:shadow-btn-active"
                     >
                         変更を保存する
                     </button>
