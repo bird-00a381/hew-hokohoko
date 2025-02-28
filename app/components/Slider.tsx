@@ -19,7 +19,7 @@ export default function Slider() {
                     } as React.CSSProperties}>
                     <SwiperSlide>
                         <Image
-                            src="/images/info_01.png"
+                            src="/images/info_02.png"
                             alt="Featured item 1"
                             layout="fill"
                             objectFit="cover"
@@ -35,15 +35,15 @@ export default function Slider() {
                             className="rounded-[20px]"
                         />
                     </SwiperSlide>
-                    <SwiperSlide>
-                        <Image
-                            src="/images/info_01.png"
-                            alt="Featured item 3"
-                            layout="fill"
-                            objectFit="cover"
-                            className="rounded-[20px]"
-                        />
-                    </SwiperSlide>
+                    {/*<SwiperSlide>*/}
+                    {/*    <Image*/}
+                    {/*        src="/images/info_01.png"*/}
+                    {/*        alt="Featured item 3"*/}
+                    {/*        layout="fill"*/}
+                    {/*        objectFit="cover"*/}
+                    {/*        className="rounded-[20px]"*/}
+                    {/*    />*/}
+                    {/*</SwiperSlide>*/}
                 </Swiper>
             </div>
         </div>
