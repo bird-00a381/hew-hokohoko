@@ -102,9 +102,9 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
 
         const response = await listingItemEditSA(ItemIdParams.itemId, itemName, itemDesc, itemImage, itemCategory, itemCondition);
         console.log(response);
-        // if (item) {
-        //     return router.push(`/item-info/${item._id.toString()}`);
-        // }
+        if (ItemIdParams) {
+            return router.push(`/item-info/${ItemIdParams.itemId}`);
+        }
     };
 
     return (
