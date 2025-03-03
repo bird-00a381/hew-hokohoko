@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Edit, User, LogIn, ArrowLeft} from 'lucide-react'
+import {PlusCircle, LogOut, Edit, LogIn, ArrowLeft} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
