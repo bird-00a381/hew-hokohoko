@@ -15,6 +15,7 @@ import listingCancelOrder from "@/app/utlis/order/listingCancelOrder";
 import approvalOrder from "@/app/utlis/order/approvalOrder";
 import ListingUserInfo from "@/app/components/item/listingUserInfo";
 import ItemDetailInfo from "@/app/components/item/ItemDetailInfo";
+import BackButton from "@/app/components/BackButton";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
@@ -194,6 +195,8 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
             {/* アイテム詳細情報 */}
             <ItemDetailInfo item={listingItem}/>
+
+            <BackButton />
         </div>
     )
 }

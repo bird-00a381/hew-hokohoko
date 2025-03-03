@@ -1,12 +1,13 @@
 "use client"
 
 import Image from "next/image"
-import {useEffect, useState, useCallback} from "react"
+import React, {useEffect, useState, useCallback} from "react"
 import Link from "next/link"
 import fetchOrderByUser from "@/app/utlis/order/fetchOrdersByUser"
 import fetchItemsByIds from "@/app/utlis/item/fetchItemsByIds"
 import type {OrderType} from "@/app/models/Order"
 import type {ItemType} from "@/app/models/Item"
+import BackButton from "@/app/components/BackButton";
 
 export default function NotificationsPage() {
     const [requestData, setRequestData] = useState<
@@ -50,7 +51,7 @@ export default function NotificationsPage() {
     }, [mapRequestData])
 
     return (
-        <main className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto">
             <div className="bg-bg rounded-3xl p-8 shadow-neumorph">
                 <h1 className="text-4xl text-text mb-8 text-center">お知らせ</h1>
                 <ul className="space-y-4">
@@ -78,7 +79,8 @@ export default function NotificationsPage() {
                     )}
                 </ul>
             </div>
-        </main>
+            <BackButton/>
+        </div>
     )
 }
 

@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import listingItemSA from "@/app/utlis/item/listingItem";
 import {useRouter} from "next/navigation";
+import BackButton from "@/app/components/BackButton";
 
 export default function ItemEdit() {
     const router = useRouter();
@@ -199,11 +200,12 @@ export default function ItemEdit() {
                             type="submit"
                             className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
-                            出品する
+                            この内容でアイテムを出品する
                         </button>
                     </div>
                 </form>
             </div>
+            <BackButton/>
         </div>
     );
 }

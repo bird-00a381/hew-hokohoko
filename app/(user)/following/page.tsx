@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 // import Link from 'next/link'
-import { PlusCircle } from 'lucide-react'
+import { PackagePlus } from 'lucide-react'
 
 export default function FollowingList() {
     const following = [
@@ -28,7 +28,7 @@ export default function FollowingList() {
                                 <span>4 フォロワー</span>
                             </div>
                             <button className="mt-4 px-6 py-2 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active flex items-center">
-                                <PlusCircle size={20} className="mr-2" />
+                                <PackagePlus size={20} className="mr-2" />
                                 フォローする
                             </button>
                         </div>

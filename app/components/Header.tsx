@@ -4,7 +4,7 @@ import type React from "react"
 
 import Link from "next/link"
 import {useRouter} from "next/navigation"
-import {Search, Bell, User, PlusCircle, LogIn, Menu, X} from "lucide-react"
+import {Search, Bell, User, PackagePlus, LogIn, Menu, X} from "lucide-react"
 import {useEffect, useState} from "react"
 import type {UserType} from "@/app/models/User"
 import fetchUser from "@/app/utlis/user/fetchUser"
@@ -63,7 +63,7 @@ export default function Header() {
                         </Link>
                         {loginUserData ? (
                             <Link href="/listing" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">
-                                <PlusCircle size={24}/>
+                                <PackagePlus size={24}/>
                             </Link>
                         ) : (
                             <Link href="/login" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">

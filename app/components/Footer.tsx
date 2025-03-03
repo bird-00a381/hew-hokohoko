@@ -3,7 +3,7 @@
 import Link from "next/link"
 import {useEffect, useState} from "react"
 import type {UserType} from "@/app/models/User"
-import {Home, Search, PlusCircle, Bell, User} from "lucide-react"
+import {Home, Search, PackagePlus, Bell, User} from "lucide-react"
 
 export default function Footer() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null)
@@ -76,7 +76,7 @@ export default function Footer() {
                     </Link>
                     {loginUserData && (
                         <Link href="/listing" className="text-text p-2">
-                            <PlusCircle size={24}/>
+                            <PackagePlus size={24}/>
                         </Link>
                     )}
                     <Link href="/notifications" className="text-text p-2">
