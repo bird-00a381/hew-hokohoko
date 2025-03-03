@@ -14,6 +14,7 @@ import {useRouter} from "next/navigation";
 import listingCancelOrder from "@/app/utlis/order/listingCancelOrder";
 import ItemDetailInfo from "@/app/components/item/ItemDetailInfo";
 import ListingUserInfo from "@/app/components/item/listingUserInfo";
+import BackButton from "@/app/components/BackButton";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
@@ -173,6 +174,8 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
             {/* アイテム詳細情報 */}
             <ItemDetailInfo item={listingItem}/>
+
+            <BackButton />
         </div>
     )
 }

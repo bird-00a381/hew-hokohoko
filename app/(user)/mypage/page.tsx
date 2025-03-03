@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PlusCircle, LogOut, Edit, LogIn, ArrowLeft} from 'lucide-react'
+import {PackagePlus, LogOut, Edit, LogIn, ArrowLeft} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -90,7 +90,7 @@ export default function MyPage() {
             localStorage.removeItem('token');
             // トップページにリダイレクト
             window.location.href = '/';
-            window.alert('ログアウトしました');
+            // window.alert('ログアウトしました');
         }
     }
 
@@ -125,8 +125,8 @@ export default function MyPage() {
                                     </Link>
                                     <Link href={"/listing"}>
                                         <button className="flex items-center space-x-2">
-                                            <PlusCircle size={20}/>
-                                            <span className="font-medium">出品する</span>
+                                            <PackagePlus size={20}/>
+                                            <span className="font-medium">アイテム出品</span>
                                         </button>
                                     </Link>
                                     <button onClick={handleLogout} className="flex items-center space-x-2">

@@ -10,6 +10,7 @@ import {UserType} from "@/app/models/User";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import ItemDetailInfo from "@/app/components/item/ItemDetailInfo";
 import ListingUserInfo from "@/app/components/item/listingUserInfo";
+import BackButton from "@/app/components/BackButton";
 
 const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
@@ -86,7 +87,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                             <Link href={`/request/${detailItemsData?._id.toString()}`} className="w-full">
                                 <button
                                     className="w-full p-4 font-medium bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                    交換を申請
+                                    交換を申請する
                                 </button>
                             </Link>
                         ) : loginUserData && detailItemsData?.listingUserId?.toString() === loginUserData._id.toString() ? (
@@ -114,6 +115,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             {/* アイテム詳細情報 */}
             <ItemDetailInfo item={detailItemsData}/>
 
+            <BackButton/>
         </div>
     )
 }

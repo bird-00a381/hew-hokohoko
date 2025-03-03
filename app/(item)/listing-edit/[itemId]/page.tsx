@@ -7,6 +7,7 @@ import listingItemEditSA from "@/app/utlis/item/listingItemEditSA";
 import listingItemDeleteSA from "@/app/utlis/item/listingItemDeleteSA";
 import {useRouter} from "next/navigation";
 import detailItemSA from "@/app/utlis/item/detailItemSA";
+import BackButton from "@/app/components/BackButton";
 
 export default function ItemEdit({params}: { params: Promise<{ itemId: string | null }> }) {
     const router = useRouter();
@@ -249,6 +250,7 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
                     </button>
                 </div>
             </div>
+            <BackButton/>
         </div>
     );
 }

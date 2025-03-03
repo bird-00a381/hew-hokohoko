@@ -1,12 +1,13 @@
 'use client'
 
-import {useState} from 'react'
+import React, {useState} from 'react'
+import BackButton from "@/app/components/BackButton";
 
 export default function PaymentPage() {
     const [paymentMethod, setPaymentMethod] = useState('credit-card')
 
     return (
-        <main className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto">
             <div className="bg-bg rounded-3xl p-8 shadow-neumorph">
                 <h1 className="text-3xl text-text mb-8 text-center">送料と手数料のお支払い</h1>
 
@@ -81,7 +82,8 @@ export default function PaymentPage() {
                     </button>
                 </form>
             </div>
-        </main>
+            <BackButton/>
+        </div>
     )
 }
 

@@ -1,11 +1,12 @@
 "use client"
 
-import React, {useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation"; // useRouter をインポート
 import editUser from "@/app/utlis/user/editUser";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import {UserType} from "@/app/models/User";
 import ImageUploader from "@/app/components/user/ImageUploader";
+import BackButton from "@/app/components/BackButton";
 
 export default function Register() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
@@ -46,10 +47,12 @@ export default function Register() {
         } else {
             router.push('/');
         }
-    }, []);
+    }, [router]);
 
     useEffect(() => {
+
         if (loginUserData !== null) {
+            console.log(loginUserData);
             setUsername(loginUserData.username);
             setEmail(loginUserData.email);
             setIcon(loginUserData.icon);
@@ -128,6 +131,7 @@ export default function Register() {
                 </div>
 
             </div>
+            <BackButton/>
         </div>
     )
 }

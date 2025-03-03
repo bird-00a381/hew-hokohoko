@@ -6,6 +6,7 @@ import requestItemSA from "@/app/utlis/item/requestItem";
 import {useRouter} from "next/navigation";
 import createOrder from "@/app/utlis/order/createOrder";
 import fetchItemById from "@/app/utlis/item/fetchItemById";
+import BackButton from "@/app/components/BackButton";
 
 export default function Request({params}: { params: Promise<{ id: string | null }> }) {
     const unwrappedParams = React.use(params);
@@ -46,16 +47,16 @@ export default function Request({params}: { params: Promise<{ id: string | null 
         //入力チェック
         const validateFields = (): boolean => {
             let valid = true;
-            if(!itemName){
+            if (!itemName) {
                 setitemNameError("アイテム名を入力してください");
                 valid = false;
             } else {
                 setitemNameError("");
             }
-            if (!itemDesc){
+            if (!itemDesc) {
                 setitemDescError("アイテムの説明をしてください");
                 valid = false;
-            } else{
+            } else {
                 setitemDescError("");
             }
             if (!itemImage) {
@@ -217,11 +218,12 @@ export default function Request({params}: { params: Promise<{ id: string | null 
                             type="submit"
                             className="w-full border-0 outline-0 text-base rounded-full p-4 bg-text text-bg font-medium shadow-neumorph transition-all cursor-pointer hover:shadow-btn-hover active:shadow-btn-active"
                         >
-                            交換申請する
+                            この内容で交換を申請する
                         </button>
                     </div>
                 </form>
             </div>
+            <BackButton/>
         </div>
     );
 }
