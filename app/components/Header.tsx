@@ -38,7 +38,7 @@ export default function Header() {
         <header
             className="relative bg-bg md:rounded-full rounded-b-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mb-5 md:my-[50px] box-border">
             <div className="flex justify-between items-center px-4 md:px-8 py-4">
-                <Link href="/" className="text-2xl mr-2 md:text-4xl font-bold text-text no-underline">
+                <Link href="/" className="text-2xl mr-2 md:text-4xl font-bold text-text no-underline md:hover:scale-110 transition-transform duration-200">
                     ほこほこ
                 </Link>
                 <div className="flex items-center justify-end gap-3 md:gap-5 flex-1 max-w-[600px]">
@@ -54,24 +54,24 @@ export default function Header() {
                             type="submit"
                             className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-transparent border-none cursor-pointer p-1 shadow-none hover:shadow-none focus:shadow-none"
                         >
-                            <Search size={24}/>
+                            <Search size={24} className="text-text md:hover:scale-125 transition-transform duration-200"/>
                         </button>
                     </form>
-                    <div className="flex items-center gap-3 md:gap-5">
-                        <Link href="/notifications" className="text-text hidden md:block">
+                    <div className="flex items-center gap-3 md:gap-6">
+                        <Link href="/notifications" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">
                             <Bell size={24}/>
                         </Link>
                         {loginUserData ? (
-                            <Link href="/listing" className="text-text hidden md:block">
+                            <Link href="/listing" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">
                                 <PlusCircle size={24}/>
                             </Link>
                         ) : (
-                            <Link href="/login" className="text-text hidden md:block">
+                            <Link href="/login" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">
                                 <LogIn size={24}/>
                             </Link>
                         )}
-                        <Link href="/mypage" className="text-text hidden md:block">
-                            <User size={24} className="text-text"/>
+                        <Link href="/mypage" className="text-text hidden md:block hover:scale-125 transition-transform duration-200">
+                            <User size={24}/>
                         </Link>
                         <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-text p-2">
                             {isMenuOpen ? <X size={24}/> : <Menu size={24}/>}

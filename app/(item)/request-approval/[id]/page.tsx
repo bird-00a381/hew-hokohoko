@@ -96,7 +96,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             const cancel = async () => {
                 const result = await listingCancelOrder(loginUserData?._id.toString(), orderId);
                 if (result) {
-                    window.alert('お断りしました。');
+                    window.alert('お断りしました');
                     router.push('/');
                 }
             }

@@ -93,7 +93,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                             <Link href={`/listing-edit/${detailItemsData?._id.toString()}`} className="w-full">
                                 <button
                                     className="w-full p-4 font-medium bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                    出品情報を編集
+                                    アイテム情報を変更する
                                 </button>
                             </Link>
                         ) : (

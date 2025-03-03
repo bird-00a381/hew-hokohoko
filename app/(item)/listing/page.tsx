@@ -68,6 +68,7 @@ export default function ItemEdit() {
         const token = localStorage.getItem("token");
         const item = await listingItemSA(token, itemName, itemDesc, itemImage, itemCategory, itemCondition);
         if (item) {
+            window.alert("アイテムの出品が完了しました");
             return router.push(`/item-info/${item._id.toString()}`);
         }
     };

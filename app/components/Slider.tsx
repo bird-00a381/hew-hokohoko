@@ -9,7 +9,7 @@ export default function Slider() {
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
                     navigation
-                    autoplay={{delay: 3000, disableOnInteraction: false}}
+                    autoplay={{delay: 5000, disableOnInteraction: false}}
                     pagination={{clickable: true}}
                     loop={true}
                     className="rounded-[20px] shadow-neumorph h-[160px] md:h-[320px]"

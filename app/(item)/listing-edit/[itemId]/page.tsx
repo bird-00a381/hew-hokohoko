@@ -62,7 +62,7 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
                 const response = await listingItemDeleteSA(ItemIdParams.itemId)
                 console.log(response)
                 if (response) {
-                    window.alert('出品したアイテムを削除しました。');
+                    window.alert('出品したアイテムを削除しました');
                     router.push("/")
                 }
             }
@@ -103,6 +103,7 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
         const response = await listingItemEditSA(ItemIdParams.itemId, itemName, itemDesc, itemImage, itemCategory, itemCondition);
         console.log(response);
         if (ItemIdParams) {
+            window.alert("アイテム情報の変更が完了しました");
             return router.push(`/item-info/${ItemIdParams.itemId}`);
         }
     };

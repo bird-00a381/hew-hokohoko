@@ -62,6 +62,7 @@ export default function Register() {
 
         const user = await editUser(loginUserData._id.toString(), username, email, password);
         if (user !== null) {
+            window.alert("プロフィールを編集しました");
             router.push("/mypage"); // 成功時にログインページヘ遷移
         }
     }

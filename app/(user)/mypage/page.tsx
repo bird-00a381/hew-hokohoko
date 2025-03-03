@@ -86,9 +86,12 @@ export default function MyPage() {
 
     const handleLogout = () => {
         // ログアウト処理
-        localStorage.removeItem('token');
-        // トップページにリダイレクト
-        window.location.href = '/';
+        if (window.confirm('ログアウトしますか？')) {
+            localStorage.removeItem('token');
+            // トップページにリダイレクト
+            window.location.href = '/';
+            window.alert('ログアウトしました');
+        }
     }
 
     return (

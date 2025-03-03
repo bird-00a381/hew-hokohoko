@@ -41,6 +41,7 @@ export default function Login() {
             setLoginError("")
             localStorage.setItem("token", JSON.stringify(response))
             window.location.href = `/`
+            window.alert("ログインしました")
         } else {
             setLoginError("メールアドレス又はパスワードが間違っています。")
         }

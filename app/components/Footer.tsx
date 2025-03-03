@@ -23,40 +23,40 @@ export default function Footer() {
                 <div className="mb-5">
                     {loginUserData ? (
                         <>
-                            <Link href="/" className="text-text no-underline mx-2.5">
+                            <Link href="/" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 トップページ
                             </Link>
-                            <Link href="/search" className="text-text no-underline mx-2.5">
+                            <Link href="/search" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 アイテム一覧
                             </Link>
-                            <Link href="/listing" className="text-text no-underline mx-2.5">
+                            <Link href="/listing" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 出品
                             </Link>
-                            <Link href="/mypage" className="text-text no-underline mx-2.5">
+                            <Link href="/mypage" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 マイページ
                             </Link>
-                            <Link href="/inquiry" className="text-text no-underline mx-2.5">
+                            <Link href="/inquiry" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 お問い合わせ
                             </Link>
                         </>
                     ) : (
                         <>
-                            <Link href="/" className="text-text no-underline mx-2.5">
+                            <Link href="/" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 トップページ
                             </Link>
-                            <Link href="/register" className="text-text no-underline mx-2.5">
+                            <Link href="/register" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 会員登録
                             </Link>
-                            <Link href="/login" className="text-text no-underline mx-2.5">
+                            <Link href="/login" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 ログイン
                             </Link>
-                            <Link href="/search" className="text-text no-underline mx-2.5">
+                            <Link href="/search" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 アイテム一覧
                             </Link>
-                            <Link href="/mypage" className="text-text no-underline mx-2.5">
+                            <Link href="/mypage" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 マイページ
                             </Link>
-                            <Link href="/inquiry" className="text-text no-underline mx-2.5">
+                            <Link href="/inquiry" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 お問い合わせ
                             </Link>
                         </>

@@ -73,6 +73,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
             if (requestItem) {
                 const requestOrder = await createOrder(token, listingItemId, requestItem._id.toString());
                 if (requestOrder) {
+                    window.alert("交換申請が完了しました");
                     return router.push(`/requested-approval/${requestOrder._id.toString()}`);
                 }
             }
