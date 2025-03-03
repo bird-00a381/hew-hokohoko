@@ -5,9 +5,6 @@ import {useRouter} from "next/navigation"; // useRouter をインポート
 import editUser from "@/app/utlis/user/editUser";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import {UserType} from "@/app/models/User";
-import Image from "next/image";
-import {ImagePlus, Trash2} from "lucide-react";
-import IconWidget from "@/app/components/user/ImageUploader";
 import ImageUploader from "@/app/components/user/ImageUploader";
 
 export default function Register() {
