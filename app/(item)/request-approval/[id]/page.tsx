@@ -23,7 +23,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
     const orderId = unwrappedParams.id ? unwrappedParams.id.toString() : null;
     const [listingItem, setListingItem] = useState<ItemType | null>(null);
     const [requestItem, setRequestItem] = useState<ItemType | null>(null);
-    const [listingUser, setListingUser] = useState<UserType | null>(null);
+    const [requestUser, setRequestUser] = useState<UserType | null>(null);
 
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
 
@@ -53,17 +53,16 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
                         return router.push('/');
                     }
 
-                    const [listingItem, requestItem, listingUser] = await Promise.all([
+                    const [listingItem, requestItem, requestUser] = await Promise.all([
                         fetchItemById(order.listingItemId),
                         fetchItemById(order.requestItemId),
-                        fetchUserById(order.listingUserId),
+                        fetchUserById(order.requestUserId),
                     ]);
 
-                    if (listingItem && requestItem && listingUser) {
-                        setListingItem(listingItem);
-                        setRequestItem(requestItem);
-                        setListingUser(listingUser);
-                    }
+                    setListingItem(listingItem);
+                    setRequestItem(requestItem);
+                    setRequestUser(requestUser);
+
                 } else {
                     return router.push('/');
                 }
@@ -190,10 +189,10 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             </Link>
 
             {/* 出品者情報 */}
-            <ListingUserInfo user={listingUser}/>
+            <ListingUserInfo user={requestUser} title={'リクエスト者'}/>
 
             {/* アイテム詳細情報 */}
-            <ItemDetailInfo item={listingItem}/>
+            <ItemDetailInfo item={requestItem}/>
         </div>
     )
 }
