@@ -170,7 +170,7 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
 
             {/* 出品者情報 */}
-            <ListingUserInfo user={listingUser}/>
+            <ListingUserInfo user={listingUser} title={'出品者'}/>
 
             {/* アイテム詳細情報 */}
             <ItemDetailInfo item={listingItem}/>

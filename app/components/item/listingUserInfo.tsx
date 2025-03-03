@@ -3,10 +3,10 @@ import React from "react";
 import Image from "next/image";
 
 
-export default function ListingUserInfo({user}: { user: UserType | null }) {
+export default function ListingUserInfo({user, title}: { user: UserType | null, title: string}) {
     return (
         <div className="bg-bg rounded-[20px] shadow-neumorph p-5 mb-5">
-            <h2 className="text-xl mb-4 font-medium">出品者</h2>
+            <h2 className="text-xl mb-4 font-medium">{title}</h2>
             <div className="flex items-center gap-4">
                 <div
                     className="w-12 h-12 md:w-16 md:h-16 relative overflow-hidden rounded-full shadow-neumorph items-center justify-center">
