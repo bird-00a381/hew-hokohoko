@@ -100,14 +100,16 @@ export default function MyPage() {
                 <div className="flex flex-col items-center md:flex-row md:items-start md:space-x-8">
                     <div
                         className="w-40 h-40 rounded-full overflow-hidden shadow-neumorph mb-4 md:mb-0 flex items-center justify-center">
-                        <User size={80}/>
-                        {/*<Image*/}
-                        {/*    src="/images/user_01.jpg"*/}
-                        {/*    alt="ユーザーアイコン"*/}
-                        {/*    width={160}*/}
-                        {/*    height={160}*/}
-                        {/*    className="object-cover"*/}
-                        {/*/>*/}
+                        {/*<User size={80}/>*/}
+                        {loginUserData?.icon &&
+                            <Image
+                                src={loginUserData.icon}
+                                alt="ユーザーアイコン"
+                                width={160}
+                                height={160}
+                                className="object-cover"
+                            />
+                        }
                     </div>
                     <div className="text-center md:text-left flex-grow">
                         <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username :
