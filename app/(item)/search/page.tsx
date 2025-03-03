@@ -93,7 +93,7 @@ function SearchComponent() {
                             {isCategoryOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isCategoryOpen && (
-                            <div className="mt-3 space-y-3 pl-2">
+                            <div className="mt-3 space-y-3 pl-3">
                                 {[
                                     { label: "カプセルトイ", value: "capsule_toy" },
                                     { label: "グッズ", value: "goods" },
@@ -106,7 +106,7 @@ function SearchComponent() {
                                         onClick={() => setSelectedCategory(category.value === selectedCategory ? "" : category.value)}
                                         className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
                                             selectedCategory === category.value
-                                                ? "bg-bg shadow-input focus:shadow-input-focus text-text"
+                                                ? "bg-text shadow-input focus:shadow-input-focus text-bg"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
                                         }`}
                                     >
@@ -126,7 +126,7 @@ function SearchComponent() {
                             {isConditionOpen ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
                         </button>
                         {isConditionOpen && (
-                            <div className="mt-3 space-y-3 pl-2">
+                            <div className="mt-3 space-y-3 pl-3">
                                 {[
                                     { label: "新品・未使用", value: "new" },
                                     { label: "目立った傷や汚れなし", value: "like_new" },
@@ -138,7 +138,7 @@ function SearchComponent() {
                                         onClick={() => setSelectedCondition(condition.value === selectedCondition ? "" : condition.value)}
                                         className={`w-full py-2 px-3 rounded-full text-left font-medium transition-all duration-200 ${
                                             selectedCondition === condition.value
-                                                ? "bg-bg shadow-input focus:shadow-input-focus text-text"
+                                                ? "bg-text shadow-input focus:shadow-input-focus text-bg"
                                                 : "hover:shadow-[inset_1px_1px_2px_#BABECC,_inset_-2px_-2px_5px_#FFFFFF]"
                                         }`}
                                     >
