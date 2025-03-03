@@ -8,6 +8,7 @@ const editUser = async (
     username: string,
     email: string,
     password: string,
+    icon: string,
 ): Promise<UserType | null> => {
 
     await connectDB();
@@ -15,11 +16,10 @@ const editUser = async (
     try {
         const updateFields: Partial<UserType> = {};
 
-        console.log(userId, username, email, password);
-
         if (username.trim() !== '') updateFields.username = username;
         if (email.trim() !== '') updateFields.email = email;
         if (password.trim() !== '') updateFields.password = password;
+        if (icon.trim() !== '') updateFields.icon = icon;
 
         if (Object.keys(updateFields).length === 0) return null;
 

@@ -1,10 +1,14 @@
 "use client"
 
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {useRouter} from "next/navigation"; // useRouter をインポート
 import editUser from "@/app/utlis/user/editUser";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import {UserType} from "@/app/models/User";
+import Image from "next/image";
+import {ImagePlus, Trash2} from "lucide-react";
+import IconWidget from "@/app/components/user/ImageUploader";
+import ImageUploader from "@/app/components/user/ImageUploader";
 
 export default function Register() {
     const [loginUserData, setLoginUserData] = useState<UserType | null>(null);
@@ -12,6 +16,7 @@ export default function Register() {
     const [password, setPassword] = useState<string>("")
     const [email, setEmail] = useState<string>("")
     const [emailError, setEmailError] = useState<string>("")
+    const [icon, setIcon] = useState<string>("")
 
     const validateFields = (): boolean => {
         let valid = true;
@@ -47,11 +52,10 @@ export default function Register() {
     }, []);
 
     useEffect(() => {
-
         if (loginUserData !== null) {
-            console.log(loginUserData);
             setUsername(loginUserData.username);
             setEmail(loginUserData.email);
+            setIcon(loginUserData.icon);
         }
     }, [loginUserData]);
 
@@ -60,7 +64,7 @@ export default function Register() {
         if (!validateFields()) return;
         if (loginUserData === null) return;
 
-        const user = await editUser(loginUserData._id.toString(), username, email, password);
+        const user = await editUser(loginUserData._id.toString(), username, email, password, icon);
         if (user !== null) {
             window.alert("プロフィールを編集しました");
             router.push("/mypage"); // 成功時にログインページヘ遷移
@@ -108,6 +112,12 @@ export default function Register() {
                             className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg shadow-input focus:shadow-input-focus transition-all duration-200 ease-in-out appearance-none"
                         />
                     </div>
+
+                    <ImageUploader
+                        value={icon}
+                        onChange={(newIcon) => setIcon(newIcon)}
+                        onRemove={() => setIcon('')}
+                    />
 
                     <div className="mt-10 text-center">
                         <button
