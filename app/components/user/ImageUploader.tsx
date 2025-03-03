@@ -25,7 +25,9 @@ const ImageUploader: React.FC<ImageUploaderProps> = (
             const file = files[0];
             const reader = new FileReader();
             reader.onloadend = () => {
-                onChange && onChange(reader.result as string);
+                if (onChange) {
+                    onChange(reader.result as string);
+                }
             };
             reader.readAsDataURL(file);
         }
