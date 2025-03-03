@@ -7,10 +7,12 @@ import registerUser from "@/app/utlis/user/registerUser"
 export default function Register() {
     const [username, setUsername] = useState<string>("")
     const [password, setPassword] = useState<string>("")
+    const [passwordConfirm, setPasswordConfirm] = useState<string>("")
     const [email, setEmail] = useState<string>("")
     const [usernameError, setUsernameError] = useState<string>("")
     const [emailError, setEmailError] = useState<string>("")
     const [passwordError, setPasswordError] = useState<string>("")
+    const [passwordConfirmError, setPasswordConfirmError] = useState<string>("")
     const [responseUserData, setResponseUserData] = useState<{ newUser: string } | null>(null)
     const router = useRouter()
 
@@ -40,12 +42,18 @@ export default function Register() {
         } else {
             setPasswordError("")
         }
+        if (passwordConfirm !== password) {
+            setPasswordConfirmError('パスワードが一致しません。');
+            valid = false
+        } else {
+            setPasswordConfirmError('');
+        }
         return valid
     }
 
     const handleRegister = async () => {
         if (!validateFields()) return
-        const response = await registerUser(username, password, email)
+        const response = await registerUser(username, password, email, '/images/user_icon.svg', '');
         setResponseUserData(response)
         if (response && response.newUser) {
             router.push("/login")
@@ -90,6 +98,17 @@ export default function Register() {
                             className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg shadow-input focus:shadow-input-focus transition-all duration-200 ease-in-out appearance-none"
                         />
                         {passwordError && <span className="text-red-500 text-sm mt-1 block">{passwordError}</span>}
+                    </div>
+
+                    <div>
+                        <label className="block mb-2 text-text">パスワード (再入力)</label>
+                        <input
+                            onChange={(e) => setPasswordConfirm(e.target.value)}
+                            type="password"
+                            placeholder="パスワードを入力してください"
+                            className="w-full border-0 outline-0 text-base rounded-full p-4 bg-bg shadow-input focus:shadow-input-focus transition-all duration-200 ease-in-out appearance-none"
+                        />
+                        {passwordConfirmError && <span className="text-red-500 text-sm mt-1 block">{passwordConfirmError}</span>}
                     </div>
 
                     <button
