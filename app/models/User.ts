@@ -6,6 +6,8 @@ export interface UserType {
     username: string;
     password: string;
     email: string;
+    icon: string;
+    bio: string;
 }
 
 const UserSchema = new mongoose.Schema({
@@ -33,6 +35,14 @@ const UserSchema = new mongoose.Schema({
             required: true,
             min: 6,
             max: 30,
+        },
+        icon: {
+            type: String,
+            required: true
+        },
+        bio: {
+            type: String,
+            max: 200,
         }
 
     },
