@@ -47,7 +47,7 @@ export default function Register() {
         } else {
             router.push('/');
         }
-    }, []);
+    }, [router]); // 初回のみ実行
 
     useEffect(() => {
 
@@ -113,6 +113,7 @@ export default function Register() {
                         />
                     </div>
 
+                    <label className="block mb-2 text-text">ユーザーアイコン</label>
                     <ImageUploader
                         value={icon}
                         onChange={(newIcon) => setIcon(newIcon)}

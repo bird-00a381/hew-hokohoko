@@ -113,7 +113,7 @@ export default function ItemEdit({params}: { params: Promise<{ itemId: string | 
         <div>
 
             <div className="p-5 rounded-[20px] shadow-neumorph">
-                <h1 className="text-4xl font-normal mb-[30px] text-center">
+                <h1 className="text-3xl md:text-5xl font-normal mb-[30px] text-center">
                     出品アイテム情報変更
                 </h1>
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>

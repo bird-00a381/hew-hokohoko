@@ -97,7 +97,7 @@ export default function Request({params}: { params: Promise<{ id: string | null 
     return (
         <div>
             <div className="p-5 rounded-[20px] shadow-neumorph">
-                <h1 className="text-4xl font-normal mb-[30px] text-center">
+                <h1 className="text-3xl md:text-5xl font-normal mb-[30px] text-center">
                     アイテム交換申請
                 </h1>
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>

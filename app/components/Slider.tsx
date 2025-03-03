@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function Slider() {
     return (
         <div>
-            <div className="relative mb-5 md:mb-[50px] md:w-[80%] mx-auto">
+            <div className="relative mb-5 md:mb-10 md:w-[80%] mx-auto">
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
                     navigation

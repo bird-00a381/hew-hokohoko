@@ -17,7 +17,7 @@ export default function Footer() {
 
     return (
         <footer
-            className="bg-bg p-5 text-center md:rounded-full rounded-t-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mt-10 md:my-[50px] box-border">
+            className="bg-bg p-5 text-center md:rounded-full rounded-t-[32px] shadow-neumorph w-full max-w-[1200px] mx-auto mt-10 md:my-10 box-border">
             {/* デスクトップ表示 */}
             <div className="hidden md:block">
                 <div className="mb-5">

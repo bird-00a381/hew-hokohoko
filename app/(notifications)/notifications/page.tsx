@@ -53,7 +53,7 @@ export default function NotificationsPage() {
     return (
         <div className="max-w-4xl mx-auto">
             <div className="bg-bg rounded-3xl p-8 shadow-neumorph">
-                <h1 className="text-4xl text-text mb-8 text-center">お知らせ</h1>
+                <h1 className="text-3xl md:text-5xl text-text mb-8 text-center">お知らせ</h1>
                 <ul className="space-y-4">
                     {requestData.length === 0 ? (
                         <li className="text-center text-text">お知らせはありません。</li>

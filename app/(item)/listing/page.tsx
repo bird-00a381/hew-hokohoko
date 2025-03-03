@@ -77,7 +77,7 @@ export default function ItemEdit() {
     return (
         <div>
             <div className="p-5 rounded-[20px] shadow-neumorph">
-                <h1 className="text-4xl font-normal mb-[30px] text-center">アイテム出品</h1>
+                <h1 className="text-3xl md:text-5xl font-normal mb-[30px] text-center">アイテム出品</h1>
                 <h1 className="text-[1.1rem] text-center">交換アイテムの画像</h1>
                 <div className="flex gap-2 p-[10px_0] justify-center items-center">
                     <div

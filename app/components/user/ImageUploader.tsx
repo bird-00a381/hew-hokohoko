@@ -34,7 +34,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = (
     };
 
     return (
-        <div className={`flex gap-2 p-2 justify-center items-center ${className}`}>
+        <div className={`flex gap-2 justify-center items-center ${className}`}>
             <div
                 className={`relative flex-1 mx-auto bg-bg shadow-input rounded-2xl flex justify-center items-center overflow-hidden transition-all ${
                     value

@@ -31,7 +31,7 @@ export default function Register() {
         <div className="max-w-2xl mx-auto">
 
             <form onSubmit={handleSubmit} className="bg-background rounded-3xl shadow-neumorph p-8 space-y-6">
-                <p className="mb-5 text-4xl text-center">会員登録</p>
+                <h1 className="text-3xl md:text-5xl text-center">会員登録</h1>
                 <div>
                     <label htmlFor="email" className="block text-sm font-medium text-text mb-1">メールアドレス</label>
                     <input
