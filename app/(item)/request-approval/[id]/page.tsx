@@ -190,11 +190,10 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
             </Link>
 
             {/* 出品者情報 */}
-            <ListingUserInfo user={requestUser} title={'リクエスト者'}/>
+            <ListingUserInfo user={requestUser} title={'申請者'}/>
 
             {/* アイテム詳細情報 */}
             <ItemDetailInfo item={requestItem}/>
-            <ItemDetailInfo item={listingItem}/>
 
             <BackButton />
         </div>
