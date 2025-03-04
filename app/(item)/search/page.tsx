@@ -7,6 +7,7 @@ import {ChevronDown, ChevronUp, ChevronLeft, ChevronRight} from "lucide-react"
 import type {ItemType} from "@/app/models/Item"
 import fetchItems from "@/app/utlis/item/fetchItems"
 import {useSearchParams} from "next/navigation"
+import LoadingAnimation from "@/app/components/LoadingAnimation";
 
 function SearchComponent() {
     const [selectedCategory, setSelectedCategory] = useState("")
@@ -24,11 +25,15 @@ function SearchComponent() {
     const itemsPerPage = 12
     const totalPages = Math.ceil((filteredItems?.length || 0) / itemsPerPage)
 
+    const [isLoading, setIsLoading] = useState(true)
+
     useEffect(() => {
         const getItems = async () => {
+            setIsLoading(true)
             const response = await fetchItems()
             const responseParse = response ? JSON.parse(response) : []
             setItemsList(responseParse)
+            setIsLoading(false)
         }
         getItems()
     }, [])
@@ -95,11 +100,11 @@ function SearchComponent() {
                         {isCategoryOpen && (
                             <div className="mt-3 space-y-3 pl-3">
                                 {[
-                                    { label: "カプセルトイ", value: "capsule_toy" },
-                                    { label: "グッズ", value: "goods" },
-                                    { label: "衣類", value: "clothing" },
-                                    { label: "本・マンガ", value: "book" },
-                                    { label: "おもちゃ・フィギュア", value: "toy" }
+                                    {label: "カプセルトイ", value: "capsule_toy"},
+                                    {label: "グッズ", value: "goods"},
+                                    {label: "衣類", value: "clothing"},
+                                    {label: "本・マンガ", value: "book"},
+                                    {label: "おもちゃ・フィギュア", value: "toy"}
                                 ].map((category) => (
                                     <button
                                         key={category.value}
@@ -128,10 +133,10 @@ function SearchComponent() {
                         {isConditionOpen && (
                             <div className="mt-3 space-y-3 pl-3">
                                 {[
-                                    { label: "新品・未使用", value: "new" },
-                                    { label: "目立った傷や汚れなし", value: "like_new" },
-                                    { label: "傷や汚れあり", value: "good" },
-                                    { label: "全体的に状態が悪い", value: "poor" }
+                                    {label: "新品・未使用", value: "new"},
+                                    {label: "目立った傷や汚れなし", value: "like_new"},
+                                    {label: "傷や汚れあり", value: "good"},
+                                    {label: "全体的に状態が悪い", value: "poor"}
                                 ].map((condition) => (
                                     <button
                                         key={condition.value}
@@ -178,26 +183,30 @@ function SearchComponent() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    {paginatedItems?.map((itemContent) => (
-                        <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
-                              key={itemContent._id.toString()}>
-                            <div
-                                className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
-                                <div className="relative rounded-lg aspect-square">
-                                    <Image
-                                        src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
-                                        alt="Product"
-                                        layout="fill"
-                                        objectFit="cover"
-                                        className="rounded-lg"
-                                    />
+                {isLoading ? (
+                    <LoadingAnimation/>
+                ) : (
+                    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                        {paginatedItems?.map((itemContent) => (
+                            <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
+                                  key={itemContent._id.toString()}>
+                                <div
+                                    className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                    <div className="relative rounded-lg aspect-square">
+                                        <Image
+                                            src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}
+                                            alt="Product"
+                                            layout="fill"
+                                            objectFit="cover"
+                                            className="rounded-lg"
+                                        />
+                                    </div>
+                                    <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
                                 </div>
-                                <p className="mt-[3px] p-[5px] break-words max-w-md truncate">{itemContent.itemName}</p>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
+                            </Link>
+                        ))}
+                    </div>
+                )}
 
                 {/* ページネーション */}
                 {totalPages > 1 && (
