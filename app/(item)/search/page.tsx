@@ -183,7 +183,7 @@ function SearchComponent() {
                         <Link href={`/item-info/${itemContent._id.toString()}`} className="block"
                               key={itemContent._id.toString()}>
                             <div
-                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                 <div className="relative rounded-lg aspect-square">
                                     <Image
                                         src={itemContent?.itemImage ? itemContent.itemImage : "/images/item_01.jpg"}

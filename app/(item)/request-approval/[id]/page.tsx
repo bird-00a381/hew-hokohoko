@@ -143,14 +143,14 @@ const ItemInfo = ({params}: { params: Promise<{ id: string | null }> }) => {
 
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
                             <button onClick={handleApprovalClick}
-                                    className="w-full p-4 bg-text text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                    className="w-full p-4 bg-text text-bg font-medium rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
                                 承認する
                             </button>
                         </Link>
                         <Link href={`/request/${requestItem?._id.toString()}`} className="block w-full">
                             <button onClick={handleCancelClick}
-                                    className="w-full p-4 bg-red-400 text-bg rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
-                                お断り
+                                    className="w-full p-4 bg-red-400 text-bg font-medium rounded-full shadow-neumorph transition-all duration-200 hover:shadow-btn-hover active:shadow-btn-active">
+                                お断りする
                             </button>
                         </Link>
 

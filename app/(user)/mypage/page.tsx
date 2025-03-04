@@ -2,7 +2,7 @@
 
 // import Link from 'next/link'
 import Image from 'next/image'
-import {PackagePlus, LogOut, Edit, LogIn, ArrowLeft} from 'lucide-react'
+import {PackagePlus, LogOut, Edit, LogIn, ArrowLeft, User} from 'lucide-react'
 import {useEffect, useState} from "react";
 import fetchUser from "@/app/utlis/user/fetchUser";
 import fetchListedItems from "@/app/utlis/item/fetchListedItems";
@@ -100,8 +100,7 @@ export default function MyPage() {
                 <div className="flex flex-col items-center md:flex-row md:items-start md:space-x-8">
                     <div
                         className="w-40 h-40 rounded-full overflow-hidden shadow-neumorph mb-4 md:mb-0 flex items-center justify-center">
-                        {/*<User size={80}/>*/}
-                        {loginUserData?.icon &&
+                        {loginUserData?.icon ? (
                             <Image
                                 src={loginUserData.icon}
                                 alt="ユーザーアイコン"
@@ -109,7 +108,9 @@ export default function MyPage() {
                                 height={160}
                                 className="object-cover"
                             />
-                        }
+                        ) : (
+                            <User size={80}/>
+                        )}
                     </div>
                     <div className="text-center md:text-left flex-grow">
                         <h1 className="text-3xl font-bold text-text mb-4">{loginUserData !== null ? loginUserData?.username :
@@ -157,7 +158,7 @@ export default function MyPage() {
                                     <Link href={`/item-info/${item._id.toString()}`} className="block"
                                           key={`listing_${item._id.toString()}`}>
                                         <div key={index}
-                                             className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                             className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                             <div className="aspect-square rounded-lg overflow-hidden mb-2">
                                                 <Image
                                                     src={item?.itemImage ? item?.itemImage : "/images/item_01.jpg"}
@@ -192,7 +193,7 @@ export default function MyPage() {
                                         <Link href={`/request-approval/${orderId}`} className="block"
                                               key={`${orderId}_${index}`}>
                                             <div
-                                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                                className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                                 <div className="flex items-center justify-between">
                                                     <div className="w-[45%]">
                                                         <div
@@ -252,7 +253,7 @@ export default function MyPage() {
                                         <Link href={`/requested-approval/${orderId}`} className="block"
                                               key={`${orderId}_${index}`}>
                                             <div
-                                                className="bg-bg p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
+                                                className="bg-bg p-3 md:p-4 rounded-[20px] shadow-neumorph transition-all duration-200 ease-in-out hover:shadow-btn-hover active:shadow-btn-active active:opacity-85">
                                                 <div className="flex items-center justify-between">
                                                     <div className="w-[45%]">
                                                         <div
