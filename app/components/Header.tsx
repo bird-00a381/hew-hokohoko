@@ -104,7 +104,7 @@ export default function Header() {
                         className="text-text py-3 px-4 rounded-lg transition-colors"
                         onClick={() => setIsMenuOpen(false)}
                     >
-                        アイテム一覧
+                        アイテム検索
                     </Link>
                     {loginUserData ? (
                         <>
@@ -113,7 +113,7 @@ export default function Header() {
                                 className="text-text py-3 px-4 rounded-lg transition-colors"
                                 onClick={() => setIsMenuOpen(false)}
                             >
-                                出品
+                                アイテム出品
                             </Link>
                             <Link
                                 href="/mypage"

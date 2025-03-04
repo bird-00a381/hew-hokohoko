@@ -27,10 +27,10 @@ export default function Footer() {
                                 トップページ
                             </Link>
                             <Link href="/search" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
-                                アイテム一覧
+                                アイテム検索
                             </Link>
                             <Link href="/listing" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
-                                出品
+                                アイテム出品
                             </Link>
                             <Link href="/mypage" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 マイページ
@@ -51,7 +51,7 @@ export default function Footer() {
                                 ログイン
                             </Link>
                             <Link href="/search" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
-                                アイテム一覧
+                                アイテム検索
                             </Link>
                             <Link href="/mypage" className="text-text no-underline mx-2.5 hover:text-opacity-70 transition-colors duration-200">
                                 マイページ
