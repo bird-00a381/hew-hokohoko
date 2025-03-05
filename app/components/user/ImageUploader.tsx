@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ImagePlus, Trash2 } from "lucide-react";
+import {ImagePlus, Trash2} from "lucide-react";
 import React from "react";
 
 interface ImageUploaderProps {
@@ -49,12 +49,12 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
                             onClick={onRemove}
                             className="z-10 absolute top-7 right-7 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition"
                         >
-                            <Trash2 size={20} />
+                            <Trash2 size={20}/>
                         </button>
                     </div>
                 ) : (
                     <label className="w-full h-full flex justify-center items-center cursor-pointer">
-                        <ImagePlus className="w-[70px] h-[70px] text-text" />
+                        <ImagePlus className="w-[70px] h-[70px] text-text"/>
                         <input
                             type="file"
                             onChange={handleImageChange}

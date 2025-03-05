@@ -86,6 +86,7 @@ button {
   transition: all 0.2s ease-in-out;
   cursor: pointer;
 }
+
 button:hover {
   box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #BABECC;
 }
