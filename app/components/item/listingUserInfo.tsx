@@ -17,7 +17,7 @@ export default function ListingUserInfo({user, title}: { user: UserType | null, 
                             alt="ユーザーアイコン"
                             width={160}
                             height={160}
-                            className="object-cover"
+                            className="w-full h-full object-cover"
                         />
                     ) : (
                         <User className="w-6 h-6 md:w-8 md:h-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-text"/>

@@ -106,7 +106,7 @@ export default function MyPage() {
                                 alt="ユーザーアイコン"
                                 width={160}
                                 height={160}
-                                className="object-cover"
+                                className="w-full h-full object-cover"
                             />
                         ) : (
                             <User size={80}/>
