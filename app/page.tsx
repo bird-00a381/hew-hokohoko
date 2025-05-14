@@ -36,6 +36,7 @@ export default function Home() {
                 <h2 className="inline-block py-3 px-5 text-2xl font-normal mb-5 text-text rounded-full shadow-neumorph">
                     アイテム一覧
                 </h2>
+
                 {isLoading ? (
                     <LoadingAnimation/>
                 ) : (
